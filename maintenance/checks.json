@@ -1,4 +1,7 @@
 {
+  "historical": true,
+  "recorded_in_commit": "a1e061f",
+  "recorded_on": "2026-10-29",
   "status": "passed",
   "collections": 3,
   "indexed_pages": 1525,

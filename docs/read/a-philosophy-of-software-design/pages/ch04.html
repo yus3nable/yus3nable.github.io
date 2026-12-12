@@ -8,120 +8,169 @@
   <link rel="canonical" href="https://yus3nable.github.io/read/a-philosophy-of-software-design/pages/ch04.html">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
   <meta name="theme-color" content="#faf9f5">
-  <script src="../../../assets/theme.js?v=1794368222040350840"></script>
-  <link rel="stylesheet" href="../../../assets/reader.css?v=1794368222040350840">
-  <link rel="stylesheet" href="../../../assets/theme.css?v=1794368222040350840">
-  <script defer src="../../../assets/reader.js?v=1794368222040350840"></script>
+  <script src="../../../assets/theme.js?v=d758743e1467481e"></script>
+  <link rel="stylesheet" href="../../../assets/theme.css?v=d758743e1467481e">
+  <link rel="stylesheet" href="../../../assets/reader.css?v=d758743e1467481e">
+  <link rel="stylesheet" href="../../../assets/section-copy.css?v=d758743e1467481e">
+  <link rel="modulepreload" href="../../../assets/search.js?v=d758743e1467481e">
+  <script type="module" src="../../../assets/reader.js?v=d758743e1467481e"></script>
 </head>
-<body>
+<body class="reader">
+  <a class="skip-link" tabindex="0" href="#main">跳到正文</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+  <symbol id="notepad" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-2v18m3-13h5m-5 4h4"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="compact" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></symbol>
+  <symbol id="expanded" viewBox="0 0 24 24"><path d="M3 4h5v6H3zM3 14h5v6H3zM12 5h9m-9 4h6m-6 6h9m-9 4h6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
   <header class="top">
-    <a class="brand" href="../../../">yus3nable · 阅读室</a>
-    <div class="reading-controls"><div class="tools">
-      <button class="font-toggle" aria-expanded="false" aria-controls="font-menu" aria-label="调整字体大小">Aa</button>
-      <div class="font-menu" id="font-menu" hidden>
-        <button data-font="-1">缩小</button>
-        <button data-font="reset">默认</button>
-        <button data-font="1">放大</button>
+    <div class="top-inner">
+      <a class="brand" href="../../../" aria-label="返回阅读室"><svg aria-hidden="true"><use href="#book"/></svg><span>阅读室</span></a>
+      <span class="book-name">软件设计的哲学</span>
+      <div class="find-bar" role="group" aria-label="页内查找" hidden>
+        <span class="find-count" role="status"></span>
+        <button type="button" data-find="-1" aria-label="上一个匹配"><svg aria-hidden="true"><use href="#up"/></svg></button>
+        <button type="button" data-find="1" aria-label="下一个匹配"><svg aria-hidden="true"><use href="#down"/></svg></button>
+        <button type="button" data-find="close" aria-label="结束查找">×</button>
       </div>
-    </div><button class="theme-toggle" type="button" aria-label="切换到夜间模式" aria-pressed="false" title="切换到夜间模式"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
+      <div class="reading-controls">
+        <button class="icon-btn desktop-bookmark" type="button" data-bookmark data-enhance aria-label="添加书签" aria-pressed="false" title="添加书签" hidden>
+          <svg aria-hidden="true"><use href="#saved"/></svg>
+        </button>
+        <div class="tools" data-enhance hidden>
+  <button class="icon-btn notes-toggle" type="button" aria-label="书签和笔记" title="书签和笔记" data-open="notebook">
+    <svg aria-hidden="true"><use href="#notepad"/></svg>
+  </button>
+  <button class="font-toggle" type="button" aria-haspopup="dialog" aria-controls="font-menu" aria-label="阅读设置" title="阅读设置" data-open="font-menu">Aa</button>
+  <button class="icon-btn theme-toggle" type="button" aria-label="切换到夜间模式" title="切换到夜间模式" aria-pressed="false">
+    <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+    <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+  </button>
+</div>
+
+      </div>
+    </div>
   </header>
+  <div class="read-progress" aria-hidden="true"><div></div></div>
   <div class="layout">
     <aside>
-      <nav>
-        <input type="search" class="search" aria-label="搜索正文" placeholder="搜索正文" data-index="../search.json?v=1793974323933409155" data-prefix="../">
-        <ul class="search-results" aria-live="polite"></ul>
-        <details class="course-outline" open><summary>全部章节</summary><ol><li><a href="../index.html">软件设计的哲学</a></li><li><details class="chapter-outline"><summary><a href="copyright.html">版权与版本</a></summary><ul class="chapter-sections"><li><a href="copyright.html#copyright-section-01">印刷记录</a></li></ul></details></li><li><a href="preface.html">前言</a></li><li><details class="chapter-outline"><summary><a href="ch01.html">第1章 引言</a></summary><ul class="chapter-sections"><li><a href="ch01.html#ch01-section-01">1.1 如何使用本书</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch02.html">第2章 复杂性的性质</a></summary><ul class="chapter-sections"><li><a href="ch02.html#ch02-section-01">2.1 复杂性的定义</a></li><li><a href="ch02.html#ch02-section-02">2.2 复杂性的症状</a></li><li><a href="ch02.html#ch02-section-03">2.3 复杂性的成因</a></li><li><a href="ch02.html#ch02-section-04">2.4 复杂性逐步积累</a></li><li><a href="ch02.html#ch02-section-05">2.5 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch03.html">第3章 代码能运行还不够</a></summary><ul class="chapter-sections"><li><a href="ch03.html#ch03-section-01">3.1 战术式编程</a></li><li><a href="ch03.html#ch03-section-02">3.2 战略式编程</a></li><li><a href="ch03.html#ch03-section-03">3.3 应当投入多少？</a></li><li><a href="ch03.html#ch03-section-04">3.4 创业公司与投入</a></li><li><a href="ch03.html#ch03-section-05">3.5 小结</a></li></ul></details></li><li><details class="chapter-outline" open><summary><a href="ch04.html" aria-current="page">第4章 模块应该有深度</a></summary><ul class="chapter-sections"><li><a href="#ch04-section-01" data-section-id="ch04-section-01">4.1 模块化设计</a></li><li><a href="#ch04-section-02" data-section-id="ch04-section-02">4.2 接口包含什么？</a></li><li><a href="#ch04-section-03" data-section-id="ch04-section-03">4.3 抽象</a></li><li><a href="#ch04-section-04" data-section-id="ch04-section-04">4.4 深模块</a></li><li><a href="#ch04-section-05" data-section-id="ch04-section-05">4.5 浅模块</a><ul class="chapter-sections"><li><a href="#ch04-section-06" data-section-id="ch04-section-06">危险信号：浅模块</a></li></ul></li><li><a href="#ch04-section-07" data-section-id="ch04-section-07">4.6 类膨胀症</a></li><li><a href="#ch04-section-08" data-section-id="ch04-section-08">4.7 示例：Java 与 Unix I/O</a></li><li><a href="#ch04-section-09" data-section-id="ch04-section-09">4.8 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch05.html">第5章 信息隐藏与信息泄漏</a></summary><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-01">5.1 信息隐藏</a></li><li><a href="ch05.html#ch05-section-02">5.2 信息泄漏</a><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-03">危险信号：信息泄漏</a></li></ul></li><li><a href="ch05.html#ch05-section-04">5.3 按时间顺序分解</a><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-05">危险信号：按时间顺序分解</a></li></ul></li><li><a href="ch05.html#ch05-section-06">5.4 示例：HTTP 服务器</a></li><li><a href="ch05.html#ch05-section-07">5.5 示例：类太多</a></li><li><a href="ch05.html#ch05-section-08">5.6 示例：HTTP 参数处理</a></li><li><a href="ch05.html#ch05-section-09">5.7 示例：HTTP 响应的默认值</a><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-10">危险信号：暴露过多</a></li></ul></li><li><a href="ch05.html#ch05-section-11">5.8 类内部的信息隐藏</a></li><li><a href="ch05.html#ch05-section-12">5.9 做过头了</a></li><li><a href="ch05.html#ch05-section-13">5.10 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch06.html">第6章 通用模块更深</a></summary><ul class="chapter-sections"><li><a href="ch06.html#ch06-section-01">6.1 让类适度通用</a></li><li><a href="ch06.html#ch06-section-02">6.2 示例：为编辑器存储文本</a></li><li><a href="ch06.html#ch06-section-03">6.3 更通用的 API</a></li><li><a href="ch06.html#ch06-section-04">6.4 通用性改善信息隐藏</a></li><li><a href="ch06.html#ch06-section-05">6.5 可以问自己的问题</a></li><li><a href="ch06.html#ch06-section-06">6.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch07.html">第7章 不同层次，不同抽象</a></summary><ul class="chapter-sections"><li><a href="ch07.html#ch07-section-01">7.1 透传方法</a><ul class="chapter-sections"><li><a href="ch07.html#ch07-section-02">危险信号：透传方法</a></li></ul></li><li><a href="ch07.html#ch07-section-03">7.2 什么时候接口重复可以接受？</a></li><li><a href="ch07.html#ch07-section-04">7.3 装饰器</a></li><li><a href="ch07.html#ch07-section-05">7.4 接口与实现</a></li><li><a href="ch07.html#ch07-section-06">7.5 透传变量</a></li><li><a href="ch07.html#ch07-section-07">7.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch08.html">第8章 将复杂性下沉</a></summary><ul class="chapter-sections"><li><a href="ch08.html#ch08-section-01">8.1 示例：编辑器的文本类</a></li><li><a href="ch08.html#ch08-section-02">8.2 示例：配置参数</a></li><li><a href="ch08.html#ch08-section-03">8.3 过犹不及</a></li><li><a href="ch08.html#ch08-section-04">8.4 结论</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch09.html">第9章 合在一起更好，还是分开更好？</a></summary><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-01">9.1 共享信息时，放在一起</a></li><li><a href="ch09.html#ch09-section-02">9.2 能简化接口时，放在一起</a></li><li><a href="ch09.html#ch09-section-03">9.3 合并以消除重复</a></li><li><a href="ch09.html#ch09-section-04">9.4 将通用代码与专用代码分开</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-05">危险信号：重复</a></li></ul></li><li><a href="ch09.html#ch09-section-06">9.5 示例：插入光标与选区</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-07">危险信号：专用与通用混杂</a></li></ul></li><li><a href="ch09.html#ch09-section-08">9.6 示例：独立的日志类</a></li><li><a href="ch09.html#ch09-section-09">9.7 示例：编辑器的撤销机制</a></li><li><a href="ch09.html#ch09-section-10">9.8 拆分与合并方法</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-11">危险信号：连体方法</a></li></ul></li><li><a href="ch09.html#ch09-section-12">9.9 结论</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch10.html">第10章 通过设计消除错误</a></summary><ul class="chapter-sections"><li><a href="ch10.html#ch10-section-01">10.1 为什么异常增加复杂性</a></li><li><a href="ch10.html#ch10-section-02">10.2 异常太多</a></li><li><a href="ch10.html#ch10-section-03">10.3 通过设计消除错误</a></li><li><a href="ch10.html#ch10-section-04">10.4 示例：Windows 中的文件删除</a></li><li><a href="ch10.html#ch10-section-05">10.5 示例：Java 的 substring 方法</a></li><li><a href="ch10.html#ch10-section-06">10.6 屏蔽异常</a></li><li><a href="ch10.html#ch10-section-07">10.7 异常聚合</a></li><li><a href="ch10.html#ch10-section-08">10.8 直接崩溃？</a></li><li><a href="ch10.html#ch10-section-09">10.9 通过设计消除特殊情况</a></li><li><a href="ch10.html#ch10-section-10">10.10 过犹不及</a></li><li><a href="ch10.html#ch10-section-11">10.11 结论</a></li></ul></details></li><li><a href="ch11.html">第11章 设计两次</a></li><li><details class="chapter-outline"><summary><a href="ch12.html">第12章 为什么写注释？四种借口</a></summary><ul class="chapter-sections"><li><a href="ch12.html#ch12-section-01">12.1 好代码能自我说明</a></li><li><a href="ch12.html#ch12-section-02">12.2 没时间写注释</a></li><li><a href="ch12.html#ch12-section-03">12.3 注释会过时，误导读者</a></li><li><a href="ch12.html#ch12-section-04">12.4 见过的注释都没用</a></li><li><a href="ch12.html#ch12-section-05">12.5 好注释的好处</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch13.html">第13章 注释应说明代码中看不出的信息</a></summary><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-01">13.1 选定规范</a></li><li><a href="ch13.html#ch13-section-02">13.2 不要重复代码</a><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-03">危险信号：注释重复代码</a></li></ul></li><li><a href="ch13.html#ch13-section-04">13.3 较低层次的注释提高精确度</a></li><li><a href="ch13.html#ch13-section-05">13.4 较高层次的注释增进直观理解</a></li><li><a href="ch13.html#ch13-section-06">13.5 接口文档</a><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-07">危险信号：实现文档混入接口</a></li></ul></li><li><a href="ch13.html#ch13-section-08">13.6 实现注释：说明做什么及原因，避免复述做法</a></li><li><a href="ch13.html#ch13-section-09">13.7 跨模块的设计决定</a></li><li><a href="ch13.html#ch13-section-10">13.8 结论</a></li><li><a href="ch13.html#ch13-section-11">13.9 第13.5节问题的答案</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch14.html">第14章 选择名称</a></summary><ul class="chapter-sections"><li><a href="ch14.html#ch14-section-01">14.1 示例：糟糕的名称导致 bug</a></li><li><a href="ch14.html#ch14-section-02">14.2 让读者形成清晰印象</a></li><li><a href="ch14.html#ch14-section-03">14.3 名称应当精确</a><ul class="chapter-sections"><li><a href="ch14.html#ch14-section-04">危险信号：名称含糊</a></li><li><a href="ch14.html#ch14-section-05">危险信号：名称难选</a></li></ul></li><li><a href="ch14.html#ch14-section-06">14.4 一致地使用名称</a></li><li><a href="ch14.html#ch14-section-07">14.5 不同意见：Go 风格指南</a></li><li><a href="ch14.html#ch14-section-08">14.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch15.html">第15章 先写注释</a></summary><ul class="chapter-sections"><li><a href="ch15.html#ch15-section-01">15.1 拖到最后的注释，质量往往不好</a></li><li><a href="ch15.html#ch15-section-02">15.2 先写注释</a></li><li><a href="ch15.html#ch15-section-03">15.3 注释是一种设计工具</a><ul class="chapter-sections"><li><a href="ch15.html#ch15-section-04">危险信号：难以描述</a></li></ul></li><li><a href="ch15.html#ch15-section-05">15.4 早点写注释，写起来更愉快</a></li><li><a href="ch15.html#ch15-section-06">15.5 早点写注释，成本高吗？</a></li><li><a href="ch15.html#ch15-section-07">15.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch16.html">第16章 修改现有代码</a></summary><ul class="chapter-sections"><li><a href="ch16.html#ch16-section-01">16.1 坚持战略式思考</a></li><li><a href="ch16.html#ch16-section-02">16.2 维护注释：让注释靠近代码</a></li><li><a href="ch16.html#ch16-section-03">16.3 将说明写进代码，别只留在提交日志里</a></li><li><a href="ch16.html#ch16-section-04">16.4 维护注释：避免重复</a></li><li><a href="ch16.html#ch16-section-05">16.5 维护注释：检查 diff</a></li><li><a href="ch16.html#ch16-section-06">16.6 高层次的注释更容易维护</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch17.html">第17章 一致性</a></summary><ul class="chapter-sections"><li><a href="ch17.html#ch17-section-01">17.1 一致性的例子</a></li><li><a href="ch17.html#ch17-section-02">17.2 确保一致性</a></li><li><a href="ch17.html#ch17-section-03">17.3 过犹不及</a></li><li><a href="ch17.html#ch17-section-04">17.4 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch18.html">第18章 代码应当一目了然</a></summary><ul class="chapter-sections"><li><a href="ch18.html#ch18-section-01">18.1 让代码更清楚的做法</a></li><li><a href="ch18.html#ch18-section-02">18.2 让代码变得难懂的因素</a><ul class="chapter-sections"><li><a href="ch18.html#ch18-section-03">危险信号：代码不够清楚</a></li></ul></li><li><a href="ch18.html#ch18-section-04">18.3 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch19.html">第19章 软件开发趋势</a></summary><ul class="chapter-sections"><li><a href="ch19.html#ch19-section-01">19.1 面向对象编程与继承</a></li><li><a href="ch19.html#ch19-section-02">19.2 敏捷开发</a></li><li><a href="ch19.html#ch19-section-03">19.3 单元测试</a></li><li><a href="ch19.html#ch19-section-04">19.4 测试驱动开发</a></li><li><a href="ch19.html#ch19-section-05">19.5 设计模式</a></li><li><a href="ch19.html#ch19-section-06">19.6 Getter 和 setter</a></li><li><a href="ch19.html#ch19-section-07">19.7 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch20.html">第20章 为性能而设计</a></summary><ul class="chapter-sections"><li><a href="ch20.html#ch20-section-01">20.1 如何考虑性能</a></li><li><a href="ch20.html#ch20-section-02">20.2 修改前先测量</a></li><li><a href="ch20.html#ch20-section-03">20.3 围绕关键路径设计</a></li><li><a href="ch20.html#ch20-section-04">20.4 示例：RAMCloud 的 Buffer</a></li><li><a href="ch20.html#ch20-section-05">20.5 小结</a></li></ul></details></li><li><a href="ch21.html">第21章 结语</a></li><li><a href="index.html">索引</a></li><li><a href="principles.html">设计原则汇总</a></li><li><details class="chapter-outline"><summary><a href="red-flags.html">危险信号汇总</a></summary><ul class="chapter-sections"><li><a href="red-flags.html#red-flags-section-01">浅模块</a></li><li><a href="red-flags.html#red-flags-section-02">信息泄漏</a></li><li><a href="red-flags.html#red-flags-section-03">按时间顺序分解</a></li><li><a href="red-flags.html#red-flags-section-04">暴露过多细节</a></li><li><a href="red-flags.html#red-flags-section-05">透传方法</a></li><li><a href="red-flags.html#red-flags-section-06">重复</a></li><li><a href="red-flags.html#red-flags-section-07">专用与通用代码混杂</a></li><li><a href="red-flags.html#red-flags-section-08">相互纠缠的方法</a></li><li><a href="red-flags.html#red-flags-section-09">注释重复代码</a></li><li><a href="red-flags.html#red-flags-section-10">实现文档侵入接口说明</a></li><li><a href="red-flags.html#red-flags-section-11">名称含糊</a></li><li><a href="red-flags.html#red-flags-section-12">难以命名</a></li><li><a href="red-flags.html#red-flags-section-13">难以描述</a></li><li><a href="red-flags.html#red-flags-section-14">代码含义不清楚</a></li></ul></details></li><li><a href="author.html">关于作者</a></li></ol></details>
+      <nav id="reader-nav" aria-label="阅读目录" tabindex="-1">
+        <div class="search-box" data-enhance hidden>
+          <div class="search-input">
+            <svg aria-hidden="true"><use href="#magnifier"/></svg>
+            <input type="search" maxlength="512" class="search" aria-label="搜索正文" placeholder="搜索正文" autocomplete="off" data-index="../search.json?v=d4abd42f6534ec21" data-prefix="../">
+          </div>
+          <div class="search-content" hidden>
+            <div class="segments scope-switch" role="group" aria-label="阅读搜索范围">
+              <button type="button" data-scope="book" aria-pressed="true">全书</button>
+              <button type="button" data-scope="chapter" aria-pressed="false">本章</button>
+            </div>
+            <p role="status" class="search-status"></p>
+            <div class="search-results"></div>
+            <button class="more show-more" type="button" hidden>查看更多结果</button>
+            <button class="more retry" type="button" hidden>重试</button>
+          </div>
+        </div>
+        <details class="course-outline"><summary>全部章节</summary><ol><li><div class="chapter-row" data-page="title"><a href="../index.html">软件设计的哲学</a></div></li><li><div class="chapter-row" data-page="copyright"><a href="copyright.html">版权与版本</a><button hidden type="button" class="chapter-toggle" data-chapter="copyright" aria-label="版权与版本的小节" aria-controls="rr-sections-1" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-1" hidden></div></li><li><div class="chapter-row" data-page="preface"><a href="preface.html">前言</a></div></li><li><div class="chapter-row" data-page="ch01"><a href="ch01.html">第1章 引言</a><button hidden type="button" class="chapter-toggle" data-chapter="ch01" aria-label="第1章 引言的小节" aria-controls="rr-sections-3" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-3" hidden></div></li><li><div class="chapter-row" data-page="ch02"><a href="ch02.html">第2章 复杂性的性质</a><button hidden type="button" class="chapter-toggle" data-chapter="ch02" aria-label="第2章 复杂性的性质的小节" aria-controls="rr-sections-4" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-4" hidden></div></li><li><div class="chapter-row" data-page="ch03"><a href="ch03.html">第3章 代码能运行还不够</a><button hidden type="button" class="chapter-toggle" data-chapter="ch03" aria-label="第3章 代码能运行还不够的小节" aria-controls="rr-sections-5" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-5" hidden></div></li><li><div class="chapter-row" data-page="ch04"><a href="ch04.html" aria-current="page">第4章 模块应该有深度</a><button hidden type="button" class="chapter-toggle" data-chapter="ch04" aria-label="第4章 模块应该有深度的小节" aria-controls="rr-sections-6" aria-expanded="true"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-6"><ul class="chapter-sections"><li><a href="#ch04-section-01" data-section-id="ch04-section-01">4.1 模块化设计</a></li><li><a href="#ch04-section-02" data-section-id="ch04-section-02">4.2 接口包含什么？</a></li><li><a href="#ch04-section-03" data-section-id="ch04-section-03">4.3 抽象</a></li><li><a href="#ch04-section-04" data-section-id="ch04-section-04">4.4 深模块</a></li><li><a href="#ch04-section-05" data-section-id="ch04-section-05">4.5 浅模块</a><ul><li><a href="#ch04-section-06" data-section-id="ch04-section-06">危险信号：浅模块</a></li></ul></li><li><a href="#ch04-section-07" data-section-id="ch04-section-07">4.6 类膨胀症</a></li><li><a href="#ch04-section-08" data-section-id="ch04-section-08">4.7 示例：Java 与 Unix I/O</a></li><li><a href="#ch04-section-09" data-section-id="ch04-section-09">4.8 小结</a></li></ul></div></li><li><div class="chapter-row" data-page="ch05"><a href="ch05.html">第5章 信息隐藏与信息泄漏</a><button hidden type="button" class="chapter-toggle" data-chapter="ch05" aria-label="第5章 信息隐藏与信息泄漏的小节" aria-controls="rr-sections-7" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-7" hidden></div></li><li><div class="chapter-row" data-page="ch06"><a href="ch06.html">第6章 通用模块更深</a><button hidden type="button" class="chapter-toggle" data-chapter="ch06" aria-label="第6章 通用模块更深的小节" aria-controls="rr-sections-8" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-8" hidden></div></li><li><div class="chapter-row" data-page="ch07"><a href="ch07.html">第7章 不同层次，不同抽象</a><button hidden type="button" class="chapter-toggle" data-chapter="ch07" aria-label="第7章 不同层次，不同抽象的小节" aria-controls="rr-sections-9" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-9" hidden></div></li><li><div class="chapter-row" data-page="ch08"><a href="ch08.html">第8章 将复杂性下沉</a><button hidden type="button" class="chapter-toggle" data-chapter="ch08" aria-label="第8章 将复杂性下沉的小节" aria-controls="rr-sections-10" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-10" hidden></div></li><li><div class="chapter-row" data-page="ch09"><a href="ch09.html">第9章 合在一起更好，还是分开更好？</a><button hidden type="button" class="chapter-toggle" data-chapter="ch09" aria-label="第9章 合在一起更好，还是分开更好？的小节" aria-controls="rr-sections-11" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-11" hidden></div></li><li><div class="chapter-row" data-page="ch10"><a href="ch10.html">第10章 通过设计消除错误</a><button hidden type="button" class="chapter-toggle" data-chapter="ch10" aria-label="第10章 通过设计消除错误的小节" aria-controls="rr-sections-12" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-12" hidden></div></li><li><div class="chapter-row" data-page="ch11"><a href="ch11.html">第11章 设计两次</a></div></li><li><div class="chapter-row" data-page="ch12"><a href="ch12.html">第12章 为什么写注释？四种借口</a><button hidden type="button" class="chapter-toggle" data-chapter="ch12" aria-label="第12章 为什么写注释？四种借口的小节" aria-controls="rr-sections-14" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-14" hidden></div></li><li><div class="chapter-row" data-page="ch13"><a href="ch13.html">第13章 注释应说明代码中看不出的信息</a><button hidden type="button" class="chapter-toggle" data-chapter="ch13" aria-label="第13章 注释应说明代码中看不出的信息的小节" aria-controls="rr-sections-15" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-15" hidden></div></li><li><div class="chapter-row" data-page="ch14"><a href="ch14.html">第14章 选择名称</a><button hidden type="button" class="chapter-toggle" data-chapter="ch14" aria-label="第14章 选择名称的小节" aria-controls="rr-sections-16" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-16" hidden></div></li><li><div class="chapter-row" data-page="ch15"><a href="ch15.html">第15章 先写注释</a><button hidden type="button" class="chapter-toggle" data-chapter="ch15" aria-label="第15章 先写注释的小节" aria-controls="rr-sections-17" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-17" hidden></div></li><li><div class="chapter-row" data-page="ch16"><a href="ch16.html">第16章 修改现有代码</a><button hidden type="button" class="chapter-toggle" data-chapter="ch16" aria-label="第16章 修改现有代码的小节" aria-controls="rr-sections-18" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-18" hidden></div></li><li><div class="chapter-row" data-page="ch17"><a href="ch17.html">第17章 一致性</a><button hidden type="button" class="chapter-toggle" data-chapter="ch17" aria-label="第17章 一致性的小节" aria-controls="rr-sections-19" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-19" hidden></div></li><li><div class="chapter-row" data-page="ch18"><a href="ch18.html">第18章 代码应当一目了然</a><button hidden type="button" class="chapter-toggle" data-chapter="ch18" aria-label="第18章 代码应当一目了然的小节" aria-controls="rr-sections-20" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-20" hidden></div></li><li><div class="chapter-row" data-page="ch19"><a href="ch19.html">第19章 软件开发趋势</a><button hidden type="button" class="chapter-toggle" data-chapter="ch19" aria-label="第19章 软件开发趋势的小节" aria-controls="rr-sections-21" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-21" hidden></div></li><li><div class="chapter-row" data-page="ch20"><a href="ch20.html">第20章 为性能而设计</a><button hidden type="button" class="chapter-toggle" data-chapter="ch20" aria-label="第20章 为性能而设计的小节" aria-controls="rr-sections-22" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-22" hidden></div></li><li><div class="chapter-row" data-page="ch21"><a href="ch21.html">第21章 结语</a></div></li><li><div class="chapter-row" data-page="index"><a href="index.html">索引</a></div></li><li><div class="chapter-row" data-page="principles"><a href="principles.html">设计原则汇总</a></div></li><li><div class="chapter-row" data-page="red-flags"><a href="red-flags.html">危险信号汇总</a><button hidden type="button" class="chapter-toggle" data-chapter="red-flags" aria-label="危险信号汇总的小节" aria-controls="rr-sections-26" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-26" hidden></div></li><li><div class="chapter-row" data-page="author"><a href="author.html">关于作者</a></div></li></ol></details>
       </nav>
     </aside>
-    <main>
-      <p class="meta">书籍</p>
-      <article class="prose" data-material-id="a-philosophy-of-software-design" data-page-id="ch04"><!-- SOURCE pdf-031-b000 -->
+    <main tabindex="-1" id="main">
+      <article class="prose" data-material-id="a-philosophy-of-software-design" data-page-id="ch04">
 <div id="pdf-031-b000" hidden></div>
-<!-- SOURCE pdf-031-b001 -->
+
 <div id="pdf-031-b001" hidden></div>
 <h1 id="chapter-04">第4章 模块应该有深度</h1>
-<!-- SOURCE pdf-031-b002 -->
+
 <div id="pdf-031-b002" hidden></div>
 <p>管理软件复杂性最重要的技术之一，是通过系统设计，让开发者在任何时候都只需要面对整体复杂性的一小部分。这种方法称为模块化设计，本章介绍它的基本原则。</p>
-<!-- SOURCE pdf-031-b003 -->
+
 <div id="pdf-031-b003" hidden></div>
-<h2 id="ch04-section-01">4.1 模块化设计<button type="button" class="copy-section" data-copy-section="ch04-section-01" aria-label="复制“4.1 模块化设计”小节" title="复制“4.1 模块化设计”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-031-b004 -->
+<h2 id="ch04-section-01">4.1 模块化设计</h2>
+
 <div id="pdf-031-b004" hidden></div>
 <p>模块化设计把软件系统分解为一组相对独立的模块。模块可以有多种形式，例如类、子系统或服务。理想情况下，每个模块完全独立于其他模块：开发者处理任何模块，都无须了解其他模块。此时，系统的复杂性就等于其中最复杂模块的复杂性。</p>
-<!-- SOURCE pdf-031-b005 -->
+
 <div id="pdf-031-b005" hidden></div>
 <p>遗憾的是，这个理想无法实现。模块必须调用彼此的函数或方法来协作，因此必须了解对方的一些信息。模块之间会存在依赖：一个模块改变，其他模块可能需要相应改变。例如，方法的参数会在方法与调用它的代码之间建立依赖。如果所需参数发生变化，所有调用都必须修改，以符合新签名。依赖还有许多其他形式，而且可能相当隐蔽。模块化设计的目标，就是尽量减少模块间的依赖。</p>
-<!-- SOURCE pdf-031-b006 -->
+
 <div id="pdf-031-b006" hidden></div>
-<!-- SOURCE pdf-032-b000 -->
+
 <div id="pdf-032-b000" hidden></div>
 <p>为了管理依赖，我们把每个模块看作接口和实现两部分。接口包含在其他模块中工作的开发者使用该模块时必须知道的所有信息。接口通常描述模块做什么，无须交代如何做到；实现则包含兑现接口承诺的代码。开发者处理一个模块时，必须理解该模块的接口与实现，以及它所调用的其他模块的接口；无须理解其他模块的实现。</p>
-<!-- SOURCE pdf-032-b001 -->
+
 <div id="pdf-032-b001" hidden></div>
 <p>以实现平衡树的模块为例。它可能有精密的代码，确保树始终保持平衡。但模块使用者看不到这种复杂性，只看到相对简单的接口，用于插入、删除和查找树中的节点。调用插入操作，只需要提供新节点的键和值；遍历树、分裂节点的机制不会出现在接口中。</p>
-<!-- SOURCE pdf-032-b002 -->
+
 <div id="pdf-032-b002" hidden></div>
 <p>在本书中，模块指任何具有接口和实现的代码单元。面向对象编程语言中的每个类都是模块。类中的方法，或非面向对象语言中的函数，也可以看作模块：它们各自都有接口和实现，可以应用模块化设计技术。更高层的子系统和服务也是模块，其接口可能呈现为内核调用、HTTP 请求等不同形式。本书关于模块化设计的讨论多以类设计为中心，但这些技术与概念也适用于其他类型的模块。</p>
-<!-- SOURCE pdf-032-b003 -->
+
 <div id="pdf-032-b003" hidden></div>
 <p>最好的模块，其接口远比实现简单。这有两个好处。首先，简单接口能尽量减少模块给系统其他部分带来的复杂性。其次，只要修改模块时接口保持不变，其他模块就不会受影响。接口远比实现简单，就意味着模块中有许多方面可以改变，而不影响其他模块。</p>
-<!-- SOURCE pdf-032-b004 -->
+
 <div id="pdf-032-b004" hidden></div>
-<h2 id="ch04-section-02">4.2 接口包含什么？<button type="button" class="copy-section" data-copy-section="ch04-section-02" aria-label="复制“4.2 接口包含什么？”小节" title="复制“4.2 接口包含什么？”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-032-b005 -->
+<h2 id="ch04-section-02">4.2 接口包含什么？</h2>
+
 <div id="pdf-032-b005" hidden></div>
-<!-- SOURCE pdf-033-b000 -->
+
 <div id="pdf-033-b000" hidden></div>
 <p>模块接口包含形式化信息与非形式化信息。形式化部分在代码中明确指定，其中一些正确性可以由编程语言检查。例如，方法的形式化接口就是签名，包括参数名称与类型、返回值类型，以及方法抛出的异常等信息。多数编程语言会检查每次方法调用，确保实参数量与类型符合签名。类的形式化接口包含所有公有方法的签名，以及所有公有变量的名称与类型。</p>
-<!-- SOURCE pdf-033-b001 -->
+
 <div id="pdf-033-b001" hidden></div>
 <p>每个接口也包含非形式化要素。它们无法用编程语言能够理解或强制检查的方式指定。这些要素包括高层行为，例如某函数会删除由一个参数指定名称的文件。如果类的使用有限制，例如必须先调用某方法再调用另一个，这些限制也属于类接口。一般来说，只要开发者使用模块必须知道某项信息，它就是模块接口的一部分。接口的非形式化方面只能用注释描述，编程语言无法保证描述完整、准确<sup id="fnref:ch04-1"><a class="footnote-ref" href="#fn:ch04-1">1</a></sup>。多数接口的非形式化部分，比形式化部分更庞大、更复杂。</p>
-<!-- SOURCE pdf-033-b002 -->
+
 <div id="pdf-033-b002" hidden></div>
 <p>接口规定清楚的好处之一，是精确指出开发者使用相应模块需要知道什么。这有助于消除 2.2 节介绍的“未知的未知”。</p>
-<!-- SOURCE pdf-033-b003 -->
+
 <div id="pdf-033-b003" hidden></div>
-<h2 id="ch04-section-03">4.3 抽象<button type="button" class="copy-section" data-copy-section="ch04-section-03" aria-label="复制“4.3 抽象”小节" title="复制“4.3 抽象”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-033-b004 -->
+<h2 id="ch04-section-03">4.3 抽象</h2>
+
 <div id="pdf-033-b004" hidden></div>
 <p>抽象与模块化设计密切相关。<strong>抽象是一个实体的简化视图，省略了不重要的细节。</strong>它让我们更容易思考和操作复杂事物。</p>
-<!-- SOURCE pdf-033-b005 -->
+
 <div id="pdf-033-b005" hidden></div>
 <p>模块化编程中，每个模块通过接口提供一种抽象。接口呈现模块功能的简化视图；从模块抽象的角度看，实现细节不重要，因此被省略。</p>
-<!-- SOURCE pdf-033-b006 -->
+
 <div id="pdf-033-b006" hidden></div>
-<!-- SOURCE pdf-034-b000 -->
+
 <div id="pdf-034-b000" hidden></div>
 <p>抽象定义中的“不重要”至关重要。省略的不重要细节越多，抽象越好。但只有不重要的细节才能省略。抽象可能出现两种错误。第一，包含了并不重要的细节，使抽象无谓地复杂，增加使用者的认知负担。第二，省略了确实重要的细节，造成晦涩性：只看抽象的开发者，无法获得正确使用它所需的全部信息。省略重要细节的是虚假抽象：外表简单，实际并不简单。设计抽象要弄清哪些信息重要，并寻找能尽量减少这些重要信息数量的设计。</p>
-<!-- SOURCE pdf-034-b001 -->
+
 <div id="pdf-034-b001" hidden></div>
 <p>以文件系统为例。它提供的抽象省略了许多细节，例如如何选择存储设备上的块来保存某个文件的数据。只要系统性能足够，这些细节对用户并不重要。但某些实现细节对用户很重要。多数文件系统在主存中缓存数据，为提高性能，可能推迟将新数据写入存储设备。数据库等应用需要确切知道数据何时写入存储，才能确保系统崩溃后数据仍被保留。因此，将数据刷新到外部存储的规则，必须在文件系统接口中可见。</p>
-<!-- SOURCE pdf-034-b002 -->
+
 <div id="pdf-034-b002" hidden></div>
 <p>我们依靠抽象管理复杂性，这既发生在编程中，也遍及日常生活。微波炉内部有复杂的电子电路，把交流电转换成微波辐射，并将辐射分布在炉腔中。好在用户看到的抽象简单得多：几个按钮控制微波的时间与强度。汽车也提供简单的抽象，让我们无须理解电动机、电池电源管理、防抱死制动、巡航控制等机制，就能驾驶。</p>
-<!-- SOURCE pdf-034-b003 -->
+
 <div id="pdf-034-b003" hidden></div>
-<h2 id="ch04-section-04">4.4 深模块<button type="button" class="copy-section" data-copy-section="ch04-section-04" aria-label="复制“4.4 深模块”小节" title="复制“4.4 深模块”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-034-b004 -->
+<h2 id="ch04-section-04">4.4 深模块</h2>
+
 <div id="pdf-034-b004" hidden></div>
 <p>最好的模块提供强大功能，同时拥有简单接口。我用“深”形容这类模块。要直观理解深度，可以像图 4.1 那样，用矩形表示每个模块。矩形面积与模块实现的功能成正比，顶边代表接口，顶边长度表示接口复杂性。最好的模块很深：简单接口后面隐藏着大量功能。深模块是好的抽象，因为用户只看得到其内部复杂性的一小部分。</p>
-<p><img alt="图4.1：深模块与浅模块" src="../assets/pdf-035-img1.jpeg" /></p>
-<!-- SOURCE pdf-035-b001 -->
+<p><a href="../assets/pdf-035-img1.jpeg" class="image-link"><img alt="图4.1：深模块与浅模块" src="../assets/pdf-035-img1.jpeg" width="251" height="159" loading="lazy" decoding="async"></a></p>
+
 <div id="pdf-035-b001" hidden></div>
 <p><strong>图 4.1：</strong>深模块与浅模块。最好的模块是深模块，能通过简单接口访问大量功能。浅模块接口相对复杂，功能却不多，隐藏的复杂性也很少。图中 Interface 表示接口，是成本，越少越好；Functionality 表示功能，是收益，越多越好；Deep Module、Shallow Module 分别表示深模块和浅模块。</p>
-<!-- SOURCE pdf-035-b002 -->
+
 <div id="pdf-035-b002" hidden></div>
 <p>模块深度是一种衡量成本与收益的方式。模块提供的收益是功能，以系统复杂性衡量的成本是接口。接口代表模块施加给系统其他部分的复杂性：接口越小、越简单，引入的复杂性越少。最好的模块收益最多、成本最少。接口有用，但接口更多、更大，未必更好！</p>
-<!-- SOURCE pdf-035-b003 -->
+
 <div id="pdf-035-b003" hidden></div>
-<!-- SOURCE pdf-035-b004 -->
+
 <div id="pdf-035-b004" hidden></div>
-<!-- SOURCE pdf-035-b005 -->
+
 <div id="pdf-035-b005" hidden></div>
-<!-- SOURCE pdf-035-b006 -->
+
 <div id="pdf-035-b006" hidden></div>
-<!-- SOURCE pdf-035-b007 -->
+
 <div id="pdf-035-b007" hidden></div>
 <p>Unix 及 Linux 等后继操作系统提供的文件 I/O 机制，是深接口的出色例子。基本 I/O 系统调用只有五个，签名都很简单：</p>
 <pre><code class="language-c">int open(const char* path, int flags, mode_t permissions);
@@ -130,13 +179,13 @@ ssize_t write(int fd, const void* buffer, size_t count);
 off_t lseek(int fd, off_t offset, int referencePosition);
 int close(int fd);
 </code></pre>
-<!-- SOURCE pdf-035-b008 -->
+
 <div id="pdf-035-b008" hidden></div>
 <p>open 接受 /a/b/c 这样的层级文件名，返回一个整数文件描述符，用它引用打开的文件。其他参数提供选项，例如以读方式还是写方式打开，文件不存在时是否创建，以及新建文件的访问权限。read 和 write 在应用内存中的缓冲区与文件之间传输信息；close 结束对文件的访问。多数文件按顺序访问，因此这是默认行为；需要随机访问时，可调用 lseek 改变当前访问位置。</p>
-<!-- SOURCE pdf-036-b000 -->
+
 <div id="pdf-036-b000" hidden></div>
 <p>现代 Unix I/O 接口的实现需要数十万行代码，处理诸多复杂问题，例如：</p>
-<!-- SOURCE pdf-036-b001 -->
+
 <div id="pdf-036-b001" hidden></div>
 <ul>
 <li>如何在磁盘上表示文件，以便高效访问？</li>
@@ -148,65 +197,65 @@ int close(int fd);
 <li>如何把磁盘、闪存驱动器等不同外部存储设备纳入同一个文件系统？</li>
 </ul>
 <p>Unix 文件系统实现负责处理所有这些问题及更多问题，调用系统调用的程序员看不到它们。多年来，Unix I/O 接口的实现发生了巨大变化，但五个基本内核调用始终没有改变。</p>
-<!-- SOURCE pdf-036-b002 -->
+
 <div id="pdf-036-b002" hidden></div>
 <p>另一个深模块的例子，是 Go 或 Java 等语言中的垃圾回收器。这个模块完全没有接口，在后台悄然回收不再使用的内存。加入垃圾回收实际上会缩小系统整体接口，因为释放对象的接口被消除了。垃圾回收器实现很复杂，但使用语言的程序员看不到这种复杂性。</p>
-<!-- SOURCE pdf-036-b003 -->
+
 <div id="pdf-036-b003" hidden></div>
 <p>Unix I/O、垃圾回收器这样的深模块，既容易使用，又隐藏了大量实现复杂性，因此提供了强大的抽象。</p>
-<!-- SOURCE pdf-036-b004 -->
+
 <div id="pdf-036-b004" hidden></div>
-<h2 id="ch04-section-05">4.5 浅模块<button type="button" class="copy-section" data-copy-section="ch04-section-05" aria-label="复制“4.5 浅模块”小节" title="复制“4.5 浅模块”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-036-b005 -->
+<h2 id="ch04-section-05">4.5 浅模块</h2>
+
 <div id="pdf-036-b005" hidden></div>
-<!-- SOURCE pdf-037-b000 -->
+
 <div id="pdf-037-b000" hidden></div>
 <p>浅模块的接口相对于它提供的功能而言较为复杂。例如，实现链表的类就是浅模块。操作链表用不了多少代码，插入或删除元素只需几行，链表抽象隐藏不了多少细节。链表接口的复杂程度几乎与实现一样。浅类有时难以避免，但对管理复杂性帮助不大。</p>
-<!-- SOURCE pdf-037-b001 -->
+
 <div id="pdf-037-b001" hidden></div>
-<!-- SOURCE pdf-037-b002 -->
+
 <div id="pdf-037-b002" hidden></div>
-<!-- SOURCE pdf-037-b003 -->
+
 <div id="pdf-037-b003" hidden></div>
 <p>下面是一个极端的浅方法例子，取自软件设计课的一个项目：</p>
 <pre><code class="language-java">private void addNullValueForAttribute(String attribute) {
     data.put(attribute, null);
 }
 </code></pre>
-<!-- SOURCE pdf-037-b004 -->
+
 <div id="pdf-037-b004" hidden></div>
 <p>从管理复杂性的角度看，这个方法让情况变糟。它的全部功能都能通过接口看见，没有提供抽象。例如，调用者很可能需要知道，属性会存进 data 变量。理解接口并不比理解完整实现更容易。如果把文档写完整，文档会比方法代码还长。调用它所需的按键次数，甚至多于直接操作 data 变量。这个方法增加了复杂性，让开发者多学一个新接口，却没有提供相应收益。</p>
-<!-- SOURCE pdf-037-b006 -->
+
 <div id="pdf-037-b006" hidden></div>
-<h3 id="ch04-section-06">危险信号：浅模块<button type="button" class="copy-section" data-copy-section="ch04-section-06" aria-label="复制“危险信号：浅模块”小节" title="复制“危险信号：浅模块”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h3>
-<!-- SOURCE pdf-037-b008 -->
+<h3 id="ch04-section-06">危险信号：浅模块</h3>
+
 <div id="pdf-037-b008" hidden></div>
 <p>浅模块的接口相对于所提供的功能而言较复杂。它对抗复杂性的帮助很小，因为无需了解内部工作方式所带来的收益，被学习和使用接口的成本抵消。小模块往往较浅。</p>
-<!-- SOURCE pdf-037-b009 -->
+
 <div id="pdf-037-b009" hidden></div>
-<h2 id="ch04-section-07">4.6 类膨胀症<button type="button" class="copy-section" data-copy-section="ch04-section-07" aria-label="复制“4.6 类膨胀症”小节" title="复制“4.6 类膨胀症”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-037-b010 -->
+<h2 id="ch04-section-07">4.6 类膨胀症</h2>
+
 <div id="pdf-037-b010" hidden></div>
-<!-- SOURCE pdf-038-b000 -->
+
 <div id="pdf-038-b000" hidden></div>
 <p>遗憾的是，如今深类的价值尚未得到广泛认识。编程中的常见观念强调类要小，却忽视深度。学生常被教导，类设计最重要的事是把大类拆成小类。对方法也经常有类似建议：“超过 N 行的方法，都应该拆分成多个方法。”N 甚至可能只有 10。这会产生大量浅类、浅方法，增加系统整体复杂性。</p>
-<!-- SOURCE pdf-038-b001 -->
+
 <div id="pdf-038-b001" hidden></div>
 <p>“类应该小”的做法走到极端，就形成我称为“类膨胀症”的现象。它源于“类很好，类越多就越好”的错误观念。这类系统鼓励开发者尽量减少每个新类的功能：需要更多功能，就增加更多类。类膨胀症可能让每个类单独看都简单，却增加了整个系统的复杂性。小类贡献的功能不多，因此需要很多类，每个又各有接口。这些接口累积起来，在系统层面造成巨大复杂性。每个类所需的样板代码，也会让编程风格变得冗长。</p>
-<!-- SOURCE pdf-038-b002 -->
+
 <div id="pdf-038-b002" hidden></div>
-<h2 id="ch04-section-08">4.7 示例：Java 与 Unix I/O<button type="button" class="copy-section" data-copy-section="ch04-section-08" aria-label="复制“4.7 示例：Java 与 Unix I/O”小节" title="复制“4.7 示例：Java 与 Unix I/O”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-038-b003 -->
+<h2 id="ch04-section-08">4.7 示例：Java 与 Unix I/O</h2>
+
 <div id="pdf-038-b003" hidden></div>
-<!-- SOURCE pdf-038-b004 -->
+
 <div id="pdf-038-b004" hidden></div>
-<!-- SOURCE pdf-038-b005 -->
+
 <div id="pdf-038-b005" hidden></div>
-<!-- SOURCE pdf-038-b006 -->
+
 <div id="pdf-038-b006" hidden></div>
-<!-- SOURCE pdf-038-b007 -->
+
 <div id="pdf-038-b007" hidden></div>
-<!-- SOURCE pdf-038-b008 -->
+
 <div id="pdf-038-b008" hidden></div>
 <p>Java 类库是如今最显眼的类膨胀症实例之一。Java 语言本身并不要求大量小类，但这种文化似乎已经在 Java 社区扎根。例如，要打开文件并读取序列化对象，必须创建三个不同的对象：</p>
 <pre><code class="language-java">FileInputStream fileStream =
@@ -216,39 +265,129 @@ BufferedInputStream bufferedStream =
 ObjectInputStream objectStream =
     new ObjectInputStream(bufferedStream);
 </code></pre>
-<!-- SOURCE pdf-038-b009 -->
+
 <div id="pdf-038-b009" hidden></div>
-<!-- SOURCE pdf-038-b010 -->
+
 <div id="pdf-038-b010" hidden></div>
-<!-- SOURCE pdf-038-b011 -->
+
 <div id="pdf-038-b011" hidden></div>
 <p>FileInputStream 对象只提供最基本的 I/O，既没有缓冲，也不能读写序列化对象。BufferedInputStream 为 FileInputStream 增加缓冲，ObjectInputStream 增加读写序列化对象的能力。上述代码中的前两个对象 fileStream 和 bufferedStream，在文件打开后就不再使用；后续操作全部通过 objectStream 进行。</p>
-<!-- SOURCE pdf-038-b012 -->
+
 <div id="pdf-038-b012" hidden></div>
-<!-- SOURCE pdf-039-b000 -->
+
 <div id="pdf-039-b000" hidden></div>
 <p>必须单独创建 BufferedInputStream 对象，显式要求缓冲，这一点格外烦琐，也容易出错；忘记创建，就没有缓冲，I/O 会很慢。Java 开发者也许会说，并非人人都想用缓冲，因此不该把它内置到基本机制里；把缓冲独立出来，让人自行选择是否使用更好。提供选择有好处，但接口应当让常见情况尽可能简单，参见原书第 6 页的公式。几乎所有文件 I/O 使用者都需要缓冲，因此应默认提供。少数不适合缓冲的情况，可以提供关闭机制。这个机制应在接口中清楚地独立出来，例如给 FileInputStream 提供另一种构造函数，或提供禁用、替换缓冲机制的方法，让多数开发者甚至无须知道它的存在。</p>
-<!-- SOURCE pdf-039-b001 -->
+
 <div id="pdf-039-b001" hidden></div>
 <p>Unix 系统调用的设计者则让常见情况很简单。例如，他们认识到顺序 I/O 最常见，就将其设为默认行为。利用 lseek 做随机访问依然相对容易，但只做顺序访问的开发者无须了解它。如果接口功能很多，但多数开发者只需知道其中几个，那么接口的实际复杂性，就只是那些常用功能的复杂性。</p>
-<!-- SOURCE pdf-039-b002 -->
+
 <div id="pdf-039-b002" hidden></div>
-<h2 id="ch04-section-09">4.8 小结<button type="button" class="copy-section" data-copy-section="ch04-section-09" aria-label="复制“4.8 小结”小节" title="复制“4.8 小结”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-039-b003 -->
+<h2 id="ch04-section-09">4.8 小结</h2>
+
 <div id="pdf-039-b003" hidden></div>
 <p>把模块接口与实现分开，就能向系统其他部分隐藏实现的复杂性。模块用户只需理解接口提供的抽象。设计类和其他模块时，最重要的是让它们具有深度：常见用法拥有简单接口，同时提供充足功能。这样才能隐藏尽可能多的复杂性。</p>
-<!-- SOURCE pdf-039-b004 -->
+
 <div id="pdf-039-b004" hidden></div>
 <div class="footnote">
-<hr />
+<hr>
 <ol>
 <li id="fn:ch04-1">
-<p>有些语言，主要来自研究领域，允许使用规约语言形式化地描述方法或函数的整体行为，并自动检查规约是否与实现相符。一个值得思考的问题是，这类形式化规约能否替代接口的非形式化部分。我目前认为，对开发者而言，用英语描述的接口，可能比形式化规约语言更直观、更容易理解。&#160;<a class="footnote-backref" href="#fnref:ch04-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>有些语言，主要来自研究领域，允许使用规约语言形式化地描述方法或函数的整体行为，并自动检查规约是否与实现相符。一个值得思考的问题是，这类形式化规约能否替代接口的非形式化部分。我目前认为，对开发者而言，用英语描述的接口，可能比形式化规约语言更直观、更容易理解。 <a class="footnote-backref" href="#fnref:ch04-1" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 </ol>
-</div><p class="copy-status" role="status" aria-live="polite"></p><script type="application/json" class="section-copy-data">{"ch04-section-01": "## 4.1 模块化设计\n\n模块化设计把软件系统分解为一组相对独立的模块。模块可以有多种形式，例如类、子系统或服务。理想情况下，每个模块完全独立于其他模块：开发者处理任何模块，都无须了解其他模块。此时，系统的复杂性就等于其中最复杂模块的复杂性。\n\n遗憾的是，这个理想无法实现。模块必须调用彼此的函数或方法来协作，因此必须了解对方的一些信息。模块之间会存在依赖：一个模块改变，其他模块可能需要相应改变。例如，方法的参数会在方法与调用它的代码之间建立依赖。如果所需参数发生变化，所有调用都必须修改，以符合新签名。依赖还有许多其他形式，而且可能相当隐蔽。模块化设计的目标，就是尽量减少模块间的依赖。\n\n为了管理依赖，我们把每个模块看作接口和实现两部分。接口包含在其他模块中工作的开发者使用该模块时必须知道的所有信息。接口通常描述模块做什么，无须交代如何做到；实现则包含兑现接口承诺的代码。开发者处理一个模块时，必须理解该模块的接口与实现，以及它所调用的其他模块的接口；无须理解其他模块的实现。\n\n以实现平衡树的模块为例。它可能有精密的代码，确保树始终保持平衡。但模块使用者看不到这种复杂性，只看到相对简单的接口，用于插入、删除和查找树中的节点。调用插入操作，只需要提供新节点的键和值；遍历树、分裂节点的机制不会出现在接口中。\n\n在本书中，模块指任何具有接口和实现的代码单元。面向对象编程语言中的每个类都是模块。类中的方法，或非面向对象语言中的函数，也可以看作模块：它们各自都有接口和实现，可以应用模块化设计技术。更高层的子系统和服务也是模块，其接口可能呈现为内核调用、HTTP 请求等不同形式。本书关于模块化设计的讨论多以类设计为中心，但这些技术与概念也适用于其他类型的模块。\n\n最好的模块，其接口远比实现简单。这有两个好处。首先，简单接口能尽量减少模块给系统其他部分带来的复杂性。其次，只要修改模块时接口保持不变，其他模块就不会受影响。接口远比实现简单，就意味着模块中有许多方面可以改变，而不影响其他模块。", "ch04-section-02": "## 4.2 接口包含什么？\n\n模块接口包含形式化信息与非形式化信息。形式化部分在代码中明确指定，其中一些正确性可以由编程语言检查。例如，方法的形式化接口就是签名，包括参数名称与类型、返回值类型，以及方法抛出的异常等信息。多数编程语言会检查每次方法调用，确保实参数量与类型符合签名。类的形式化接口包含所有公有方法的签名，以及所有公有变量的名称与类型。\n\n每个接口也包含非形式化要素。它们无法用编程语言能够理解或强制检查的方式指定。这些要素包括高层行为，例如某函数会删除由一个参数指定名称的文件。如果类的使用有限制，例如必须先调用某方法再调用另一个，这些限制也属于类接口。一般来说，只要开发者使用模块必须知道某项信息，它就是模块接口的一部分。接口的非形式化方面只能用注释描述，编程语言无法保证描述完整、准确[^ch04-1]。多数接口的非形式化部分，比形式化部分更庞大、更复杂。\n\n接口规定清楚的好处之一，是精确指出开发者使用相应模块需要知道什么。这有助于消除 2.2 节介绍的“未知的未知”。", "ch04-section-03": "## 4.3 抽象\n\n抽象与模块化设计密切相关。**抽象是一个实体的简化视图，省略了不重要的细节。**它让我们更容易思考和操作复杂事物。\n\n模块化编程中，每个模块通过接口提供一种抽象。接口呈现模块功能的简化视图；从模块抽象的角度看，实现细节不重要，因此被省略。\n\n抽象定义中的“不重要”至关重要。省略的不重要细节越多，抽象越好。但只有不重要的细节才能省略。抽象可能出现两种错误。第一，包含了并不重要的细节，使抽象无谓地复杂，增加使用者的认知负担。第二，省略了确实重要的细节，造成晦涩性：只看抽象的开发者，无法获得正确使用它所需的全部信息。省略重要细节的是虚假抽象：外表简单，实际并不简单。设计抽象要弄清哪些信息重要，并寻找能尽量减少这些重要信息数量的设计。\n\n以文件系统为例。它提供的抽象省略了许多细节，例如如何选择存储设备上的块来保存某个文件的数据。只要系统性能足够，这些细节对用户并不重要。但某些实现细节对用户很重要。多数文件系统在主存中缓存数据，为提高性能，可能推迟将新数据写入存储设备。数据库等应用需要确切知道数据何时写入存储，才能确保系统崩溃后数据仍被保留。因此，将数据刷新到外部存储的规则，必须在文件系统接口中可见。\n\n我们依靠抽象管理复杂性，这既发生在编程中，也遍及日常生活。微波炉内部有复杂的电子电路，把交流电转换成微波辐射，并将辐射分布在炉腔中。好在用户看到的抽象简单得多：几个按钮控制微波的时间与强度。汽车也提供简单的抽象，让我们无须理解电动机、电池电源管理、防抱死制动、巡航控制等机制，就能驾驶。", "ch04-section-04": "## 4.4 深模块\n\n最好的模块提供强大功能，同时拥有简单接口。我用“深”形容这类模块。要直观理解深度，可以像图 4.1 那样，用矩形表示每个模块。矩形面积与模块实现的功能成正比，顶边代表接口，顶边长度表示接口复杂性。最好的模块很深：简单接口后面隐藏着大量功能。深模块是好的抽象，因为用户只看得到其内部复杂性的一小部分。\n\n![图4.1：深模块与浅模块](https://yus3nable.github.io/read/a-philosophy-of-software-design/assets/pdf-035-img1.jpeg)\n\n**图 4.1：**深模块与浅模块。最好的模块是深模块，能通过简单接口访问大量功能。浅模块接口相对复杂，功能却不多，隐藏的复杂性也很少。图中 Interface 表示接口，是成本，越少越好；Functionality 表示功能，是收益，越多越好；Deep Module、Shallow Module 分别表示深模块和浅模块。\n\n模块深度是一种衡量成本与收益的方式。模块提供的收益是功能，以系统复杂性衡量的成本是接口。接口代表模块施加给系统其他部分的复杂性：接口越小、越简单，引入的复杂性越少。最好的模块收益最多、成本最少。接口有用，但接口更多、更大，未必更好！\n\nUnix 及 Linux 等后继操作系统提供的文件 I/O 机制，是深接口的出色例子。基本 I/O 系统调用只有五个，签名都很简单：\n\n```c\nint open(const char* path, int flags, mode_t permissions);\nssize_t read(int fd, void* buffer, size_t count);\nssize_t write(int fd, const void* buffer, size_t count);\noff_t lseek(int fd, off_t offset, int referencePosition);\nint close(int fd);\n```\n\nopen 接受 /a/b/c 这样的层级文件名，返回一个整数文件描述符，用它引用打开的文件。其他参数提供选项，例如以读方式还是写方式打开，文件不存在时是否创建，以及新建文件的访问权限。read 和 write 在应用内存中的缓冲区与文件之间传输信息；close 结束对文件的访问。多数文件按顺序访问，因此这是默认行为；需要随机访问时，可调用 lseek 改变当前访问位置。\n\n现代 Unix I/O 接口的实现需要数十万行代码，处理诸多复杂问题，例如：\n\n- 如何在磁盘上表示文件，以便高效访问？\n- 如何存储目录，如何处理层级路径名以找到它指向的文件？\n- 如何执行权限检查，防止一个用户修改或删除另一个用户的文件？\n- 如何实现文件访问？例如，怎样在中断处理程序与后台代码之间分配功能，两者如何安全通信？\n- 并发访问多个文件时，采用什么调度策略？\n- 如何在内存中缓存最近访问的文件数据，以减少磁盘访问？\n- 如何把磁盘、闪存驱动器等不同外部存储设备纳入同一个文件系统？\n\nUnix 文件系统实现负责处理所有这些问题及更多问题，调用系统调用的程序员看不到它们。多年来，Unix I/O 接口的实现发生了巨大变化，但五个基本内核调用始终没有改变。\n\n另一个深模块的例子，是 Go 或 Java 等语言中的垃圾回收器。这个模块完全没有接口，在后台悄然回收不再使用的内存。加入垃圾回收实际上会缩小系统整体接口，因为释放对象的接口被消除了。垃圾回收器实现很复杂，但使用语言的程序员看不到这种复杂性。\n\nUnix I/O、垃圾回收器这样的深模块，既容易使用，又隐藏了大量实现复杂性，因此提供了强大的抽象。", "ch04-section-05": "## 4.5 浅模块\n\n浅模块的接口相对于它提供的功能而言较为复杂。例如，实现链表的类就是浅模块。操作链表用不了多少代码，插入或删除元素只需几行，链表抽象隐藏不了多少细节。链表接口的复杂程度几乎与实现一样。浅类有时难以避免，但对管理复杂性帮助不大。\n\n下面是一个极端的浅方法例子，取自软件设计课的一个项目：\n\n```java\nprivate void addNullValueForAttribute(String attribute) {\n    data.put(attribute, null);\n}\n```\n\n从管理复杂性的角度看，这个方法让情况变糟。它的全部功能都能通过接口看见，没有提供抽象。例如，调用者很可能需要知道，属性会存进 data 变量。理解接口并不比理解完整实现更容易。如果把文档写完整，文档会比方法代码还长。调用它所需的按键次数，甚至多于直接操作 data 变量。这个方法增加了复杂性，让开发者多学一个新接口，却没有提供相应收益。\n\n### 危险信号：浅模块\n\n浅模块的接口相对于所提供的功能而言较复杂。它对抗复杂性的帮助很小，因为无需了解内部工作方式所带来的收益，被学习和使用接口的成本抵消。小模块往往较浅。", "ch04-section-06": "### 危险信号：浅模块\n\n浅模块的接口相对于所提供的功能而言较复杂。它对抗复杂性的帮助很小，因为无需了解内部工作方式所带来的收益，被学习和使用接口的成本抵消。小模块往往较浅。", "ch04-section-07": "## 4.6 类膨胀症\n\n遗憾的是，如今深类的价值尚未得到广泛认识。编程中的常见观念强调类要小，却忽视深度。学生常被教导，类设计最重要的事是把大类拆成小类。对方法也经常有类似建议：“超过 N 行的方法，都应该拆分成多个方法。”N 甚至可能只有 10。这会产生大量浅类、浅方法，增加系统整体复杂性。\n\n“类应该小”的做法走到极端，就形成我称为“类膨胀症”的现象。它源于“类很好，类越多就越好”的错误观念。这类系统鼓励开发者尽量减少每个新类的功能：需要更多功能，就增加更多类。类膨胀症可能让每个类单独看都简单，却增加了整个系统的复杂性。小类贡献的功能不多，因此需要很多类，每个又各有接口。这些接口累积起来，在系统层面造成巨大复杂性。每个类所需的样板代码，也会让编程风格变得冗长。", "ch04-section-08": "## 4.7 示例：Java 与 Unix I/O\n\nJava 类库是如今最显眼的类膨胀症实例之一。Java 语言本身并不要求大量小类，但这种文化似乎已经在 Java 社区扎根。例如，要打开文件并读取序列化对象，必须创建三个不同的对象：\n\n```java\nFileInputStream fileStream =\n    new FileInputStream(fileName);\nBufferedInputStream bufferedStream =\n    new BufferedInputStream(fileStream);\nObjectInputStream objectStream =\n    new ObjectInputStream(bufferedStream);\n```\n\nFileInputStream 对象只提供最基本的 I/O，既没有缓冲，也不能读写序列化对象。BufferedInputStream 为 FileInputStream 增加缓冲，ObjectInputStream 增加读写序列化对象的能力。上述代码中的前两个对象 fileStream 和 bufferedStream，在文件打开后就不再使用；后续操作全部通过 objectStream 进行。\n\n必须单独创建 BufferedInputStream 对象，显式要求缓冲，这一点格外烦琐，也容易出错；忘记创建，就没有缓冲，I/O 会很慢。Java 开发者也许会说，并非人人都想用缓冲，因此不该把它内置到基本机制里；把缓冲独立出来，让人自行选择是否使用更好。提供选择有好处，但接口应当让常见情况尽可能简单，参见原书第 6 页的公式。几乎所有文件 I/O 使用者都需要缓冲，因此应默认提供。少数不适合缓冲的情况，可以提供关闭机制。这个机制应在接口中清楚地独立出来，例如给 FileInputStream 提供另一种构造函数，或提供禁用、替换缓冲机制的方法，让多数开发者甚至无须知道它的存在。\n\nUnix 系统调用的设计者则让常见情况很简单。例如，他们认识到顺序 I/O 最常见，就将其设为默认行为。利用 lseek 做随机访问依然相对容易，但只做顺序访问的开发者无须了解它。如果接口功能很多，但多数开发者只需知道其中几个，那么接口的实际复杂性，就只是那些常用功能的复杂性。", "ch04-section-09": "## 4.8 小结\n\n把模块接口与实现分开，就能向系统其他部分隐藏实现的复杂性。模块用户只需理解接口提供的抽象。设计类和其他模块时，最重要的是让它们具有深度：常见用法拥有简单接口，同时提供充足功能。这样才能隐藏尽可能多的复杂性。\n\n[^ch04-1]: 有些语言，主要来自研究领域，允许使用规约语言形式化地描述方法或函数的整体行为，并自动检查规约是否与实现相符。一个值得思考的问题是，这类形式化规约能否替代接口的非形式化部分。我目前认为，对开发者而言，用英语描述的接口，可能比形式化规约语言更直观、更容易理解。"}</script></article>
-      <nav class="page-nav"><a rel="prev" href="ch03.html">← 第3章 代码能运行还不够</a><a rel="next" href="ch05.html">第5章 信息隐藏与信息泄漏 →</a></nav>
+</div></article>
+      <nav class="page-nav" aria-label="章节翻页"><a rel="prev" href="ch03.html"><small>← 上一篇</small>第3章 代码能运行还不够</a><a rel="next" href="ch05.html"><small>下一篇 →</small>第5章 信息隐藏与信息泄漏</a></nav>
     </main>
   </div>
+  <div class="mobile-dock" data-enhance hidden>
+    <button type="button" data-nav="outline"><svg aria-hidden="true"><use href="#list"/></svg>目录</button>
+    <button type="button" data-nav="search"><svg aria-hidden="true"><use href="#magnifier"/></svg>搜索</button>
+    <button type="button" data-bookmark aria-pressed="false"><svg aria-hidden="true"><use href="#saved"/></svg>书签</button>
+    <button type="button" data-open="notebook"><svg aria-hidden="true"><use href="#notepad"/></svg>笔记</button>
+    <button type="button" data-open="font-menu"><span aria-hidden="true">Aa</span>设置</button>
+  </div>
+  <div class="quick-actions" data-enhance hidden>
+    <button type="button" id="back-to-reading" hidden>← 回到刚才</button>
+    <button type="button" data-nav="outline" class="focus-control" aria-label="目录"><svg aria-hidden="true"><use href="#list"/></svg></button>
+    <button type="button" data-open="font-menu" class="focus-control" aria-label="阅读设置">Aa</button>
+    <button type="button" id="exit-focus" hidden>退出专注</button>
+  </div>
+  <div id="excerpt-tools" hidden>
+    <button type="button" id="highlight-text">划线</button>
+    <button type="button" id="annotate-text">写笔记</button>
+  </div>
+  <dialog id="nav-panel" class="panel" aria-labelledby="drawer-title" closedby="any">
+    <div class="panel-head"><h1 id="drawer-title">目录</h1><button type="button" data-close aria-label="关闭目录" autofocus>×</button></div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图" closedby="any">
+    <div class="viewer-controls">
+      <button type="button" data-zoom="-1" aria-label="缩小图片">−</button>
+      <button type="button" data-zoom="reset">适应屏幕</button>
+      <button type="button" data-zoom="1" aria-label="放大图片">＋</button>
+      <a id="image-video" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a id="image-source" target="_blank" rel="noopener">原图</a>
+      <button type="button" data-close aria-label="关闭大图" autofocus>×</button>
+    </div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="图片滚动区"><img alt=""></div>
+    <p class="viewer-caption"></p>
+  </dialog>
+  <script id="page-data" type="application/json">{"id":"a-philosophy-of-software-design","book":"软件设计的哲学","page":"ch04","title":"第4章 模块应该有深度","route":"pages/ch04.html","version":"37703adcf9f6cfea","single":false,"outlineVersion":"f0f2590b5b56bcc5","kind":"书籍"}</script>
+  <script class="section-copy-data" type="application/json">{"chunks":[{"id":"ch04-section-01","level":2,"text":"## 4.1 模块化设计\n\n模块化设计把软件系统分解为一组相对独立的模块。模块可以有多种形式，例如类、子系统或服务。理想情况下，每个模块完全独立于其他模块：开发者处理任何模块，都无须了解其他模块。此时，系统的复杂性就等于其中最复杂模块的复杂性。\n\n遗憾的是，这个理想无法实现。模块必须调用彼此的函数或方法来协作，因此必须了解对方的一些信息。模块之间会存在依赖：一个模块改变，其他模块可能需要相应改变。例如，方法的参数会在方法与调用它的代码之间建立依赖。如果所需参数发生变化，所有调用都必须修改，以符合新签名。依赖还有许多其他形式，而且可能相当隐蔽。模块化设计的目标，就是尽量减少模块间的依赖。\n\n为了管理依赖，我们把每个模块看作接口和实现两部分。接口包含在其他模块中工作的开发者使用该模块时必须知道的所有信息。接口通常描述模块做什么，无须交代如何做到；实现则包含兑现接口承诺的代码。开发者处理一个模块时，必须理解该模块的接口与实现，以及它所调用的其他模块的接口；无须理解其他模块的实现。\n\n以实现平衡树的模块为例。它可能有精密的代码，确保树始终保持平衡。但模块使用者看不到这种复杂性，只看到相对简单的接口，用于插入、删除和查找树中的节点。调用插入操作，只需要提供新节点的键和值；遍历树、分裂节点的机制不会出现在接口中。\n\n在本书中，模块指任何具有接口和实现的代码单元。面向对象编程语言中的每个类都是模块。类中的方法，或非面向对象语言中的函数，也可以看作模块：它们各自都有接口和实现，可以应用模块化设计技术。更高层的子系统和服务也是模块，其接口可能呈现为内核调用、HTTP 请求等不同形式。本书关于模块化设计的讨论多以类设计为中心，但这些技术与概念也适用于其他类型的模块。\n\n最好的模块，其接口远比实现简单。这有两个好处。首先，简单接口能尽量减少模块给系统其他部分带来的复杂性。其次，只要修改模块时接口保持不变，其他模块就不会受影响。接口远比实现简单，就意味着模块中有许多方面可以改变，而不影响其他模块。"},{"id":"ch04-section-02","level":2,"text":"## 4.2 接口包含什么？\n\n模块接口包含形式化信息与非形式化信息。形式化部分在代码中明确指定，其中一些正确性可以由编程语言检查。例如，方法的形式化接口就是签名，包括参数名称与类型、返回值类型，以及方法抛出的异常等信息。多数编程语言会检查每次方法调用，确保实参数量与类型符合签名。类的形式化接口包含所有公有方法的签名，以及所有公有变量的名称与类型。\n\n每个接口也包含非形式化要素。它们无法用编程语言能够理解或强制检查的方式指定。这些要素包括高层行为，例如某函数会删除由一个参数指定名称的文件。如果类的使用有限制，例如必须先调用某方法再调用另一个，这些限制也属于类接口。一般来说，只要开发者使用模块必须知道某项信息，它就是模块接口的一部分。接口的非形式化方面只能用注释描述，编程语言无法保证描述完整、准确[^ch04-1]。多数接口的非形式化部分，比形式化部分更庞大、更复杂。\n\n接口规定清楚的好处之一，是精确指出开发者使用相应模块需要知道什么。这有助于消除 2.2 节介绍的“未知的未知”。","refs":["ch04-1"]},{"id":"ch04-section-03","level":2,"text":"## 4.3 抽象\n\n抽象与模块化设计密切相关。**抽象是一个实体的简化视图，省略了不重要的细节。**它让我们更容易思考和操作复杂事物。\n\n模块化编程中，每个模块通过接口提供一种抽象。接口呈现模块功能的简化视图；从模块抽象的角度看，实现细节不重要，因此被省略。\n\n抽象定义中的“不重要”至关重要。省略的不重要细节越多，抽象越好。但只有不重要的细节才能省略。抽象可能出现两种错误。第一，包含了并不重要的细节，使抽象无谓地复杂，增加使用者的认知负担。第二，省略了确实重要的细节，造成晦涩性：只看抽象的开发者，无法获得正确使用它所需的全部信息。省略重要细节的是虚假抽象：外表简单，实际并不简单。设计抽象要弄清哪些信息重要，并寻找能尽量减少这些重要信息数量的设计。\n\n以文件系统为例。它提供的抽象省略了许多细节，例如如何选择存储设备上的块来保存某个文件的数据。只要系统性能足够，这些细节对用户并不重要。但某些实现细节对用户很重要。多数文件系统在主存中缓存数据，为提高性能，可能推迟将新数据写入存储设备。数据库等应用需要确切知道数据何时写入存储，才能确保系统崩溃后数据仍被保留。因此，将数据刷新到外部存储的规则，必须在文件系统接口中可见。\n\n我们依靠抽象管理复杂性，这既发生在编程中，也遍及日常生活。微波炉内部有复杂的电子电路，把交流电转换成微波辐射，并将辐射分布在炉腔中。好在用户看到的抽象简单得多：几个按钮控制微波的时间与强度。汽车也提供简单的抽象，让我们无须理解电动机、电池电源管理、防抱死制动、巡航控制等机制，就能驾驶。"},{"id":"ch04-section-04","level":2,"text":"## 4.4 深模块\n\n最好的模块提供强大功能，同时拥有简单接口。我用“深”形容这类模块。要直观理解深度，可以像图 4.1 那样，用矩形表示每个模块。矩形面积与模块实现的功能成正比，顶边代表接口，顶边长度表示接口复杂性。最好的模块很深：简单接口后面隐藏着大量功能。深模块是好的抽象，因为用户只看得到其内部复杂性的一小部分。\n\n![图4.1：深模块与浅模块](https://yus3nable.github.io/read/a-philosophy-of-software-design/assets/pdf-035-img1.jpeg)\n\n**图 4.1：**深模块与浅模块。最好的模块是深模块，能通过简单接口访问大量功能。浅模块接口相对复杂，功能却不多，隐藏的复杂性也很少。图中 Interface 表示接口，是成本，越少越好；Functionality 表示功能，是收益，越多越好；Deep Module、Shallow Module 分别表示深模块和浅模块。\n\n模块深度是一种衡量成本与收益的方式。模块提供的收益是功能，以系统复杂性衡量的成本是接口。接口代表模块施加给系统其他部分的复杂性：接口越小、越简单，引入的复杂性越少。最好的模块收益最多、成本最少。接口有用，但接口更多、更大，未必更好！\n\nUnix 及 Linux 等后继操作系统提供的文件 I/O 机制，是深接口的出色例子。基本 I/O 系统调用只有五个，签名都很简单：\n\n```c\nint open(const char* path, int flags, mode_t permissions);\nssize_t read(int fd, void* buffer, size_t count);\nssize_t write(int fd, const void* buffer, size_t count);\noff_t lseek(int fd, off_t offset, int referencePosition);\nint close(int fd);\n```\n\nopen 接受 /a/b/c 这样的层级文件名，返回一个整数文件描述符，用它引用打开的文件。其他参数提供选项，例如以读方式还是写方式打开，文件不存在时是否创建，以及新建文件的访问权限。read 和 write 在应用内存中的缓冲区与文件之间传输信息；close 结束对文件的访问。多数文件按顺序访问，因此这是默认行为；需要随机访问时，可调用 lseek 改变当前访问位置。\n\n现代 Unix I/O 接口的实现需要数十万行代码，处理诸多复杂问题，例如：\n\n- 如何在磁盘上表示文件，以便高效访问？\n- 如何存储目录，如何处理层级路径名以找到它指向的文件？\n- 如何执行权限检查，防止一个用户修改或删除另一个用户的文件？\n- 如何实现文件访问？例如，怎样在中断处理程序与后台代码之间分配功能，两者如何安全通信？\n- 并发访问多个文件时，采用什么调度策略？\n- 如何在内存中缓存最近访问的文件数据，以减少磁盘访问？\n- 如何把磁盘、闪存驱动器等不同外部存储设备纳入同一个文件系统？\n\nUnix 文件系统实现负责处理所有这些问题及更多问题，调用系统调用的程序员看不到它们。多年来，Unix I/O 接口的实现发生了巨大变化，但五个基本内核调用始终没有改变。\n\n另一个深模块的例子，是 Go 或 Java 等语言中的垃圾回收器。这个模块完全没有接口，在后台悄然回收不再使用的内存。加入垃圾回收实际上会缩小系统整体接口，因为释放对象的接口被消除了。垃圾回收器实现很复杂，但使用语言的程序员看不到这种复杂性。\n\nUnix I/O、垃圾回收器这样的深模块，既容易使用，又隐藏了大量实现复杂性，因此提供了强大的抽象。"},{"id":"ch04-section-05","level":2,"text":"## 4.5 浅模块\n\n浅模块的接口相对于它提供的功能而言较为复杂。例如，实现链表的类就是浅模块。操作链表用不了多少代码，插入或删除元素只需几行，链表抽象隐藏不了多少细节。链表接口的复杂程度几乎与实现一样。浅类有时难以避免，但对管理复杂性帮助不大。\n\n下面是一个极端的浅方法例子，取自软件设计课的一个项目：\n\n```java\nprivate void addNullValueForAttribute(String attribute) {\n    data.put(attribute, null);\n}\n```\n\n从管理复杂性的角度看，这个方法让情况变糟。它的全部功能都能通过接口看见，没有提供抽象。例如，调用者很可能需要知道，属性会存进 data 变量。理解接口并不比理解完整实现更容易。如果把文档写完整，文档会比方法代码还长。调用它所需的按键次数，甚至多于直接操作 data 变量。这个方法增加了复杂性，让开发者多学一个新接口，却没有提供相应收益。"},{"id":"ch04-section-06","level":3,"text":"### 危险信号：浅模块\n\n浅模块的接口相对于所提供的功能而言较复杂。它对抗复杂性的帮助很小，因为无需了解内部工作方式所带来的收益，被学习和使用接口的成本抵消。小模块往往较浅。"},{"id":"ch04-section-07","level":2,"text":"## 4.6 类膨胀症\n\n遗憾的是，如今深类的价值尚未得到广泛认识。编程中的常见观念强调类要小，却忽视深度。学生常被教导，类设计最重要的事是把大类拆成小类。对方法也经常有类似建议：“超过 N 行的方法，都应该拆分成多个方法。”N 甚至可能只有 10。这会产生大量浅类、浅方法，增加系统整体复杂性。\n\n“类应该小”的做法走到极端，就形成我称为“类膨胀症”的现象。它源于“类很好，类越多就越好”的错误观念。这类系统鼓励开发者尽量减少每个新类的功能：需要更多功能，就增加更多类。类膨胀症可能让每个类单独看都简单，却增加了整个系统的复杂性。小类贡献的功能不多，因此需要很多类，每个又各有接口。这些接口累积起来，在系统层面造成巨大复杂性。每个类所需的样板代码，也会让编程风格变得冗长。"},{"id":"ch04-section-08","level":2,"text":"## 4.7 示例：Java 与 Unix I/O\n\nJava 类库是如今最显眼的类膨胀症实例之一。Java 语言本身并不要求大量小类，但这种文化似乎已经在 Java 社区扎根。例如，要打开文件并读取序列化对象，必须创建三个不同的对象：\n\n```java\nFileInputStream fileStream =\n    new FileInputStream(fileName);\nBufferedInputStream bufferedStream =\n    new BufferedInputStream(fileStream);\nObjectInputStream objectStream =\n    new ObjectInputStream(bufferedStream);\n```\n\nFileInputStream 对象只提供最基本的 I/O，既没有缓冲，也不能读写序列化对象。BufferedInputStream 为 FileInputStream 增加缓冲，ObjectInputStream 增加读写序列化对象的能力。上述代码中的前两个对象 fileStream 和 bufferedStream，在文件打开后就不再使用；后续操作全部通过 objectStream 进行。\n\n必须单独创建 BufferedInputStream 对象，显式要求缓冲，这一点格外烦琐，也容易出错；忘记创建，就没有缓冲，I/O 会很慢。Java 开发者也许会说，并非人人都想用缓冲，因此不该把它内置到基本机制里；把缓冲独立出来，让人自行选择是否使用更好。提供选择有好处，但接口应当让常见情况尽可能简单，参见原书第 6 页的公式。几乎所有文件 I/O 使用者都需要缓冲，因此应默认提供。少数不适合缓冲的情况，可以提供关闭机制。这个机制应在接口中清楚地独立出来，例如给 FileInputStream 提供另一种构造函数，或提供禁用、替换缓冲机制的方法，让多数开发者甚至无须知道它的存在。\n\nUnix 系统调用的设计者则让常见情况很简单。例如，他们认识到顺序 I/O 最常见，就将其设为默认行为。利用 lseek 做随机访问依然相对容易，但只做顺序访问的开发者无须了解它。如果接口功能很多，但多数开发者只需知道其中几个，那么接口的实际复杂性，就只是那些常用功能的复杂性。"},{"id":"ch04-section-09","level":2,"text":"## 4.8 小结\n\n把模块接口与实现分开，就能向系统其他部分隐藏实现的复杂性。模块用户只需理解接口提供的抽象。设计类和其他模块时，最重要的是让它们具有深度：常见用法拥有简单接口，同时提供充足功能。这样才能隐藏尽可能多的复杂性。"}],"notes":{"ch04-1":"[^ch04-1]: 有些语言，主要来自研究领域，允许使用规约语言形式化地描述方法或函数的整体行为，并自动检查规约是否与实现相符。一个值得思考的问题是，这类形式化规约能否替代接口的非形式化部分。我目前认为，对开发者而言，用英语描述的接口，可能比形式化规约语言更直观、更容易理解。"}}</script>
+  <dialog id="font-menu" class="panel settings" aria-labelledby="settings-title" closedby="any">
+  <div class="panel-head"><h1 id="settings-title">阅读设置</h1><button type="button" data-close aria-label="关闭阅读设置" autofocus>×</button></div>
+  <div class="setting-row"><span>字号</span><div class="segments">
+    <button id="font-down" data-font="-1" type="button">缩小</button>
+    <button id="font-reset" data-font="reset" type="button">默认</button>
+    <button id="font-up" data-font="1" type="button">放大</button>
+  </div></div>
+  <label class="setting-row">主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+  <label class="setting-row">正文字体<select data-pref="face"><option value="sans">系统黑体</option><option value="serif">宋体</option><option value="kai">楷体</option></select></label>
+  <label class="setting-row">行距<select data-pref="leading"><option value="tight">紧凑</option><option value="normal">标准</option><option value="loose">宽松</option></select></label>
+  <label class="setting-row">正文宽度<select data-pref="measure"><option value="narrow">较窄</option><option value="normal">标准</option><option value="wide">较宽</option></select></label>
+  <label class="setting-row">代码自动换行<input type="checkbox" data-pref="wrap"></label>
+  <label class="setting-row">复制小节时带上出处<input type="checkbox" data-pref="cite"></label>
+  <label class="setting-row reader-only">专注阅读<input type="checkbox" data-pref="immersive"></label>
+  <p class="storage-warning" hidden>浏览器无法保存偏好，本页仍可使用。</p>
+</dialog>
+
+<dialog id="notebook" class="panel notebook" aria-labelledby="notebook-title" closedby="any">
+  <div class="panel-head"><h1 id="notebook-title">书签和笔记</h1><button type="button" data-close aria-label="关闭笔记" autofocus>×</button></div>
+  <div class="notebook-controls">
+    <select id="note-book" aria-label="筛选资料"><option value="">全部资料</option></select>
+    <select id="note-kind" aria-label="筛选笔记类型">
+      <option value="">全部类型</option><option value="bookmark">书签</option><option value="highlight">划线</option><option value="note">笔记</option>
+      <option>没懂</option><option>值得复习</option><option>可以实践</option>
+    </select>
+    <input type="search" id="note-search" placeholder="查找摘录和笔记" aria-label="查找摘录和笔记">
+  </div>
+  <div class="note-list"></div>
+  <div class="panel-foot">
+    <button class="reader-only action" id="write-note" type="button">写笔记</button>
+    <button type="button" id="export-md">导出 Markdown</button>
+    <button type="button" id="export-json">备份全部</button>
+    <button type="button" id="import-json">导入备份</button>
+    <input type="file" id="note-file" accept=".json,application/json" hidden>
+  </div>
+  <p class="storage-hint">笔记和进度仅保存在此浏览器。可用 JSON 备份在其他设备恢复。</p>
+  <p id="note-status" role="status"></p>
+</dialog>
+
+<dialog id="note-edit" class="panel" aria-labelledby="edit-title" closedby="closerequest">
+  <form id="edit-form">
+    <div class="panel-head"><h1 id="edit-title">写笔记</h1><button type="button" data-close aria-label="关闭编辑">×</button></div>
+    <p class="note-origin"></p>
+    <blockquote class="note-quote" hidden></blockquote>
+    <textarea id="note-text" maxlength="12000" aria-label="笔记内容" placeholder="记录此刻的想法…" rows="5" autofocus></textarea>
+    <div class="panel-foot">
+      <select id="note-label" aria-label="笔记标签"><option value="">不加标签</option><option>没懂</option><option>值得复习</option><option>可以实践</option></select>
+      <button type="button" data-close>取消</button>
+      <button type="submit" class="action">保存</button>
+    </div>
+    <p role="status" class="edit-status"></p>
+  </form>
+</dialog>
+
+<p id="notice" class="toast" role="status" aria-live="polite"></p>
+
 </body>
 </html>

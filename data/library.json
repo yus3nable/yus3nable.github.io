@@ -6,18 +6,39 @@
     "kind": "课程",
     "detail": "蒋炎岩 · 2026 · 30 课",
     "description": "从进程与系统调用出发，走过并发、存储与安全，理解软件怎样在硬件上运行。",
-    "topics": ["操作系统", "并发", "AI", "系统调用"],
+    "topics": [
+      "操作系统",
+      "并发",
+      "AI",
+      "系统调用"
+    ],
     "url": "https://yus3nable.github.io/nju-os-reading/",
     "searchPath": "assets/search.json",
     "updated": "2026-10-27",
-    "cover": "nju.svg"
+    "cover": "nju.svg",
+    "coverStyle": {
+      "paper": "#b16449",
+      "ink": "#faf3e7",
+      "lines": [
+        "南京大学",
+        "操作系统"
+      ],
+      "caption": "2026",
+      "footer": "OPERATING SYSTEMS",
+      "motif": "tree"
+    },
+    "aliases": [
+      "南大操作系统",
+      "NJU OS",
+      "OS课"
+    ]
   },
   {
     "id": "nju-gense-2026",
     "title": "南京大学生成式软件工程",
     "subtitle": "2026 南京大学 · 蒋炎岩",
     "kind": "课程",
-    "detail": "蒋炎岩 · 2026 · 已上线 13 课",
+    "detail": "蒋炎岩 · 2026 · 已上线 {lessons} 课",
     "description": "从 Agent 的日常用法出发，学习需求、架构、软件演化与质量保障。",
     "topics": [
       "软件工程",
@@ -45,6 +66,21 @@
       "bilibili:video:BV1ej4g6xESc:p1",
       "bilibili:video:BV1LaW36WErp:p1",
       "bilibili:video:BV1wysu6hEkz:p1"
+    ],
+    "coverStyle": {
+      "paper": "#756f5c",
+      "ink": "#faf3e7",
+      "lines": [
+        "生成式",
+        "软件工程"
+      ],
+      "caption": "NJU / 2026",
+      "footer": "GENERATIVE SOFTWARE",
+      "motif": "tree"
+    },
+    "aliases": [
+      "生成式软件工程",
+      "GenSE"
     ]
   },
   {
@@ -54,11 +90,30 @@
     "kind": "书籍",
     "detail": "OSTEP · 50 章 · 7 个附录",
     "description": "围绕虚拟化、并发与持久性，用问题、代码与实验，逐步理解操作系统的设计。",
-    "topics": ["操作系统", "虚拟化", "并发", "文件系统"],
+    "topics": [
+      "操作系统",
+      "虚拟化",
+      "并发",
+      "文件系统"
+    ],
     "url": "https://yus3nable.github.io/ostep-zh-markdown/",
     "searchPath": "search/search_index.json",
     "updated": "2026-10-12",
-    "cover": "ostep.svg"
+    "cover": "ostep.svg",
+    "coverStyle": {
+      "paper": "#e8e2d5",
+      "ink": "#474b3e",
+      "lines": [
+        "操作系统",
+        "导论"
+      ],
+      "caption": "OSTEP",
+      "footer": "THREE EASY PIECES",
+      "motif": "circles"
+    },
+    "aliases": [
+      "OSTEP"
+    ]
   },
   {
     "id": "programmer-self-cultivation-reading",
@@ -67,11 +122,31 @@
     "kind": "书籍",
     "detail": "13 章 · Linux 与 Windows",
     "description": "沿着一个 C/C++ 程序的生成与执行，读懂目标文件、链接器、装载器和运行库。",
-    "topics": ["系统编程", "C++", "链接", "ELF", "运行库"],
+    "topics": [
+      "系统编程",
+      "C++",
+      "链接",
+      "ELF",
+      "运行库"
+    ],
     "url": "https://yus3nable.github.io/programmer-self-cultivation-reading/",
     "searchPath": "search/search_index.json",
     "updated": "2026-10-12",
-    "cover": "programmer.svg"
+    "cover": "programmer.svg",
+    "coverStyle": {
+      "paper": "#343b34",
+      "ink": "#f0eadc",
+      "lines": [
+        "程序员的",
+        "自我修养"
+      ],
+      "caption": "C / C++",
+      "footer": "LINKING & LOADING",
+      "motif": "grid"
+    },
+    "aliases": [
+      "程序员自我修养"
+    ]
   },
   {
     "id": "bv1lsht6feaq",
@@ -80,12 +155,31 @@
     "kind": "文章",
     "detail": "Lauren Tan · 64 分钟",
     "description": "从信任阶梯与验证循环，到工程环境、内外循环和多 agent 协作，理解如何扩大 AI 编程的产出。",
-    "topics": ["AI", "Agent", "编程", "pstack", "工程效率"],
+    "topics": [
+      "AI",
+      "Agent",
+      "编程",
+      "pstack",
+      "工程效率"
+    ],
     "url": "https://yus3nable.github.io/read/bv1lsht6feaq/",
     "searchPath": "search.json",
     "updated": "2026-10-29",
     "cover": "lauren-tan.svg",
-    "source_keys": ["bilibili:video:BV1LSHt6FEAq:p1"]
+    "source_keys": [
+      "bilibili:video:BV1LSHt6FEAq:p1"
+    ],
+    "coverStyle": {
+      "paper": "#e1d0bd",
+      "ink": "#534638",
+      "lines": [
+        "Lauren Tan",
+        "AI 工作流"
+      ],
+      "caption": "64 MIN",
+      "footer": "AGENTS & WORKFLOWS",
+      "motif": "lines"
+    }
   },
   {
     "id": "bv1a5sf6neqv",
@@ -106,7 +200,18 @@
     "cover": "fanruan.svg",
     "source_keys": [
       "bilibili:video:BV1A5sf6NEqV:p1"
-    ]
+    ],
+    "coverStyle": {
+      "paper": "#d9d5c5",
+      "ink": "#454a3e",
+      "lines": [
+        "数据治理",
+        "AI 落地"
+      ],
+      "caption": "94 MIN",
+      "footer": "DATA & BUSINESS",
+      "motif": "lines"
+    }
   },
   {
     "id": "learning-compression-engineering",
@@ -127,7 +232,18 @@
     "cover": "learning-compression.svg",
     "source_keys": [
       "gemini-chat:learning-compression-20261106"
-    ]
+    ],
+    "coverStyle": {
+      "paper": "#dfd8ec",
+      "ink": "#4f4059",
+      "lines": [
+        "信息压缩",
+        "工程判断"
+      ],
+      "caption": "LEARNING",
+      "footer": "ENGINEERING JUDGMENT",
+      "motif": "lines"
+    }
   },
   {
     "id": "a-philosophy-of-software-design",
@@ -149,6 +265,20 @@
     "cover": "software-design.svg",
     "source_keys": [
       "isbn:978-1-7321022-0-0:edition:1.01"
+    ],
+    "coverStyle": {
+      "paper": "#c7c5b5",
+      "ink": "#3f493e",
+      "lines": [
+        "软件设计",
+        "的哲学"
+      ],
+      "caption": "JOHN OUSTERHOUT",
+      "footer": "A PHILOSOPHY OF DESIGN",
+      "motif": "tree"
+    },
+    "aliases": [
+      "APOSD"
     ]
   },
   {
@@ -171,6 +301,22 @@
     "cover": "database.svg",
     "source_keys": [
       "isbn:978-0-07-802215-9:edition:7"
+    ],
+    "coverStyle": {
+      "paper": "#d5c8b7",
+      "ink": "#4e4439",
+      "lines": [
+        "数据库",
+        "系统概念"
+      ],
+      "caption": "SEVENTH EDITION",
+      "footer": "DATABASE SYSTEM CONCEPTS",
+      "motif": "tree"
+    },
+    "aliases": [
+      "数据库系统概念",
+      "数据库书",
+      "DBSC"
     ]
   },
   {
@@ -192,6 +338,17 @@
     "cover": "callback.svg",
     "source_keys": [
       "gemini:c3edf405b66d8fef"
-    ]
+    ],
+    "coverStyle": {
+      "paper": "#cfdad9",
+      "ink": "#35484a",
+      "lines": [
+        "回调",
+        "与异步 IO"
+      ],
+      "caption": "CALLBACK",
+      "footer": "SYSTEM DESIGN",
+      "motif": "lines"
+    }
   }
 ]

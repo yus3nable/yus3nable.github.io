@@ -5,3 +5,8 @@ maintenance/screenshots/
 __pycache__/
 
 maintenance/*-search-source.json
+
+maintenance/generated.json
+.build-*/
+.venv/
+.ruff_cache/

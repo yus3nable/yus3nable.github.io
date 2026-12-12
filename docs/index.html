@@ -2,50 +2,268 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#faf9f5"> <!-- taste-skill-ignore: 用户明确指定 Claude 暖色系。 -->
-  <meta name="description" content="yus3nable 的个人阅读室。汇集课程、书籍与图文笔记，在线阅读、全文搜索，随时接着读。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="yus3nable 的个人阅读室。课程、书籍与图文笔记。">
   <title>我的阅读室 · yus3nable</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <script src="assets/theme.js?v=1793454046822371719"></script>
-  <link rel="stylesheet" href="assets/style.css?v=1793454046822371719">
-  <link rel="stylesheet" href="assets/theme.css?v=1793454046822371719">
-  <script defer src="assets/app.js?v=1793454046822371719"></script>
+  <script src="assets/theme.js?v=d758743e1467481e"></script>
+  <link rel="stylesheet" href="assets/theme.css?v=d758743e1467481e">
+  <link rel="stylesheet" href="assets/style.css?v=d758743e1467481e">
+  <link rel="modulepreload" href="assets/text.js?v=d758743e1467481e">
+  <script type="module" src="assets/app.js?v=d758743e1467481e"></script>
 </head>
-<body>
-  <a class="skip-link" href="#library">跳到资料库</a>
+<body class="home" id="top">
+  <a class="skip-link" tabindex="0" href="#library">跳到资料库</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+  <symbol id="notepad" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-2v18m3-13h5m-5 4h4"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="compact" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></symbol>
+  <symbol id="expanded" viewBox="0 0 24 24"><path d="M3 4h5v6H3zM3 14h5v6H3zM12 5h9m-9 4h6m-6 6h9m-9 4h6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
   <div class="page-shell">
-    <header class="site-header" id="top">
-      <a class="wordmark" href="./" aria-label="yus3nable 阅读室首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9C12 5 6 5 3 6v19c5-1 9 0 13 3 4-3 8-4 13-3V6c-3-1-9-1-13 3Z"/><path d="M16 9v19"/></svg><span>yus3nable</span></a>
-      <nav aria-label="主导航"><a class="header-link" href="#library">资料库</a><a class="header-link" href="https://github.com/yus3nable" target="_blank" rel="noopener noreferrer">GitHub</a><div class="font-settings"><button id="font-menu-toggle" class="font-menu-toggle" type="button" aria-label="调整字号" aria-expanded="false" aria-controls="font-menu" title="调整字号"><span aria-hidden="true">Aa</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="font-menu" class="font-menu" role="group" aria-label="字号设置" hidden><button id="font-down" type="button" aria-label="缩小字号">缩小</button><button id="font-reset" type="button" aria-label="恢复默认字号">默认</button><button id="font-up" type="button" aria-label="放大字号">放大</button></div></div><button class="theme-toggle" type="button" aria-label="切换到夜间模式" aria-pressed="false" title="切换到夜间模式"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="yus3nable 阅读室首页"><svg aria-hidden="true"><use href="#book"/></svg>yus3nable</a>
+      <div class="tools" data-enhance hidden>
+  <button class="icon-btn notes-toggle" type="button" aria-label="书签和笔记" title="书签和笔记" data-open="notebook">
+    <svg aria-hidden="true"><use href="#notepad"/></svg>
+  </button>
+  <button class="font-toggle" type="button" aria-haspopup="dialog" aria-controls="font-menu" aria-label="阅读设置" title="阅读设置" data-open="font-menu">Aa</button>
+  <button class="icon-btn theme-toggle" type="button" aria-label="切换到夜间模式" title="切换到夜间模式" aria-pressed="false">
+    <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+    <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+  </button>
+</div>
+
     </header>
     <main>
-      <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">我的阅读室</h1>
-        <p class="intro-copy">课程、书籍与图文笔记，随时接着读。</p>
+      <div class="intro">
+        <h1>我的阅读室</h1>
+        <button class="text-btn" type="button" id="show-notes" data-open="notebook" data-enhance hidden>书签和笔记 <span aria-hidden="true">↗</span></button>
+      </div>
+      <section id="continue-reading" aria-labelledby="recent-title" hidden>
+        <div class="bar"><h2 id="recent-title">最近在读</h2><button id="dismiss-continue" type="button">收起</button></div>
+        <div id="recent-items"></div>
       </section>
-      <aside id="continue-reading" class="continue-reading" hidden><div><span class="continue-caption">上次打开</span><a id="continue-link" href="#library"></a></div><button id="dismiss-continue" type="button" aria-label="隐藏继续阅读">×</button></aside>
-      <section id="library" class="library" aria-labelledby="library-title">
-        <div class="library-heading"><h2 id="library-title">全部内容 <span class="collection-total">10</span></h2><div class="filters" role="group" aria-label="内容类型"><button type="button" data-filter="全部" aria-pressed="true">全部</button><button type="button" data-filter="课程" aria-pressed="false">课程</button><button type="button" data-filter="书籍" aria-pressed="false">书籍</button><button type="button" data-filter="文章" aria-pressed="false">文章</button></div></div>
-        <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><label class="sr-only" for="search">搜索课程、书籍与正文</label><input id="search" type="search" placeholder="搜索课程、书籍与正文" autocomplete="off"><span class="search-shortcut" aria-hidden="true">/</span></div>
-        <p class="search-status" id="search-status" role="status" hidden></p>
-        <div class="collection-list" id="collection-list"><article class="collection" data-id="nju-os-reading" style="--order:0"><a class="cover-link" href="https://yus3nable.github.io/nju-os-reading/" aria-label="阅读南京大学操作系统"><img src="assets/nju.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">课程 · 蒋炎岩 · 2026 · 30 课</p><h3><a href="https://yus3nable.github.io/nju-os-reading/">南京大学操作系统</a></h3><p class="collection-description">从进程与系统调用出发，走过并发、存储与安全，理解软件怎样在硬件上运行。</p></div><a class="read-link" href="https://yus3nable.github.io/nju-os-reading/" aria-label="开始阅读南京大学操作系统">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="nju-gense-2026" style="--order:1"><a class="cover-link" href="https://yus3nable.github.io/read/nju-gense-2026/" aria-label="阅读南京大学生成式软件工程"><img src="assets/gense.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">课程 · 蒋炎岩 · 2026 · 已上线 13 课</p><h3><a href="https://yus3nable.github.io/read/nju-gense-2026/">南京大学生成式软件工程</a></h3><p class="collection-description">从 Agent 的日常用法出发，学习需求、架构、软件演化与质量保障。</p></div><a class="read-link" href="https://yus3nable.github.io/read/nju-gense-2026/" aria-label="开始阅读南京大学生成式软件工程">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="ostep-zh-markdown" style="--order:2"><a class="cover-link" href="https://yus3nable.github.io/ostep-zh-markdown/" aria-label="阅读操作系统导论"><img src="assets/ostep.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">书籍 · OSTEP · 50 章 · 7 个附录</p><h3><a href="https://yus3nable.github.io/ostep-zh-markdown/">操作系统导论</a></h3><p class="collection-description">围绕虚拟化、并发与持久性，用问题、代码与实验，逐步理解操作系统的设计。</p></div><a class="read-link" href="https://yus3nable.github.io/ostep-zh-markdown/" aria-label="开始阅读操作系统导论">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="programmer-self-cultivation-reading" style="--order:3"><a class="cover-link" href="https://yus3nable.github.io/programmer-self-cultivation-reading/" aria-label="阅读程序员的自我修养"><img src="assets/programmer.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">书籍 · 13 章 · Linux 与 Windows</p><h3><a href="https://yus3nable.github.io/programmer-self-cultivation-reading/">程序员的自我修养</a></h3><p class="collection-description">沿着一个 C/C++ 程序的生成与执行，读懂目标文件、链接器、装载器和运行库。</p></div><a class="read-link" href="https://yus3nable.github.io/programmer-self-cultivation-reading/" aria-label="开始阅读程序员的自我修养">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="bv1lsht6feaq" style="--order:4"><a class="cover-link" href="https://yus3nable.github.io/read/bv1lsht6feaq/" aria-label="阅读一个月 2500 个 PR 的 AI 工作流"><img src="assets/lauren-tan.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">文章 · Lauren Tan · 64 分钟</p><h3><a href="https://yus3nable.github.io/read/bv1lsht6feaq/">一个月 2500 个 PR 的 AI 工作流</a></h3><p class="collection-description">从信任阶梯与验证循环，到工程环境、内外循环和多 agent 协作，理解如何扩大 AI 编程的产出。</p></div><a class="read-link" href="https://yus3nable.github.io/read/bv1lsht6feaq/" aria-label="开始阅读一个月 2500 个 PR 的 AI 工作流">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="bv1a5sf6neqv" style="--order:5"><a class="cover-link" href="https://yus3nable.github.io/read/bv1a5sf6neqv/" aria-label="阅读王自如对话帆软：企业数字化、数据治理与 AI 落地"><img src="assets/fanruan.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">文章 · 王自如 × 陈炎 × 沈涛 · 94 分钟</p><h3><a href="https://yus3nable.github.io/read/bv1a5sf6neqv/">王自如对话帆软：企业数字化、数据治理与 AI 落地</a></h3><p class="collection-description">从企业数字化现状、数据治理和业务协同，谈到 AI 投入回报、场景选择与 FDE 的能力要求。</p></div><a class="read-link" href="https://yus3nable.github.io/read/bv1a5sf6neqv/" aria-label="开始阅读王自如对话帆软：企业数字化、数据治理与 AI 落地">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="learning-compression-engineering" style="--order:6"><a class="cover-link" href="https://yus3nable.github.io/read/learning-compression-engineering/" aria-label="阅读学习中的信息压缩与工程判断"><img src="assets/learning-compression.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">文章 · 概念 · 预测 · 工程经验</p><h3><a href="https://yus3nable.github.io/read/learning-compression-engineering/">学习中的信息压缩与工程判断</a></h3><p class="collection-description">从概念与规律的信息压缩，谈到预测与反馈、技术学习、工程经验，以及 AI 编程中的系统边界。</p></div><a class="read-link" href="https://yus3nable.github.io/read/learning-compression-engineering/" aria-label="开始阅读学习中的信息压缩与工程判断">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="a-philosophy-of-software-design" style="--order:7"><a class="cover-link" href="https://yus3nable.github.io/read/a-philosophy-of-software-design/" aria-label="阅读软件设计的哲学"><img src="assets/software-design.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">书籍 · John Ousterhout · 第一版 · 21 章</p><h3><a href="https://yus3nable.github.io/read/a-philosophy-of-software-design/">软件设计的哲学</a></h3><p class="collection-description">从管理复杂性出发，理解深模块、信息隐藏、接口、注释与命名，在持续演化中改善软件设计。</p></div><a class="read-link" href="https://yus3nable.github.io/read/a-philosophy-of-software-design/" aria-label="开始阅读软件设计的哲学">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="database-system-concepts-7e" style="--order:8"><a class="cover-link" href="https://yus3nable.github.io/read/database-system-concepts-7e/" aria-label="阅读数据库系统概念"><img src="assets/database.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">书籍 · Silberschatz · Korth · Sudarshan · 第7版 · 26章</p><h3><a href="https://yus3nable.github.io/read/database-system-concepts-7e/">数据库系统概念</a></h3><p class="collection-description">从关系模型与 SQL 出发，系统学习数据库设计、存储索引、查询优化、事务、分布式数据与区块链。</p></div><a class="read-link" href="https://yus3nable.github.io/read/database-system-concepts-7e/" aria-label="开始阅读数据库系统概念">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<article class="collection" data-id="callback-mental-model" style="--order:9"><a class="cover-link" href="https://yus3nable.github.io/read/callback-mental-model/" aria-label="阅读理解回调 从调用方向到异步业务与 IO 线程"><img src="assets/callback.svg" width="146" height="190" alt="" decoding="async"></a><div class="collection-content"><p class="collection-meta">文章 · 7 段讲解 · 5 张配图</p><h3><a href="https://yus3nable.github.io/read/callback-mental-model/">理解回调 从调用方向到异步业务与 IO 线程</a></h3><p class="collection-description">从飞书事件通知出发，理解调用方向、Hook、同步与异步回调，以及 IO 线程和业务处理的分工。</p></div><a class="read-link" href="https://yus3nable.github.io/read/callback-mental-model/" aria-label="开始阅读理解回调 从调用方向到异步业务与 IO 线程">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article></div>
-        <p class="empty-state" id="empty-state" hidden>没有找到相关内容，试试其他关键词。</p>
-        <section class="document-results" id="document-results" aria-labelledby="results-title" hidden><h3 id="results-title">正文中找到</h3><div id="results-list"></div><button id="more-results" class="more-results" type="button" hidden>查看更多结果</button></section>
-        <button id="retry-search" class="more-results" type="button" hidden>重新加载正文搜索</button>
+      <section id="library" aria-labelledby="library-title">
+        <div class="search-wrap" data-enhance hidden>
+          <svg aria-hidden="true"><use href="#magnifier"/></svg>
+          <input id="search" type="search" maxlength="512" placeholder="搜书名、课程、正文" aria-label="搜索书名、课程或正文" autocomplete="off">
+          <kbd>/</kbd>
+          <select id="search-scope" aria-label="搜索范围"><option value="">全部资料</option><option value="nju-os-reading">南京大学操作系统</option><option value="nju-gense-2026">南京大学生成式软件工程</option><option value="ostep-zh-markdown">操作系统导论</option><option value="programmer-self-cultivation-reading">程序员的自我修养</option><option value="bv1lsht6feaq">一个月 2500 个 PR 的 AI 工作流</option><option value="bv1a5sf6neqv">王自如对话帆软：企业数字化、数据治理与 AI 落地</option><option value="learning-compression-engineering">学习中的信息压缩与工程判断</option><option value="a-philosophy-of-software-design">软件设计的哲学</option><option value="database-system-concepts-7e">数据库系统概念</option><option value="callback-mental-model">理解回调 从调用方向到异步业务与 IO 线程</option></select>
+        </div>
+        <div class="library-heading">
+          <h2 id="library-title">资料库 <span id="collection-total">10</span></h2>
+          <div class="filters" role="group" aria-label="内容类型" data-enhance hidden>
+            <button type="button" data-filter="全部" aria-pressed="true">全部</button>
+            <button type="button" data-filter="课程" aria-pressed="false">课程</button>
+            <button type="button" data-filter="书籍" aria-pressed="false">书籍</button>
+            <button type="button" data-filter="文章" aria-pressed="false">文章</button>
+          </div>
+          <button class="icon-btn" type="button" id="view-mode" aria-label="紧凑书架" title="紧凑书架" aria-pressed="false" data-enhance hidden>
+            <svg aria-hidden="true"><use href="#compact"/></svg>
+          </button>
+        </div>
+        <p id="search-status" class="search-status" role="status"></p>
+        <div id="collection-list"><article class="collection" data-id="nju-os-reading">
+  <a class="book-link" href="https://yus3nable.github.io/nju-os-reading/">
+    <img src="assets/nju.svg" width="96" height="125" alt="" decoding="async">
+    <div class="collection-content">
+      <p class="collection-meta">课程 · 蒋炎岩 · 2026 · 30 课</p>
+      <h3>南京大学操作系统</h3>
+      <p class="collection-description">从进程与系统调用出发，走过并发、存储与安全，理解软件怎样在硬件上运行。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="nju-gense-2026">
+  <a class="book-link" href="read/nju-gense-2026/">
+    <img src="assets/gense.svg" width="96" height="125" alt="" decoding="async">
+    <div class="collection-content">
+      <p class="collection-meta">课程 · 蒋炎岩 · 2026 · 已上线 13 课</p>
+      <h3>南京大学生成式软件工程</h3>
+      <p class="collection-description">从 Agent 的日常用法出发，学习需求、架构、软件演化与质量保障。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="ostep-zh-markdown">
+  <a class="book-link" href="https://yus3nable.github.io/ostep-zh-markdown/">
+    <img src="assets/ostep.svg" width="96" height="125" alt="" decoding="async">
+    <div class="collection-content">
+      <p class="collection-meta">书籍 · OSTEP · 50 章 · 7 个附录</p>
+      <h3>操作系统导论</h3>
+      <p class="collection-description">围绕虚拟化、并发与持久性，用问题、代码与实验，逐步理解操作系统的设计。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="programmer-self-cultivation-reading">
+  <a class="book-link" href="https://yus3nable.github.io/programmer-self-cultivation-reading/">
+    <img src="assets/programmer.svg" width="96" height="125" alt="" decoding="async" loading="lazy">
+    <div class="collection-content">
+      <p class="collection-meta">书籍 · 13 章 · Linux 与 Windows</p>
+      <h3>程序员的自我修养</h3>
+      <p class="collection-description">沿着一个 C/C++ 程序的生成与执行，读懂目标文件、链接器、装载器和运行库。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="bv1lsht6feaq">
+  <a class="book-link" href="read/bv1lsht6feaq/">
+    <img src="assets/lauren-tan.svg" width="96" height="125" alt="" decoding="async" loading="lazy">
+    <div class="collection-content">
+      <p class="collection-meta">文章 · Lauren Tan · 64 分钟</p>
+      <h3>一个月 2500 个 PR 的 AI 工作流</h3>
+      <p class="collection-description">从信任阶梯与验证循环，到工程环境、内外循环和多 agent 协作，理解如何扩大 AI 编程的产出。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="bv1a5sf6neqv">
+  <a class="book-link" href="read/bv1a5sf6neqv/">
+    <img src="assets/fanruan.svg" width="96" height="125" alt="" decoding="async" loading="lazy">
+    <div class="collection-content">
+      <p class="collection-meta">文章 · 王自如 × 陈炎 × 沈涛 · 94 分钟</p>
+      <h3>王自如对话帆软：企业数字化、数据治理与 AI 落地</h3>
+      <p class="collection-description">从企业数字化现状、数据治理和业务协同，谈到 AI 投入回报、场景选择与 FDE 的能力要求。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="learning-compression-engineering">
+  <a class="book-link" href="read/learning-compression-engineering/">
+    <img src="assets/learning-compression.svg" width="96" height="125" alt="" decoding="async" loading="lazy">
+    <div class="collection-content">
+      <p class="collection-meta">文章 · 概念 · 预测 · 工程经验</p>
+      <h3>学习中的信息压缩与工程判断</h3>
+      <p class="collection-description">从概念与规律的信息压缩，谈到预测与反馈、技术学习、工程经验，以及 AI 编程中的系统边界。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="a-philosophy-of-software-design">
+  <a class="book-link" href="read/a-philosophy-of-software-design/">
+    <img src="assets/software-design.svg" width="96" height="125" alt="" decoding="async" loading="lazy">
+    <div class="collection-content">
+      <p class="collection-meta">书籍 · John Ousterhout · 第一版 · 21 章</p>
+      <h3>软件设计的哲学</h3>
+      <p class="collection-description">从管理复杂性出发，理解深模块、信息隐藏、接口、注释与命名，在持续演化中改善软件设计。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="database-system-concepts-7e">
+  <a class="book-link" href="read/database-system-concepts-7e/">
+    <img src="assets/database.svg" width="96" height="125" alt="" decoding="async" loading="lazy">
+    <div class="collection-content">
+      <p class="collection-meta">书籍 · Silberschatz · Korth · Sudarshan · 第7版 · 26章</p>
+      <h3>数据库系统概念</h3>
+      <p class="collection-description">从关系模型与 SQL 出发，系统学习数据库设计、存储索引、查询优化、事务、分布式数据与区块链。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article>
+<article class="collection" data-id="callback-mental-model">
+  <a class="book-link" href="read/callback-mental-model/">
+    <img src="assets/callback.svg" width="96" height="125" alt="" decoding="async" loading="lazy">
+    <div class="collection-content">
+      <p class="collection-meta">文章 · 7 段讲解 · 5 张配图</p>
+      <h3>理解回调 从调用方向到异步业务与 IO 线程</h3>
+      <p class="collection-description">从飞书事件通知出发，理解调用方向、Hook、同步与异步回调，以及 IO 线程和业务处理的分工。</p>
+      <p class="reading-spot" hidden></p>
+    </div>
+    <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+</article></div>
+        <p class="empty" id="empty-state" hidden>没有匹配的内容</p>
+        <section id="document-results" aria-labelledby="results-title" hidden>
+          <h3 id="results-title">章节与正文</h3>
+          <div id="results-list"></div>
+          <button type="button" class="more" id="more-results" hidden>查看更多结果</button>
+        </section>
+        <button type="button" class="more" id="retry-search" hidden>重新加载正文搜索</button>
       </section>
     </main>
-    <footer><p>yus3nable 的阅读室</p><a href="https://github.com/yus3nable" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+    <footer>
+      <a href="https://github.com/yus3nable" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
   </div>
-  <script id="library-data" type="application/json" data-search-index="assets/search-index.json?v=1794913409799807089">[{"id": "nju-os-reading", "title": "南京大学操作系统", "subtitle": "Agentic AI 时代的操作系统原理", "kind": "课程", "detail": "蒋炎岩 · 2026 · 30 课", "description": "从进程与系统调用出发，走过并发、存储与安全，理解软件怎样在硬件上运行。", "topics": ["操作系统", "并发", "AI", "系统调用"], "url": "https://yus3nable.github.io/nju-os-reading/", "searchPath": "assets/search.json", "updated": "2026-10-27", "cover": "nju.svg"}, {"id": "nju-gense-2026", "title": "南京大学生成式软件工程", "subtitle": "2026 南京大学 · 蒋炎岩", "kind": "课程", "detail": "蒋炎岩 · 2026 · 已上线 13 课", "description": "从 Agent 的日常用法出发，学习需求、架构、软件演化与质量保障。", "topics": ["软件工程", "AI", "Agent", "架构", "需求"], "url": "https://yus3nable.github.io/read/nju-gense-2026/", "searchPath": "search.json", "updated": "2026-11-17", "cover": "gense.svg", "source_keys": ["bilibili:collection:202224425:lists:8942017", "bilibili:video:BV1pb8o6yE8f:p1", "bilibili:video:BV1CQt365EzW:p1", "bilibili:video:BV1kybV6DE47:p1", "bilibili:video:BV1Q6en6NEUo:p1", "bilibili:video:BV1Nyeq6qEt8:p1", "bilibili:video:BV1Rch76WEfQ:p1", "bilibili:video:BV1JGap6LE74:p1", "bilibili:video:BV11LWw6VEHW:p1", "bilibili:video:BV144nc6KEA4:p1", "bilibili:video:BV1Guxu6EERa:p1", "bilibili:video:BV1ej4g6xESc:p1", "bilibili:video:BV1LaW36WErp:p1", "bilibili:video:BV1wysu6hEkz:p1"]}, {"id": "ostep-zh-markdown", "title": "操作系统导论", "subtitle": "Operating Systems: Three Easy Pieces", "kind": "书籍", "detail": "OSTEP · 50 章 · 7 个附录", "description": "围绕虚拟化、并发与持久性，用问题、代码与实验，逐步理解操作系统的设计。", "topics": ["操作系统", "虚拟化", "并发", "文件系统"], "url": "https://yus3nable.github.io/ostep-zh-markdown/", "searchPath": "search/search_index.json", "updated": "2026-10-12", "cover": "ostep.svg"}, {"id": "programmer-self-cultivation-reading", "title": "程序员的自我修养", "subtitle": "链接、装载与库", "kind": "书籍", "detail": "13 章 · Linux 与 Windows", "description": "沿着一个 C/C++ 程序的生成与执行，读懂目标文件、链接器、装载器和运行库。", "topics": ["系统编程", "C++", "链接", "ELF", "运行库"], "url": "https://yus3nable.github.io/programmer-self-cultivation-reading/", "searchPath": "search/search_index.json", "updated": "2026-10-12", "cover": "programmer.svg"}, {"id": "bv1lsht6feaq", "title": "一个月 2500 个 PR 的 AI 工作流", "subtitle": "Lauren Tan 访谈", "kind": "文章", "detail": "Lauren Tan · 64 分钟", "description": "从信任阶梯与验证循环，到工程环境、内外循环和多 agent 协作，理解如何扩大 AI 编程的产出。", "topics": ["AI", "Agent", "编程", "pstack", "工程效率"], "url": "https://yus3nable.github.io/read/bv1lsht6feaq/", "searchPath": "search.json", "updated": "2026-10-29", "cover": "lauren-tan.svg", "source_keys": ["bilibili:video:BV1LSHt6FEAq:p1"]}, {"id": "bv1a5sf6neqv", "title": "王自如对话帆软：企业数字化、数据治理与 AI 落地", "subtitle": "王自如 × 陈炎 × 沈涛", "kind": "文章", "detail": "王自如 × 陈炎 × 沈涛 · 94 分钟", "description": "从企业数字化现状、数据治理和业务协同，谈到 AI 投入回报、场景选择与 FDE 的能力要求。", "topics": ["AI", "数据治理", "企业数字化", "FDE"], "url": "https://yus3nable.github.io/read/bv1a5sf6neqv/", "searchPath": "search.json", "updated": "2026-11-06", "cover": "fanruan.svg", "source_keys": ["bilibili:video:BV1A5sf6NEqV:p1"]}, {"id": "learning-compression-engineering", "title": "学习中的信息压缩与工程判断", "subtitle": "学习与 AI 编程", "kind": "文章", "detail": "概念 · 预测 · 工程经验", "description": "从概念与规律的信息压缩，谈到预测与反馈、技术学习、工程经验，以及 AI 编程中的系统边界。", "topics": ["学习", "信息压缩", "AI", "软件工程"], "url": "https://yus3nable.github.io/read/learning-compression-engineering/", "searchPath": "search.json", "updated": "2026-11-06", "cover": "learning-compression.svg", "source_keys": ["gemini-chat:learning-compression-20261106"]}, {"id": "a-philosophy-of-software-design", "title": "软件设计的哲学", "subtitle": "A Philosophy of Software Design", "kind": "书籍", "detail": "John Ousterhout · 第一版 · 21 章", "description": "从管理复杂性出发，理解深模块、信息隐藏、接口、注释与命名，在持续演化中改善软件设计。", "topics": ["软件设计", "软件工程", "复杂性", "架构", "代码质量"], "url": "https://yus3nable.github.io/read/a-philosophy-of-software-design/", "searchPath": "search.json", "updated": "2026-11-06", "cover": "software-design.svg", "source_keys": ["isbn:978-1-7321022-0-0:edition:1.01"]}, {"id": "database-system-concepts-7e", "title": "数据库系统概念", "subtitle": "Database System Concepts · Seventh Edition", "kind": "书籍", "detail": "Silberschatz · Korth · Sudarshan · 第7版 · 26章", "description": "从关系模型与 SQL 出发，系统学习数据库设计、存储索引、查询优化、事务、分布式数据与区块链。", "topics": ["数据库", "SQL", "事务", "分布式系统", "索引"], "url": "https://yus3nable.github.io/read/database-system-concepts-7e/", "searchPath": "search.json", "updated": "2026-11-07", "cover": "database.svg", "source_keys": ["isbn:978-0-07-802215-9:edition:7"]}, {"id": "callback-mental-model", "title": "理解回调 从调用方向到异步业务与 IO 线程", "subtitle": "Callback · Hook · IO", "kind": "文章", "detail": "7 段讲解 · 5 张配图", "description": "从飞书事件通知出发，理解调用方向、Hook、同步与异步回调，以及 IO 线程和业务处理的分工。", "topics": ["C++", "回调", "异步编程", "IO"], "url": "https://yus3nable.github.io/read/callback-mental-model/", "searchPath": "search.json", "updated": "2026-11-10", "cover": "callback.svg", "source_keys": ["gemini:c3edf405b66d8fef"]}]</script>
+  <script id="library-data" type="application/json" data-search-index="assets/search-index.json?v=9805874436f61c58">[{"id":"nju-os-reading","title":"南京大学操作系统","kind":"课程","subtitle":"Agentic AI 时代的操作系统原理","aliases":["南大操作系统","NJU OS","OS课"],"topics":["操作系统","并发","AI","系统调用"],"url":"https://yus3nable.github.io/nju-os-reading/","base":"https://yus3nable.github.io/nju-os-reading/","local":false,"search":"assets/search/nju-os-reading.json?v=18616d2e6643acf4","reader":"read/nju-os-reading/"},{"id":"nju-gense-2026","title":"南京大学生成式软件工程","kind":"课程","subtitle":"2026 南京大学 · 蒋炎岩","aliases":["生成式软件工程","GenSE"],"topics":["软件工程","AI","Agent","架构","需求"],"url":"https://yus3nable.github.io/read/nju-gense-2026/","base":"read/nju-gense-2026/","local":true,"search":"read/nju-gense-2026/search.json?v=238b77a01969ccda","reader":"read/nju-gense-2026/"},{"id":"ostep-zh-markdown","title":"操作系统导论","kind":"书籍","subtitle":"Operating Systems: Three Easy Pieces","aliases":["OSTEP"],"topics":["操作系统","虚拟化","并发","文件系统"],"url":"https://yus3nable.github.io/ostep-zh-markdown/","base":"https://yus3nable.github.io/ostep-zh-markdown/","local":false,"search":"assets/search/ostep-zh-markdown.json?v=65d55f6b091b23c8","reader":"read/ostep-zh-markdown/"},{"id":"programmer-self-cultivation-reading","title":"程序员的自我修养","kind":"书籍","subtitle":"链接、装载与库","aliases":["程序员自我修养"],"topics":["系统编程","C++","链接","ELF","运行库"],"url":"https://yus3nable.github.io/programmer-self-cultivation-reading/","base":"https://yus3nable.github.io/programmer-self-cultivation-reading/","local":false,"search":"assets/search/programmer-self-cultivation-reading.json?v=b7a343abf37333e6","reader":"read/programmer-self-cultivation-reading/"},{"id":"bv1lsht6feaq","title":"一个月 2500 个 PR 的 AI 工作流","kind":"文章","subtitle":"Lauren Tan 访谈","topics":["AI","Agent","编程","pstack","工程效率"],"url":"https://yus3nable.github.io/read/bv1lsht6feaq/","base":"read/bv1lsht6feaq/","local":true,"search":"read/bv1lsht6feaq/search.json?v=1ff7d5cc07c41999","reader":"read/bv1lsht6feaq/"},{"id":"bv1a5sf6neqv","title":"王自如对话帆软：企业数字化、数据治理与 AI 落地","kind":"文章","subtitle":"王自如 × 陈炎 × 沈涛","topics":["AI","数据治理","企业数字化","FDE"],"url":"https://yus3nable.github.io/read/bv1a5sf6neqv/","base":"read/bv1a5sf6neqv/","local":true,"search":"read/bv1a5sf6neqv/search.json?v=e07c88dd64ac8ead","reader":"read/bv1a5sf6neqv/"},{"id":"learning-compression-engineering","title":"学习中的信息压缩与工程判断","kind":"文章","subtitle":"学习与 AI 编程","topics":["学习","信息压缩","AI","软件工程"],"url":"https://yus3nable.github.io/read/learning-compression-engineering/","base":"read/learning-compression-engineering/","local":true,"search":"read/learning-compression-engineering/search.json?v=c2cbd598ba0fe7d2","reader":"read/learning-compression-engineering/"},{"id":"a-philosophy-of-software-design","title":"软件设计的哲学","kind":"书籍","subtitle":"A Philosophy of Software Design","aliases":["APOSD"],"topics":["软件设计","软件工程","复杂性","架构","代码质量"],"url":"https://yus3nable.github.io/read/a-philosophy-of-software-design/","base":"read/a-philosophy-of-software-design/","local":true,"search":"read/a-philosophy-of-software-design/search.json?v=d4abd42f6534ec21","reader":"read/a-philosophy-of-software-design/"},{"id":"database-system-concepts-7e","title":"数据库系统概念","kind":"书籍","subtitle":"Database System Concepts · Seventh Edition","aliases":["数据库系统概念","数据库书","DBSC"],"topics":["数据库","SQL","事务","分布式系统","索引"],"url":"https://yus3nable.github.io/read/database-system-concepts-7e/","base":"read/database-system-concepts-7e/","local":true,"search":"read/database-system-concepts-7e/search.json?v=196bcefbc58bc57c","reader":"read/database-system-concepts-7e/"},{"id":"callback-mental-model","title":"理解回调 从调用方向到异步业务与 IO 线程","kind":"文章","subtitle":"Callback · Hook · IO","topics":["C++","回调","异步编程","IO"],"url":"https://yus3nable.github.io/read/callback-mental-model/","base":"read/callback-mental-model/","local":true,"search":"read/callback-mental-model/search.json?v=7d47d8d73f871fbe","reader":"read/callback-mental-model/"}]</script>
+  <dialog id="font-menu" class="panel settings" aria-labelledby="settings-title" closedby="any">
+  <div class="panel-head"><h1 id="settings-title">阅读设置</h1><button type="button" data-close aria-label="关闭阅读设置" autofocus>×</button></div>
+  <div class="setting-row"><span>字号</span><div class="segments">
+    <button id="font-down" data-font="-1" type="button">缩小</button>
+    <button id="font-reset" data-font="reset" type="button">默认</button>
+    <button id="font-up" data-font="1" type="button">放大</button>
+  </div></div>
+  <label class="setting-row">主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+  <label class="setting-row">正文字体<select data-pref="face"><option value="sans">系统黑体</option><option value="serif">宋体</option><option value="kai">楷体</option></select></label>
+  <label class="setting-row">行距<select data-pref="leading"><option value="tight">紧凑</option><option value="normal">标准</option><option value="loose">宽松</option></select></label>
+  <label class="setting-row">正文宽度<select data-pref="measure"><option value="narrow">较窄</option><option value="normal">标准</option><option value="wide">较宽</option></select></label>
+  <label class="setting-row">代码自动换行<input type="checkbox" data-pref="wrap"></label>
+  <label class="setting-row">复制小节时带上出处<input type="checkbox" data-pref="cite"></label>
+  <label class="setting-row reader-only">专注阅读<input type="checkbox" data-pref="immersive"></label>
+  <p class="storage-warning" hidden>浏览器无法保存偏好，本页仍可使用。</p>
+</dialog>
+
+<dialog id="notebook" class="panel notebook" aria-labelledby="notebook-title" closedby="any">
+  <div class="panel-head"><h1 id="notebook-title">书签和笔记</h1><button type="button" data-close aria-label="关闭笔记" autofocus>×</button></div>
+  <div class="notebook-controls">
+    <select id="note-book" aria-label="筛选资料"><option value="">全部资料</option></select>
+    <select id="note-kind" aria-label="筛选笔记类型">
+      <option value="">全部类型</option><option value="bookmark">书签</option><option value="highlight">划线</option><option value="note">笔记</option>
+      <option>没懂</option><option>值得复习</option><option>可以实践</option>
+    </select>
+    <input type="search" id="note-search" placeholder="查找摘录和笔记" aria-label="查找摘录和笔记">
+  </div>
+  <div class="note-list"></div>
+  <div class="panel-foot">
+    <button class="reader-only action" id="write-note" type="button">写笔记</button>
+    <button type="button" id="export-md">导出 Markdown</button>
+    <button type="button" id="export-json">备份全部</button>
+    <button type="button" id="import-json">导入备份</button>
+    <input type="file" id="note-file" accept=".json,application/json" hidden>
+  </div>
+  <p class="storage-hint">笔记和进度仅保存在此浏览器。可用 JSON 备份在其他设备恢复。</p>
+  <p id="note-status" role="status"></p>
+</dialog>
+
+<dialog id="note-edit" class="panel" aria-labelledby="edit-title" closedby="closerequest">
+  <form id="edit-form">
+    <div class="panel-head"><h1 id="edit-title">写笔记</h1><button type="button" data-close aria-label="关闭编辑">×</button></div>
+    <p class="note-origin"></p>
+    <blockquote class="note-quote" hidden></blockquote>
+    <textarea id="note-text" maxlength="12000" aria-label="笔记内容" placeholder="记录此刻的想法…" rows="5" autofocus></textarea>
+    <div class="panel-foot">
+      <select id="note-label" aria-label="笔记标签"><option value="">不加标签</option><option>没懂</option><option>值得复习</option><option>可以实践</option></select>
+      <button type="button" data-close>取消</button>
+      <button type="submit" class="action">保存</button>
+    </div>
+    <p role="status" class="edit-status"></p>
+  </form>
+</dialog>
+
+<p id="notice" class="toast" role="status" aria-live="polite"></p>
+
 </body>
 </html>

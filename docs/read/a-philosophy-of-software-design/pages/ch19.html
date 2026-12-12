@@ -8,161 +8,300 @@
   <link rel="canonical" href="https://yus3nable.github.io/read/a-philosophy-of-software-design/pages/ch19.html">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
   <meta name="theme-color" content="#faf9f5">
-  <script src="../../../assets/theme.js?v=1794368222040350840"></script>
-  <link rel="stylesheet" href="../../../assets/reader.css?v=1794368222040350840">
-  <link rel="stylesheet" href="../../../assets/theme.css?v=1794368222040350840">
-  <script defer src="../../../assets/reader.js?v=1794368222040350840"></script>
+  <script src="../../../assets/theme.js?v=d758743e1467481e"></script>
+  <link rel="stylesheet" href="../../../assets/theme.css?v=d758743e1467481e">
+  <link rel="stylesheet" href="../../../assets/reader.css?v=d758743e1467481e">
+  <link rel="stylesheet" href="../../../assets/section-copy.css?v=d758743e1467481e">
+  <link rel="modulepreload" href="../../../assets/search.js?v=d758743e1467481e">
+  <script type="module" src="../../../assets/reader.js?v=d758743e1467481e"></script>
 </head>
-<body>
+<body class="reader">
+  <a class="skip-link" tabindex="0" href="#main">跳到正文</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+  <symbol id="notepad" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-2v18m3-13h5m-5 4h4"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="compact" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></symbol>
+  <symbol id="expanded" viewBox="0 0 24 24"><path d="M3 4h5v6H3zM3 14h5v6H3zM12 5h9m-9 4h6m-6 6h9m-9 4h6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
   <header class="top">
-    <a class="brand" href="../../../">yus3nable · 阅读室</a>
-    <div class="reading-controls"><div class="tools">
-      <button class="font-toggle" aria-expanded="false" aria-controls="font-menu" aria-label="调整字体大小">Aa</button>
-      <div class="font-menu" id="font-menu" hidden>
-        <button data-font="-1">缩小</button>
-        <button data-font="reset">默认</button>
-        <button data-font="1">放大</button>
+    <div class="top-inner">
+      <a class="brand" href="../../../" aria-label="返回阅读室"><svg aria-hidden="true"><use href="#book"/></svg><span>阅读室</span></a>
+      <span class="book-name">软件设计的哲学</span>
+      <div class="find-bar" role="group" aria-label="页内查找" hidden>
+        <span class="find-count" role="status"></span>
+        <button type="button" data-find="-1" aria-label="上一个匹配"><svg aria-hidden="true"><use href="#up"/></svg></button>
+        <button type="button" data-find="1" aria-label="下一个匹配"><svg aria-hidden="true"><use href="#down"/></svg></button>
+        <button type="button" data-find="close" aria-label="结束查找">×</button>
       </div>
-    </div><button class="theme-toggle" type="button" aria-label="切换到夜间模式" aria-pressed="false" title="切换到夜间模式"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
+      <div class="reading-controls">
+        <button class="icon-btn desktop-bookmark" type="button" data-bookmark data-enhance aria-label="添加书签" aria-pressed="false" title="添加书签" hidden>
+          <svg aria-hidden="true"><use href="#saved"/></svg>
+        </button>
+        <div class="tools" data-enhance hidden>
+  <button class="icon-btn notes-toggle" type="button" aria-label="书签和笔记" title="书签和笔记" data-open="notebook">
+    <svg aria-hidden="true"><use href="#notepad"/></svg>
+  </button>
+  <button class="font-toggle" type="button" aria-haspopup="dialog" aria-controls="font-menu" aria-label="阅读设置" title="阅读设置" data-open="font-menu">Aa</button>
+  <button class="icon-btn theme-toggle" type="button" aria-label="切换到夜间模式" title="切换到夜间模式" aria-pressed="false">
+    <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+    <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+  </button>
+</div>
+
+      </div>
+    </div>
   </header>
+  <div class="read-progress" aria-hidden="true"><div></div></div>
   <div class="layout">
     <aside>
-      <nav>
-        <input type="search" class="search" aria-label="搜索正文" placeholder="搜索正文" data-index="../search.json?v=1793974323933409155" data-prefix="../">
-        <ul class="search-results" aria-live="polite"></ul>
-        <details class="course-outline" open><summary>全部章节</summary><ol><li><a href="../index.html">软件设计的哲学</a></li><li><details class="chapter-outline"><summary><a href="copyright.html">版权与版本</a></summary><ul class="chapter-sections"><li><a href="copyright.html#copyright-section-01">印刷记录</a></li></ul></details></li><li><a href="preface.html">前言</a></li><li><details class="chapter-outline"><summary><a href="ch01.html">第1章 引言</a></summary><ul class="chapter-sections"><li><a href="ch01.html#ch01-section-01">1.1 如何使用本书</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch02.html">第2章 复杂性的性质</a></summary><ul class="chapter-sections"><li><a href="ch02.html#ch02-section-01">2.1 复杂性的定义</a></li><li><a href="ch02.html#ch02-section-02">2.2 复杂性的症状</a></li><li><a href="ch02.html#ch02-section-03">2.3 复杂性的成因</a></li><li><a href="ch02.html#ch02-section-04">2.4 复杂性逐步积累</a></li><li><a href="ch02.html#ch02-section-05">2.5 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch03.html">第3章 代码能运行还不够</a></summary><ul class="chapter-sections"><li><a href="ch03.html#ch03-section-01">3.1 战术式编程</a></li><li><a href="ch03.html#ch03-section-02">3.2 战略式编程</a></li><li><a href="ch03.html#ch03-section-03">3.3 应当投入多少？</a></li><li><a href="ch03.html#ch03-section-04">3.4 创业公司与投入</a></li><li><a href="ch03.html#ch03-section-05">3.5 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch04.html">第4章 模块应该有深度</a></summary><ul class="chapter-sections"><li><a href="ch04.html#ch04-section-01">4.1 模块化设计</a></li><li><a href="ch04.html#ch04-section-02">4.2 接口包含什么？</a></li><li><a href="ch04.html#ch04-section-03">4.3 抽象</a></li><li><a href="ch04.html#ch04-section-04">4.4 深模块</a></li><li><a href="ch04.html#ch04-section-05">4.5 浅模块</a><ul class="chapter-sections"><li><a href="ch04.html#ch04-section-06">危险信号：浅模块</a></li></ul></li><li><a href="ch04.html#ch04-section-07">4.6 类膨胀症</a></li><li><a href="ch04.html#ch04-section-08">4.7 示例：Java 与 Unix I/O</a></li><li><a href="ch04.html#ch04-section-09">4.8 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch05.html">第5章 信息隐藏与信息泄漏</a></summary><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-01">5.1 信息隐藏</a></li><li><a href="ch05.html#ch05-section-02">5.2 信息泄漏</a><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-03">危险信号：信息泄漏</a></li></ul></li><li><a href="ch05.html#ch05-section-04">5.3 按时间顺序分解</a><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-05">危险信号：按时间顺序分解</a></li></ul></li><li><a href="ch05.html#ch05-section-06">5.4 示例：HTTP 服务器</a></li><li><a href="ch05.html#ch05-section-07">5.5 示例：类太多</a></li><li><a href="ch05.html#ch05-section-08">5.6 示例：HTTP 参数处理</a></li><li><a href="ch05.html#ch05-section-09">5.7 示例：HTTP 响应的默认值</a><ul class="chapter-sections"><li><a href="ch05.html#ch05-section-10">危险信号：暴露过多</a></li></ul></li><li><a href="ch05.html#ch05-section-11">5.8 类内部的信息隐藏</a></li><li><a href="ch05.html#ch05-section-12">5.9 做过头了</a></li><li><a href="ch05.html#ch05-section-13">5.10 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch06.html">第6章 通用模块更深</a></summary><ul class="chapter-sections"><li><a href="ch06.html#ch06-section-01">6.1 让类适度通用</a></li><li><a href="ch06.html#ch06-section-02">6.2 示例：为编辑器存储文本</a></li><li><a href="ch06.html#ch06-section-03">6.3 更通用的 API</a></li><li><a href="ch06.html#ch06-section-04">6.4 通用性改善信息隐藏</a></li><li><a href="ch06.html#ch06-section-05">6.5 可以问自己的问题</a></li><li><a href="ch06.html#ch06-section-06">6.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch07.html">第7章 不同层次，不同抽象</a></summary><ul class="chapter-sections"><li><a href="ch07.html#ch07-section-01">7.1 透传方法</a><ul class="chapter-sections"><li><a href="ch07.html#ch07-section-02">危险信号：透传方法</a></li></ul></li><li><a href="ch07.html#ch07-section-03">7.2 什么时候接口重复可以接受？</a></li><li><a href="ch07.html#ch07-section-04">7.3 装饰器</a></li><li><a href="ch07.html#ch07-section-05">7.4 接口与实现</a></li><li><a href="ch07.html#ch07-section-06">7.5 透传变量</a></li><li><a href="ch07.html#ch07-section-07">7.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch08.html">第8章 将复杂性下沉</a></summary><ul class="chapter-sections"><li><a href="ch08.html#ch08-section-01">8.1 示例：编辑器的文本类</a></li><li><a href="ch08.html#ch08-section-02">8.2 示例：配置参数</a></li><li><a href="ch08.html#ch08-section-03">8.3 过犹不及</a></li><li><a href="ch08.html#ch08-section-04">8.4 结论</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch09.html">第9章 合在一起更好，还是分开更好？</a></summary><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-01">9.1 共享信息时，放在一起</a></li><li><a href="ch09.html#ch09-section-02">9.2 能简化接口时，放在一起</a></li><li><a href="ch09.html#ch09-section-03">9.3 合并以消除重复</a></li><li><a href="ch09.html#ch09-section-04">9.4 将通用代码与专用代码分开</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-05">危险信号：重复</a></li></ul></li><li><a href="ch09.html#ch09-section-06">9.5 示例：插入光标与选区</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-07">危险信号：专用与通用混杂</a></li></ul></li><li><a href="ch09.html#ch09-section-08">9.6 示例：独立的日志类</a></li><li><a href="ch09.html#ch09-section-09">9.7 示例：编辑器的撤销机制</a></li><li><a href="ch09.html#ch09-section-10">9.8 拆分与合并方法</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-11">危险信号：连体方法</a></li></ul></li><li><a href="ch09.html#ch09-section-12">9.9 结论</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch10.html">第10章 通过设计消除错误</a></summary><ul class="chapter-sections"><li><a href="ch10.html#ch10-section-01">10.1 为什么异常增加复杂性</a></li><li><a href="ch10.html#ch10-section-02">10.2 异常太多</a></li><li><a href="ch10.html#ch10-section-03">10.3 通过设计消除错误</a></li><li><a href="ch10.html#ch10-section-04">10.4 示例：Windows 中的文件删除</a></li><li><a href="ch10.html#ch10-section-05">10.5 示例：Java 的 substring 方法</a></li><li><a href="ch10.html#ch10-section-06">10.6 屏蔽异常</a></li><li><a href="ch10.html#ch10-section-07">10.7 异常聚合</a></li><li><a href="ch10.html#ch10-section-08">10.8 直接崩溃？</a></li><li><a href="ch10.html#ch10-section-09">10.9 通过设计消除特殊情况</a></li><li><a href="ch10.html#ch10-section-10">10.10 过犹不及</a></li><li><a href="ch10.html#ch10-section-11">10.11 结论</a></li></ul></details></li><li><a href="ch11.html">第11章 设计两次</a></li><li><details class="chapter-outline"><summary><a href="ch12.html">第12章 为什么写注释？四种借口</a></summary><ul class="chapter-sections"><li><a href="ch12.html#ch12-section-01">12.1 好代码能自我说明</a></li><li><a href="ch12.html#ch12-section-02">12.2 没时间写注释</a></li><li><a href="ch12.html#ch12-section-03">12.3 注释会过时，误导读者</a></li><li><a href="ch12.html#ch12-section-04">12.4 见过的注释都没用</a></li><li><a href="ch12.html#ch12-section-05">12.5 好注释的好处</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch13.html">第13章 注释应说明代码中看不出的信息</a></summary><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-01">13.1 选定规范</a></li><li><a href="ch13.html#ch13-section-02">13.2 不要重复代码</a><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-03">危险信号：注释重复代码</a></li></ul></li><li><a href="ch13.html#ch13-section-04">13.3 较低层次的注释提高精确度</a></li><li><a href="ch13.html#ch13-section-05">13.4 较高层次的注释增进直观理解</a></li><li><a href="ch13.html#ch13-section-06">13.5 接口文档</a><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-07">危险信号：实现文档混入接口</a></li></ul></li><li><a href="ch13.html#ch13-section-08">13.6 实现注释：说明做什么及原因，避免复述做法</a></li><li><a href="ch13.html#ch13-section-09">13.7 跨模块的设计决定</a></li><li><a href="ch13.html#ch13-section-10">13.8 结论</a></li><li><a href="ch13.html#ch13-section-11">13.9 第13.5节问题的答案</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch14.html">第14章 选择名称</a></summary><ul class="chapter-sections"><li><a href="ch14.html#ch14-section-01">14.1 示例：糟糕的名称导致 bug</a></li><li><a href="ch14.html#ch14-section-02">14.2 让读者形成清晰印象</a></li><li><a href="ch14.html#ch14-section-03">14.3 名称应当精确</a><ul class="chapter-sections"><li><a href="ch14.html#ch14-section-04">危险信号：名称含糊</a></li><li><a href="ch14.html#ch14-section-05">危险信号：名称难选</a></li></ul></li><li><a href="ch14.html#ch14-section-06">14.4 一致地使用名称</a></li><li><a href="ch14.html#ch14-section-07">14.5 不同意见：Go 风格指南</a></li><li><a href="ch14.html#ch14-section-08">14.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch15.html">第15章 先写注释</a></summary><ul class="chapter-sections"><li><a href="ch15.html#ch15-section-01">15.1 拖到最后的注释，质量往往不好</a></li><li><a href="ch15.html#ch15-section-02">15.2 先写注释</a></li><li><a href="ch15.html#ch15-section-03">15.3 注释是一种设计工具</a><ul class="chapter-sections"><li><a href="ch15.html#ch15-section-04">危险信号：难以描述</a></li></ul></li><li><a href="ch15.html#ch15-section-05">15.4 早点写注释，写起来更愉快</a></li><li><a href="ch15.html#ch15-section-06">15.5 早点写注释，成本高吗？</a></li><li><a href="ch15.html#ch15-section-07">15.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch16.html">第16章 修改现有代码</a></summary><ul class="chapter-sections"><li><a href="ch16.html#ch16-section-01">16.1 坚持战略式思考</a></li><li><a href="ch16.html#ch16-section-02">16.2 维护注释：让注释靠近代码</a></li><li><a href="ch16.html#ch16-section-03">16.3 将说明写进代码，别只留在提交日志里</a></li><li><a href="ch16.html#ch16-section-04">16.4 维护注释：避免重复</a></li><li><a href="ch16.html#ch16-section-05">16.5 维护注释：检查 diff</a></li><li><a href="ch16.html#ch16-section-06">16.6 高层次的注释更容易维护</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch17.html">第17章 一致性</a></summary><ul class="chapter-sections"><li><a href="ch17.html#ch17-section-01">17.1 一致性的例子</a></li><li><a href="ch17.html#ch17-section-02">17.2 确保一致性</a></li><li><a href="ch17.html#ch17-section-03">17.3 过犹不及</a></li><li><a href="ch17.html#ch17-section-04">17.4 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch18.html">第18章 代码应当一目了然</a></summary><ul class="chapter-sections"><li><a href="ch18.html#ch18-section-01">18.1 让代码更清楚的做法</a></li><li><a href="ch18.html#ch18-section-02">18.2 让代码变得难懂的因素</a><ul class="chapter-sections"><li><a href="ch18.html#ch18-section-03">危险信号：代码不够清楚</a></li></ul></li><li><a href="ch18.html#ch18-section-04">18.3 小结</a></li></ul></details></li><li><details class="chapter-outline" open><summary><a href="ch19.html" aria-current="page">第19章 软件开发趋势</a></summary><ul class="chapter-sections"><li><a href="#ch19-section-01" data-section-id="ch19-section-01">19.1 面向对象编程与继承</a></li><li><a href="#ch19-section-02" data-section-id="ch19-section-02">19.2 敏捷开发</a></li><li><a href="#ch19-section-03" data-section-id="ch19-section-03">19.3 单元测试</a></li><li><a href="#ch19-section-04" data-section-id="ch19-section-04">19.4 测试驱动开发</a></li><li><a href="#ch19-section-05" data-section-id="ch19-section-05">19.5 设计模式</a></li><li><a href="#ch19-section-06" data-section-id="ch19-section-06">19.6 Getter 和 setter</a></li><li><a href="#ch19-section-07" data-section-id="ch19-section-07">19.7 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch20.html">第20章 为性能而设计</a></summary><ul class="chapter-sections"><li><a href="ch20.html#ch20-section-01">20.1 如何考虑性能</a></li><li><a href="ch20.html#ch20-section-02">20.2 修改前先测量</a></li><li><a href="ch20.html#ch20-section-03">20.3 围绕关键路径设计</a></li><li><a href="ch20.html#ch20-section-04">20.4 示例：RAMCloud 的 Buffer</a></li><li><a href="ch20.html#ch20-section-05">20.5 小结</a></li></ul></details></li><li><a href="ch21.html">第21章 结语</a></li><li><a href="index.html">索引</a></li><li><a href="principles.html">设计原则汇总</a></li><li><details class="chapter-outline"><summary><a href="red-flags.html">危险信号汇总</a></summary><ul class="chapter-sections"><li><a href="red-flags.html#red-flags-section-01">浅模块</a></li><li><a href="red-flags.html#red-flags-section-02">信息泄漏</a></li><li><a href="red-flags.html#red-flags-section-03">按时间顺序分解</a></li><li><a href="red-flags.html#red-flags-section-04">暴露过多细节</a></li><li><a href="red-flags.html#red-flags-section-05">透传方法</a></li><li><a href="red-flags.html#red-flags-section-06">重复</a></li><li><a href="red-flags.html#red-flags-section-07">专用与通用代码混杂</a></li><li><a href="red-flags.html#red-flags-section-08">相互纠缠的方法</a></li><li><a href="red-flags.html#red-flags-section-09">注释重复代码</a></li><li><a href="red-flags.html#red-flags-section-10">实现文档侵入接口说明</a></li><li><a href="red-flags.html#red-flags-section-11">名称含糊</a></li><li><a href="red-flags.html#red-flags-section-12">难以命名</a></li><li><a href="red-flags.html#red-flags-section-13">难以描述</a></li><li><a href="red-flags.html#red-flags-section-14">代码含义不清楚</a></li></ul></details></li><li><a href="author.html">关于作者</a></li></ol></details>
+      <nav id="reader-nav" aria-label="阅读目录" tabindex="-1">
+        <div class="search-box" data-enhance hidden>
+          <div class="search-input">
+            <svg aria-hidden="true"><use href="#magnifier"/></svg>
+            <input type="search" maxlength="512" class="search" aria-label="搜索正文" placeholder="搜索正文" autocomplete="off" data-index="../search.json?v=d4abd42f6534ec21" data-prefix="../">
+          </div>
+          <div class="search-content" hidden>
+            <div class="segments scope-switch" role="group" aria-label="阅读搜索范围">
+              <button type="button" data-scope="book" aria-pressed="true">全书</button>
+              <button type="button" data-scope="chapter" aria-pressed="false">本章</button>
+            </div>
+            <p role="status" class="search-status"></p>
+            <div class="search-results"></div>
+            <button class="more show-more" type="button" hidden>查看更多结果</button>
+            <button class="more retry" type="button" hidden>重试</button>
+          </div>
+        </div>
+        <details class="course-outline"><summary>全部章节</summary><ol><li><div class="chapter-row" data-page="title"><a href="../index.html">软件设计的哲学</a></div></li><li><div class="chapter-row" data-page="copyright"><a href="copyright.html">版权与版本</a><button hidden type="button" class="chapter-toggle" data-chapter="copyright" aria-label="版权与版本的小节" aria-controls="rr-sections-1" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-1" hidden></div></li><li><div class="chapter-row" data-page="preface"><a href="preface.html">前言</a></div></li><li><div class="chapter-row" data-page="ch01"><a href="ch01.html">第1章 引言</a><button hidden type="button" class="chapter-toggle" data-chapter="ch01" aria-label="第1章 引言的小节" aria-controls="rr-sections-3" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-3" hidden></div></li><li><div class="chapter-row" data-page="ch02"><a href="ch02.html">第2章 复杂性的性质</a><button hidden type="button" class="chapter-toggle" data-chapter="ch02" aria-label="第2章 复杂性的性质的小节" aria-controls="rr-sections-4" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-4" hidden></div></li><li><div class="chapter-row" data-page="ch03"><a href="ch03.html">第3章 代码能运行还不够</a><button hidden type="button" class="chapter-toggle" data-chapter="ch03" aria-label="第3章 代码能运行还不够的小节" aria-controls="rr-sections-5" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-5" hidden></div></li><li><div class="chapter-row" data-page="ch04"><a href="ch04.html">第4章 模块应该有深度</a><button hidden type="button" class="chapter-toggle" data-chapter="ch04" aria-label="第4章 模块应该有深度的小节" aria-controls="rr-sections-6" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-6" hidden></div></li><li><div class="chapter-row" data-page="ch05"><a href="ch05.html">第5章 信息隐藏与信息泄漏</a><button hidden type="button" class="chapter-toggle" data-chapter="ch05" aria-label="第5章 信息隐藏与信息泄漏的小节" aria-controls="rr-sections-7" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-7" hidden></div></li><li><div class="chapter-row" data-page="ch06"><a href="ch06.html">第6章 通用模块更深</a><button hidden type="button" class="chapter-toggle" data-chapter="ch06" aria-label="第6章 通用模块更深的小节" aria-controls="rr-sections-8" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-8" hidden></div></li><li><div class="chapter-row" data-page="ch07"><a href="ch07.html">第7章 不同层次，不同抽象</a><button hidden type="button" class="chapter-toggle" data-chapter="ch07" aria-label="第7章 不同层次，不同抽象的小节" aria-controls="rr-sections-9" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-9" hidden></div></li><li><div class="chapter-row" data-page="ch08"><a href="ch08.html">第8章 将复杂性下沉</a><button hidden type="button" class="chapter-toggle" data-chapter="ch08" aria-label="第8章 将复杂性下沉的小节" aria-controls="rr-sections-10" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-10" hidden></div></li><li><div class="chapter-row" data-page="ch09"><a href="ch09.html">第9章 合在一起更好，还是分开更好？</a><button hidden type="button" class="chapter-toggle" data-chapter="ch09" aria-label="第9章 合在一起更好，还是分开更好？的小节" aria-controls="rr-sections-11" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-11" hidden></div></li><li><div class="chapter-row" data-page="ch10"><a href="ch10.html">第10章 通过设计消除错误</a><button hidden type="button" class="chapter-toggle" data-chapter="ch10" aria-label="第10章 通过设计消除错误的小节" aria-controls="rr-sections-12" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-12" hidden></div></li><li><div class="chapter-row" data-page="ch11"><a href="ch11.html">第11章 设计两次</a></div></li><li><div class="chapter-row" data-page="ch12"><a href="ch12.html">第12章 为什么写注释？四种借口</a><button hidden type="button" class="chapter-toggle" data-chapter="ch12" aria-label="第12章 为什么写注释？四种借口的小节" aria-controls="rr-sections-14" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-14" hidden></div></li><li><div class="chapter-row" data-page="ch13"><a href="ch13.html">第13章 注释应说明代码中看不出的信息</a><button hidden type="button" class="chapter-toggle" data-chapter="ch13" aria-label="第13章 注释应说明代码中看不出的信息的小节" aria-controls="rr-sections-15" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-15" hidden></div></li><li><div class="chapter-row" data-page="ch14"><a href="ch14.html">第14章 选择名称</a><button hidden type="button" class="chapter-toggle" data-chapter="ch14" aria-label="第14章 选择名称的小节" aria-controls="rr-sections-16" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-16" hidden></div></li><li><div class="chapter-row" data-page="ch15"><a href="ch15.html">第15章 先写注释</a><button hidden type="button" class="chapter-toggle" data-chapter="ch15" aria-label="第15章 先写注释的小节" aria-controls="rr-sections-17" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-17" hidden></div></li><li><div class="chapter-row" data-page="ch16"><a href="ch16.html">第16章 修改现有代码</a><button hidden type="button" class="chapter-toggle" data-chapter="ch16" aria-label="第16章 修改现有代码的小节" aria-controls="rr-sections-18" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-18" hidden></div></li><li><div class="chapter-row" data-page="ch17"><a href="ch17.html">第17章 一致性</a><button hidden type="button" class="chapter-toggle" data-chapter="ch17" aria-label="第17章 一致性的小节" aria-controls="rr-sections-19" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-19" hidden></div></li><li><div class="chapter-row" data-page="ch18"><a href="ch18.html">第18章 代码应当一目了然</a><button hidden type="button" class="chapter-toggle" data-chapter="ch18" aria-label="第18章 代码应当一目了然的小节" aria-controls="rr-sections-20" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-20" hidden></div></li><li><div class="chapter-row" data-page="ch19"><a href="ch19.html" aria-current="page">第19章 软件开发趋势</a><button hidden type="button" class="chapter-toggle" data-chapter="ch19" aria-label="第19章 软件开发趋势的小节" aria-controls="rr-sections-21" aria-expanded="true"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-21"><ul class="chapter-sections"><li><a href="#ch19-section-01" data-section-id="ch19-section-01">19.1 面向对象编程与继承</a></li><li><a href="#ch19-section-02" data-section-id="ch19-section-02">19.2 敏捷开发</a></li><li><a href="#ch19-section-03" data-section-id="ch19-section-03">19.3 单元测试</a></li><li><a href="#ch19-section-04" data-section-id="ch19-section-04">19.4 测试驱动开发</a></li><li><a href="#ch19-section-05" data-section-id="ch19-section-05">19.5 设计模式</a></li><li><a href="#ch19-section-06" data-section-id="ch19-section-06">19.6 Getter 和 setter</a></li><li><a href="#ch19-section-07" data-section-id="ch19-section-07">19.7 小结</a></li></ul></div></li><li><div class="chapter-row" data-page="ch20"><a href="ch20.html">第20章 为性能而设计</a><button hidden type="button" class="chapter-toggle" data-chapter="ch20" aria-label="第20章 为性能而设计的小节" aria-controls="rr-sections-22" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-22" hidden></div></li><li><div class="chapter-row" data-page="ch21"><a href="ch21.html">第21章 结语</a></div></li><li><div class="chapter-row" data-page="index"><a href="index.html">索引</a></div></li><li><div class="chapter-row" data-page="principles"><a href="principles.html">设计原则汇总</a></div></li><li><div class="chapter-row" data-page="red-flags"><a href="red-flags.html">危险信号汇总</a><button hidden type="button" class="chapter-toggle" data-chapter="red-flags" aria-label="危险信号汇总的小节" aria-controls="rr-sections-26" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-26" hidden></div></li><li><div class="chapter-row" data-page="author"><a href="author.html">关于作者</a></div></li></ol></details>
       </nav>
     </aside>
-    <main>
-      <p class="meta">书籍</p>
-      <article class="prose" data-material-id="a-philosophy-of-software-design" data-page-id="ch19"><!-- SOURCE pdf-159-b000 -->
+    <main tabindex="-1" id="main">
+      <article class="prose" data-material-id="a-philosophy-of-software-design" data-page-id="ch19">
 <div id="pdf-159-b000" hidden></div>
-<!-- SOURCE pdf-159-b001 -->
+
 <div id="pdf-159-b001" hidden></div>
 <h1 id="chapter-19">第19章 软件开发趋势</h1>
-<!-- SOURCE pdf-159-b002 -->
+
 <div id="pdf-159-b002" hidden></div>
 <p>为了说明本书的原则，本章考察过去几十年软件开发中流行起来的几种趋势和模式。我会分别说明它们与本书原则的关系，并据此评估它们是否有助于应对软件复杂性。</p>
-<!-- SOURCE pdf-159-b003 -->
+
 <div id="pdf-159-b003" hidden></div>
-<h2 id="ch19-section-01">19.1 面向对象编程与继承<button type="button" class="copy-section" data-copy-section="ch19-section-01" aria-label="复制“19.1 面向对象编程与继承”小节" title="复制“19.1 面向对象编程与继承”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-159-b004 -->
+<h2 id="ch19-section-01">19.1 面向对象编程与继承</h2>
+
 <div id="pdf-159-b004" hidden></div>
 <p>面向对象编程是过去三四十年软件开发中最重要的新思想之一。它引入了类、继承、私有方法、实例变量等概念。恰当使用这些机制，有助于改善软件设计。例如，私有方法和变量可以确保信息隐藏：类外部的代码无法调用私有方法或访问私有变量，也就不可能对它们产生外部依赖。</p>
-<!-- SOURCE pdf-159-b005 -->
+
 <div id="pdf-159-b005" hidden></div>
 <p>继承是面向对象编程的重要组成部分。它有两种形式，对软件复杂性的影响不同。第一种是接口继承：父类定义一个或多个方法的签名，却不实现它们。每个子类都必须实现这些签名对应的方法，但可以采用不同方式。例如，接口可以定义执行 I/O 的方法，一个子类实现磁盘文件的 I/O，另一个子类实现网络套接字上的同类操作。</p>
-<!-- SOURCE pdf-159-b006 -->
+
 <div id="pdf-159-b006" hidden></div>
-<!-- SOURCE pdf-160-b000 -->
+
 <div id="pdf-160-b000" hidden></div>
 <p>接口继承通过在多种用途间复用同一接口来降低复杂性。解决一个问题时学到的知识，例如怎样使用 I/O 接口读写磁盘文件，可以用于解决其他问题，例如通过网络套接字通信。也可以从深度的角度理解：一个接口的不同实现越多，接口就越深。要让接口拥有多种实现，就必须抓住所有实现的共同要素，避开实现之间不同的细节；这正是抽象的要义。</p>
-<!-- SOURCE pdf-160-b001 -->
+
 <div id="pdf-160-b001" hidden></div>
 <p>第二种是实现继承。父类不仅定义方法签名，还提供默认实现。子类可以继承父类实现，也可以定义同签名的新方法来覆盖它。如果没有实现继承，多个子类可能需要重复同一方法的实现，从而在子类之间产生依赖：修改时必须同步修改每个副本。实现继承减少了系统演化时需要修改的代码量，也就是减轻了第2章介绍的变更放大问题。</p>
-<!-- SOURCE pdf-160-b002 -->
+
 <div id="pdf-160-b002" hidden></div>
 <p>但实现继承会在父类与各个子类之间建立依赖。父类的实例变量经常由父类和子类共同访问，导致继承层次内的信息泄漏，使人很难在不查看其他类的情况下修改其中一个类。例如，修改父类时，开发者可能需要检查所有子类，确保没有破坏任何功能。同样，子类覆盖父类方法时，开发者可能需要查看父类实现。最坏情况下，修改任何一个类，都要完整了解这个父类之下的整个类层次。大量使用实现继承的类层次，往往复杂性很高。</p>
-<!-- SOURCE pdf-160-b003 -->
+
 <div id="pdf-160-b003" hidden></div>
 <p>实现继承应谨慎使用。使用之前，考虑组合能否提供相同好处。例如，可以用小型辅助类实现公共功能，让原来的各个类分别使用辅助类的能力，无需从父类继承这些功能。</p>
-<!-- SOURCE pdf-160-b004 -->
+
 <div id="pdf-160-b004" hidden></div>
-<!-- SOURCE pdf-161-b000 -->
+
 <div id="pdf-161-b000" hidden></div>
 <p>如果没有可行的替代方案，就尽量把父类管理的状态与子类管理的状态分开。一种方法是让某些实例变量完全由父类方法管理，子类只能只读访问，或通过父类的其他方法使用它们。这是在继承层次内部应用信息隐藏，以减少依赖。</p>
-<!-- SOURCE pdf-161-b001 -->
+
 <div id="pdf-161-b001" hidden></div>
 <p>面向对象编程的机制有助于实现清晰设计，但机制本身并不保证好设计。例如，类很浅、接口复杂，或者允许外部访问内部状态，仍然会带来很高的复杂性。</p>
-<!-- SOURCE pdf-161-b002 -->
+
 <div id="pdf-161-b002" hidden></div>
-<h2 id="ch19-section-02">19.2 敏捷开发<button type="button" class="copy-section" data-copy-section="ch19-section-02" aria-label="复制“19.2 敏捷开发”小节" title="复制“19.2 敏捷开发”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-161-b003 -->
+<h2 id="ch19-section-02">19.2 敏捷开发</h2>
+
 <div id="pdf-161-b003" hidden></div>
 <p>敏捷开发是一种软件开发方式，源于20世纪90年代末关于让开发更轻量、灵活、渐进的一系列思想，并在2001年的一次从业者会议上得到正式定义。敏捷开发主要关注开发过程，例如团队组织、进度管理、单元测试的角色、客户沟通等，对软件设计本身关注较少。不过，它与本书的一些设计原则有关。</p>
-<!-- SOURCE pdf-161-b004 -->
+
 <div id="pdf-161-b004" hidden></div>
 <p>敏捷开发最重要的思想之一，是开发应当渐进且迭代。软件系统通过一系列迭代逐步形成，每次增加并评估少量新功能，包含设计、测试和客户反馈。总体上，这与本书倡导的渐进方式相近。第1章提到，项目开始时无法把复杂系统想得足够透彻，因而无法一次确定最佳设计。获得好设计的最佳办法，是逐步开发系统，每一步增加少量新抽象，并根据经验重构已有抽象。这与敏捷开发相似。</p>
-<!-- SOURCE pdf-161-b005 -->
+
 <div id="pdf-161-b005" hidden></div>
-<!-- SOURCE pdf-162-b000 -->
+
 <div id="pdf-162-b000" hidden></div>
 <p>敏捷开发的一个风险是可能导致战术式编程。它容易让开发者把注意力放在功能上，忽略抽象，还鼓励推迟设计决策，以尽快交付能运行的软件。例如，有些敏捷实践者主张不要马上实现通用机制，先实现最小的专用机制，等确认有需求，再重构为更通用的形式。这些观点有一定道理，但与投资式做法相背，鼓励了更偏战术的编程方式，可能导致复杂性迅速积累。</p>
-<!-- SOURCE pdf-162-b001 -->
+
 <div id="pdf-162-b001" hidden></div>
 <p><strong>渐进开发通常是好主意，但每一步应围绕抽象组织，不能只围绕功能。</strong> 某个功能尚未需要一项抽象之前，完全可以暂不考虑它。一旦需要，就投入时间把它设计清楚，并按第6章建议，让它具有一定通用性。</p>
-<!-- SOURCE pdf-162-b002 -->
+
 <div id="pdf-162-b002" hidden></div>
-<h2 id="ch19-section-03">19.3 单元测试<button type="button" class="copy-section" data-copy-section="ch19-section-03" aria-label="复制“19.3 单元测试”小节" title="复制“19.3 单元测试”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-162-b003 -->
+<h2 id="ch19-section-03">19.3 单元测试</h2>
+
 <div id="pdf-162-b003" hidden></div>
 <p>过去，开发者很少编写测试；即使有测试，通常也由独立的质量保证团队编写。敏捷开发的一项原则是让测试与开发紧密结合，程序员应为自己的代码写测试。这种实践如今已经普及。测试通常分成单元测试和系统测试。开发者最常编写的是单元测试：规模小、目标集中，每项通常验证单个方法内的一小段代码。它可以独立运行，无需搭建系统的生产环境。单元测试经常与覆盖率工具配合，确保应用的每一行代码都得到测试。开发者每次编写新代码或修改已有代码，都有责任更新单元测试，保持适当覆盖率。</p>
-<!-- SOURCE pdf-162-b004 -->
+
 <div id="pdf-162-b004" hidden></div>
 <p>另一类是系统测试，有时也称集成测试，用于确保应用各部分能够正确协作。它通常需要在生产环境中运行整个应用，更可能由独立的质量保证或测试团队编写。</p>
-<!-- SOURCE pdf-162-b005 -->
+
 <div id="pdf-162-b005" hidden></div>
 <p>测试，特别是单元测试，在软件设计中很重要，因为它让重构更容易。没有测试集，对系统结构作重大调整就很危险。没有便捷的方法发现 bug，问题很可能直到新代码部署后才暴露，那时定位和修复成本更高。开发者因而会避免重构测试不完善的系统，为每个新功能或 bug 修复尽量减少代码改动。结果是复杂性不断积累，设计错误也得不到纠正。</p>
-<!-- SOURCE pdf-162-b006 -->
+
 <div id="pdf-162-b006" hidden></div>
-<!-- SOURCE pdf-163-b000 -->
+
 <div id="pdf-163-b000" hidden></div>
 <p>有了完善的测试，开发者重构时就更有信心，因为测试集能够发现大多数新引入的 bug。这鼓励开发者改善系统结构，得到更好的设计。单元测试尤其有价值：它的代码覆盖程度高于系统测试，更可能发现 bug。</p>
-<!-- SOURCE pdf-163-b001 -->
+
 <div id="pdf-163-b001" hidden></div>
 <p>例如，在开发 Tcl 脚本语言时，我们决定用字节码编译器替换 Tcl 解释器来提高性能。这项重大改动影响了 Tcl 引擎几乎所有核心部分。幸好 Tcl 有一套出色的单元测试，我们把它用于新的字节码引擎。已有测试发现新引擎 bug 的效果很好，以至于字节码编译器发布 alpha 版后，只出现了一个 bug。</p>
-<!-- SOURCE pdf-163-b002 -->
+
 <div id="pdf-163-b002" hidden></div>
-<h2 id="ch19-section-04">19.4 测试驱动开发<button type="button" class="copy-section" data-copy-section="ch19-section-04" aria-label="复制“19.4 测试驱动开发”小节" title="复制“19.4 测试驱动开发”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-163-b003 -->
+<h2 id="ch19-section-04">19.4 测试驱动开发</h2>
+
 <div id="pdf-163-b003" hidden></div>
 <p>测试驱动开发要求程序员先写单元测试，再写代码。创建新类时，先根据预期行为为类编写测试。由于类的代码还不存在，测试全都无法通过。接着逐个处理测试，编写刚好足以让当前测试通过的代码。所有测试通过，类就完成了。</p>
-<!-- SOURCE pdf-163-b004 -->
+
 <div id="pdf-163-b004" hidden></div>
 <p>我大力支持单元测试，但不喜欢测试驱动开发。它的问题在于，把注意力放在让具体功能工作上，对寻找最佳设计关注不足。这完全是战术式编程，也带有它的全部缺点。测试驱动开发的步子太碎：任何时刻，都容易为了通过下一个测试而匆忙补入下一个功能。没有明确的设计时机，最终就容易一团糟。</p>
-<!-- SOURCE pdf-163-b005 -->
+
 <div id="pdf-163-b005" hidden></div>
 <p>正如19.2节所述，开发应以抽象为单位，避免仅以功能为单位。一旦发现需要某项抽象，就应一次性设计它，至少设计出一套相对完整的基本功能，避免随着时间一点点拼凑。这样更可能得到清晰的设计，让各部分良好配合。</p>
-<!-- SOURCE pdf-163-b006 -->
+
 <div id="pdf-163-b006" hidden></div>
 <p>修复 bug 时，先写测试就很合理。修复之前，先编写一个会因该 bug 失败的单元测试；然后修复 bug，确认测试现在能够通过。这是确保问题确实修复的最好办法。如果先修复再写测试，新测试可能根本没有触发原来的 bug，也就无法证明是否真的解决了问题。</p>
-<!-- SOURCE pdf-164-b000 -->
+
 <div id="pdf-164-b000" hidden></div>
-<h2 id="ch19-section-05">19.5 设计模式<button type="button" class="copy-section" data-copy-section="ch19-section-05" aria-label="复制“19.5 设计模式”小节" title="复制“19.5 设计模式”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-164-b001 -->
+<h2 id="ch19-section-05">19.5 设计模式</h2>
+
 <div id="pdf-164-b001" hidden></div>
 <p>设计模式是解决某类特定问题的常用方式，例如迭代器、观察者。Gamma、Helm、Johnson 和 Vlissides 合著的《设计模式：可复用面向对象软件的基础》推广了这一概念。如今，设计模式已广泛用于面向对象软件开发。</p>
-<!-- SOURCE pdf-164-b002 -->
+
 <div id="pdf-164-b002" hidden></div>
 <p>设计模式为从零设计提供了一种替代选择：直接采用广为人知的模式。多数情况下，这是好事。设计模式之所以出现，是因为它们能解决常见问题，而且被普遍认为提供了清晰的方案。如果某个模式适合当前情况，通常很难再想出比它更好的其他方式。</p>
-<!-- SOURCE pdf-164-b003 -->
+
 <div id="pdf-164-b003" hidden></div>
 <p>设计模式最大的风险是过度使用。已有模式无法清楚地解决所有问题；定制方案更清楚时，就不要硬套模式。采用模式不会自动改善系统，只有适合时才会带来改善。像软件设计中的许多思想一样，设计模式好，并不意味着模式越多越好。</p>
-<!-- SOURCE pdf-164-b004 -->
+
 <div id="pdf-164-b004" hidden></div>
-<h2 id="ch19-section-06">19.6 Getter 和 setter<button type="button" class="copy-section" data-copy-section="ch19-section-06" aria-label="复制“19.6 Getter 和 setter”小节" title="复制“19.6 Getter 和 setter”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-164-b005 -->
+<h2 id="ch19-section-06">19.6 Getter 和 setter</h2>
+
 <div id="pdf-164-b005" hidden></div>
 <p>在 Java 社区，getter 和 setter 是流行的设计模式。它们与类的某个实例变量关联，名称通常为 <code>getFoo</code> 和 <code>setFoo</code>，其中 <code>Foo</code> 是变量名。getter 返回变量当前值，setter 修改变量值。</p>
-<!-- SOURCE pdf-164-b006 -->
+
 <div id="pdf-164-b006" hidden></div>
 <p>严格来说，它们并非必需，因为实例变量可以声明为公有。支持 getter 和 setter 的理由是，在获取或设置变量时可以执行附加功能，例如变量变化时更新相关值、通知监听者，或者限制取值。即使起初不需要这些功能，后来也可以在不改变接口的情况下添加。</p>
-<!-- SOURCE pdf-164-b007 -->
+
 <div id="pdf-164-b007" hidden></div>
-<!-- SOURCE pdf-165-b000 -->
+
 <div id="pdf-165-b000" hidden></div>
 <p>如果必须暴露实例变量，使用 getter 和 setter 可能合理；但更好的选择是从一开始就避免暴露实例变量。暴露变量意味着类的部分实现对外可见，违背信息隐藏，也增加接口复杂性。getter 和 setter 是浅方法，通常只有一行；它们给接口增添杂乱，却没有提供多少功能。应尽量避免 getter、setter，以及其他任何暴露实现数据的做法。</p>
-<!-- SOURCE pdf-165-b001 -->
+
 <div id="pdf-165-b001" hidden></div>
 <p>确立一种设计模式的风险之一，是开发者认定它是好东西，便尽量多用。Java 中 getter 和 setter 的滥用就是这样出现的。</p>
-<!-- SOURCE pdf-165-b002 -->
+
 <div id="pdf-165-b002" hidden></div>
-<h2 id="ch19-section-07">19.7 小结<button type="button" class="copy-section" data-copy-section="ch19-section-07" aria-label="复制“19.7 小结”小节" title="复制“19.7 小结”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-165-b003 -->
+<h2 id="ch19-section-07">19.7 小结</h2>
+
 <div id="pdf-165-b003" hidden></div>
-<p>每当遇到新的软件开发范式，都应从复杂性的角度质疑：它真的有助于尽量降低大型软件系统的复杂性吗？许多提议乍看很好，深入考察后会发现，其中一些会加剧复杂性。</p><p class="copy-status" role="status" aria-live="polite"></p><script type="application/json" class="section-copy-data">{"ch19-section-01": "## 19.1 面向对象编程与继承\n\n面向对象编程是过去三四十年软件开发中最重要的新思想之一。它引入了类、继承、私有方法、实例变量等概念。恰当使用这些机制，有助于改善软件设计。例如，私有方法和变量可以确保信息隐藏：类外部的代码无法调用私有方法或访问私有变量，也就不可能对它们产生外部依赖。\n\n继承是面向对象编程的重要组成部分。它有两种形式，对软件复杂性的影响不同。第一种是接口继承：父类定义一个或多个方法的签名，却不实现它们。每个子类都必须实现这些签名对应的方法，但可以采用不同方式。例如，接口可以定义执行 I/O 的方法，一个子类实现磁盘文件的 I/O，另一个子类实现网络套接字上的同类操作。\n\n接口继承通过在多种用途间复用同一接口来降低复杂性。解决一个问题时学到的知识，例如怎样使用 I/O 接口读写磁盘文件，可以用于解决其他问题，例如通过网络套接字通信。也可以从深度的角度理解：一个接口的不同实现越多，接口就越深。要让接口拥有多种实现，就必须抓住所有实现的共同要素，避开实现之间不同的细节；这正是抽象的要义。\n\n第二种是实现继承。父类不仅定义方法签名，还提供默认实现。子类可以继承父类实现，也可以定义同签名的新方法来覆盖它。如果没有实现继承，多个子类可能需要重复同一方法的实现，从而在子类之间产生依赖：修改时必须同步修改每个副本。实现继承减少了系统演化时需要修改的代码量，也就是减轻了第2章介绍的变更放大问题。\n\n但实现继承会在父类与各个子类之间建立依赖。父类的实例变量经常由父类和子类共同访问，导致继承层次内的信息泄漏，使人很难在不查看其他类的情况下修改其中一个类。例如，修改父类时，开发者可能需要检查所有子类，确保没有破坏任何功能。同样，子类覆盖父类方法时，开发者可能需要查看父类实现。最坏情况下，修改任何一个类，都要完整了解这个父类之下的整个类层次。大量使用实现继承的类层次，往往复杂性很高。\n\n实现继承应谨慎使用。使用之前，考虑组合能否提供相同好处。例如，可以用小型辅助类实现公共功能，让原来的各个类分别使用辅助类的能力，无需从父类继承这些功能。\n\n如果没有可行的替代方案，就尽量把父类管理的状态与子类管理的状态分开。一种方法是让某些实例变量完全由父类方法管理，子类只能只读访问，或通过父类的其他方法使用它们。这是在继承层次内部应用信息隐藏，以减少依赖。\n\n面向对象编程的机制有助于实现清晰设计，但机制本身并不保证好设计。例如，类很浅、接口复杂，或者允许外部访问内部状态，仍然会带来很高的复杂性。", "ch19-section-02": "## 19.2 敏捷开发\n\n敏捷开发是一种软件开发方式，源于20世纪90年代末关于让开发更轻量、灵活、渐进的一系列思想，并在2001年的一次从业者会议上得到正式定义。敏捷开发主要关注开发过程，例如团队组织、进度管理、单元测试的角色、客户沟通等，对软件设计本身关注较少。不过，它与本书的一些设计原则有关。\n\n敏捷开发最重要的思想之一，是开发应当渐进且迭代。软件系统通过一系列迭代逐步形成，每次增加并评估少量新功能，包含设计、测试和客户反馈。总体上，这与本书倡导的渐进方式相近。第1章提到，项目开始时无法把复杂系统想得足够透彻，因而无法一次确定最佳设计。获得好设计的最佳办法，是逐步开发系统，每一步增加少量新抽象，并根据经验重构已有抽象。这与敏捷开发相似。\n\n敏捷开发的一个风险是可能导致战术式编程。它容易让开发者把注意力放在功能上，忽略抽象，还鼓励推迟设计决策，以尽快交付能运行的软件。例如，有些敏捷实践者主张不要马上实现通用机制，先实现最小的专用机制，等确认有需求，再重构为更通用的形式。这些观点有一定道理，但与投资式做法相背，鼓励了更偏战术的编程方式，可能导致复杂性迅速积累。\n\n**渐进开发通常是好主意，但每一步应围绕抽象组织，不能只围绕功能。** 某个功能尚未需要一项抽象之前，完全可以暂不考虑它。一旦需要，就投入时间把它设计清楚，并按第6章建议，让它具有一定通用性。", "ch19-section-03": "## 19.3 单元测试\n\n过去，开发者很少编写测试；即使有测试，通常也由独立的质量保证团队编写。敏捷开发的一项原则是让测试与开发紧密结合，程序员应为自己的代码写测试。这种实践如今已经普及。测试通常分成单元测试和系统测试。开发者最常编写的是单元测试：规模小、目标集中，每项通常验证单个方法内的一小段代码。它可以独立运行，无需搭建系统的生产环境。单元测试经常与覆盖率工具配合，确保应用的每一行代码都得到测试。开发者每次编写新代码或修改已有代码，都有责任更新单元测试，保持适当覆盖率。\n\n另一类是系统测试，有时也称集成测试，用于确保应用各部分能够正确协作。它通常需要在生产环境中运行整个应用，更可能由独立的质量保证或测试团队编写。\n\n测试，特别是单元测试，在软件设计中很重要，因为它让重构更容易。没有测试集，对系统结构作重大调整就很危险。没有便捷的方法发现 bug，问题很可能直到新代码部署后才暴露，那时定位和修复成本更高。开发者因而会避免重构测试不完善的系统，为每个新功能或 bug 修复尽量减少代码改动。结果是复杂性不断积累，设计错误也得不到纠正。\n\n有了完善的测试，开发者重构时就更有信心，因为测试集能够发现大多数新引入的 bug。这鼓励开发者改善系统结构，得到更好的设计。单元测试尤其有价值：它的代码覆盖程度高于系统测试，更可能发现 bug。\n\n例如，在开发 Tcl 脚本语言时，我们决定用字节码编译器替换 Tcl 解释器来提高性能。这项重大改动影响了 Tcl 引擎几乎所有核心部分。幸好 Tcl 有一套出色的单元测试，我们把它用于新的字节码引擎。已有测试发现新引擎 bug 的效果很好，以至于字节码编译器发布 alpha 版后，只出现了一个 bug。", "ch19-section-04": "## 19.4 测试驱动开发\n\n测试驱动开发要求程序员先写单元测试，再写代码。创建新类时，先根据预期行为为类编写测试。由于类的代码还不存在，测试全都无法通过。接着逐个处理测试，编写刚好足以让当前测试通过的代码。所有测试通过，类就完成了。\n\n我大力支持单元测试，但不喜欢测试驱动开发。它的问题在于，把注意力放在让具体功能工作上，对寻找最佳设计关注不足。这完全是战术式编程，也带有它的全部缺点。测试驱动开发的步子太碎：任何时刻，都容易为了通过下一个测试而匆忙补入下一个功能。没有明确的设计时机，最终就容易一团糟。\n\n正如19.2节所述，开发应以抽象为单位，避免仅以功能为单位。一旦发现需要某项抽象，就应一次性设计它，至少设计出一套相对完整的基本功能，避免随着时间一点点拼凑。这样更可能得到清晰的设计，让各部分良好配合。\n\n修复 bug 时，先写测试就很合理。修复之前，先编写一个会因该 bug 失败的单元测试；然后修复 bug，确认测试现在能够通过。这是确保问题确实修复的最好办法。如果先修复再写测试，新测试可能根本没有触发原来的 bug，也就无法证明是否真的解决了问题。", "ch19-section-05": "## 19.5 设计模式\n\n设计模式是解决某类特定问题的常用方式，例如迭代器、观察者。Gamma、Helm、Johnson 和 Vlissides 合著的《设计模式：可复用面向对象软件的基础》推广了这一概念。如今，设计模式已广泛用于面向对象软件开发。\n\n设计模式为从零设计提供了一种替代选择：直接采用广为人知的模式。多数情况下，这是好事。设计模式之所以出现，是因为它们能解决常见问题，而且被普遍认为提供了清晰的方案。如果某个模式适合当前情况，通常很难再想出比它更好的其他方式。\n\n设计模式最大的风险是过度使用。已有模式无法清楚地解决所有问题；定制方案更清楚时，就不要硬套模式。采用模式不会自动改善系统，只有适合时才会带来改善。像软件设计中的许多思想一样，设计模式好，并不意味着模式越多越好。", "ch19-section-06": "## 19.6 Getter 和 setter\n\n在 Java 社区，getter 和 setter 是流行的设计模式。它们与类的某个实例变量关联，名称通常为 `getFoo` 和 `setFoo`，其中 `Foo` 是变量名。getter 返回变量当前值，setter 修改变量值。\n\n严格来说，它们并非必需，因为实例变量可以声明为公有。支持 getter 和 setter 的理由是，在获取或设置变量时可以执行附加功能，例如变量变化时更新相关值、通知监听者，或者限制取值。即使起初不需要这些功能，后来也可以在不改变接口的情况下添加。\n\n如果必须暴露实例变量，使用 getter 和 setter 可能合理；但更好的选择是从一开始就避免暴露实例变量。暴露变量意味着类的部分实现对外可见，违背信息隐藏，也增加接口复杂性。getter 和 setter 是浅方法，通常只有一行；它们给接口增添杂乱，却没有提供多少功能。应尽量避免 getter、setter，以及其他任何暴露实现数据的做法。\n\n确立一种设计模式的风险之一，是开发者认定它是好东西，便尽量多用。Java 中 getter 和 setter 的滥用就是这样出现的。", "ch19-section-07": "## 19.7 小结\n\n每当遇到新的软件开发范式，都应从复杂性的角度质疑：它真的有助于尽量降低大型软件系统的复杂性吗？许多提议乍看很好，深入考察后会发现，其中一些会加剧复杂性。"}</script></article>
-      <nav class="page-nav"><a rel="prev" href="ch18.html">← 第18章 代码应当一目了然</a><a rel="next" href="ch20.html">第20章 为性能而设计 →</a></nav>
+<p>每当遇到新的软件开发范式，都应从复杂性的角度质疑：它真的有助于尽量降低大型软件系统的复杂性吗？许多提议乍看很好，深入考察后会发现，其中一些会加剧复杂性。</p></article>
+      <nav class="page-nav" aria-label="章节翻页"><a rel="prev" href="ch18.html"><small>← 上一篇</small>第18章 代码应当一目了然</a><a rel="next" href="ch20.html"><small>下一篇 →</small>第20章 为性能而设计</a></nav>
     </main>
   </div>
+  <div class="mobile-dock" data-enhance hidden>
+    <button type="button" data-nav="outline"><svg aria-hidden="true"><use href="#list"/></svg>目录</button>
+    <button type="button" data-nav="search"><svg aria-hidden="true"><use href="#magnifier"/></svg>搜索</button>
+    <button type="button" data-bookmark aria-pressed="false"><svg aria-hidden="true"><use href="#saved"/></svg>书签</button>
+    <button type="button" data-open="notebook"><svg aria-hidden="true"><use href="#notepad"/></svg>笔记</button>
+    <button type="button" data-open="font-menu"><span aria-hidden="true">Aa</span>设置</button>
+  </div>
+  <div class="quick-actions" data-enhance hidden>
+    <button type="button" id="back-to-reading" hidden>← 回到刚才</button>
+    <button type="button" data-nav="outline" class="focus-control" aria-label="目录"><svg aria-hidden="true"><use href="#list"/></svg></button>
+    <button type="button" data-open="font-menu" class="focus-control" aria-label="阅读设置">Aa</button>
+    <button type="button" id="exit-focus" hidden>退出专注</button>
+  </div>
+  <div id="excerpt-tools" hidden>
+    <button type="button" id="highlight-text">划线</button>
+    <button type="button" id="annotate-text">写笔记</button>
+  </div>
+  <dialog id="nav-panel" class="panel" aria-labelledby="drawer-title" closedby="any">
+    <div class="panel-head"><h1 id="drawer-title">目录</h1><button type="button" data-close aria-label="关闭目录" autofocus>×</button></div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图" closedby="any">
+    <div class="viewer-controls">
+      <button type="button" data-zoom="-1" aria-label="缩小图片">−</button>
+      <button type="button" data-zoom="reset">适应屏幕</button>
+      <button type="button" data-zoom="1" aria-label="放大图片">＋</button>
+      <a id="image-video" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a id="image-source" target="_blank" rel="noopener">原图</a>
+      <button type="button" data-close aria-label="关闭大图" autofocus>×</button>
+    </div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="图片滚动区"><img alt=""></div>
+    <p class="viewer-caption"></p>
+  </dialog>
+  <script id="page-data" type="application/json">{"id":"a-philosophy-of-software-design","book":"软件设计的哲学","page":"ch19","title":"第19章 软件开发趋势","route":"pages/ch19.html","version":"d2e043ca6104608b","single":false,"outlineVersion":"f0f2590b5b56bcc5","kind":"书籍"}</script>
+  <script class="section-copy-data" type="application/json">{"chunks":[{"id":"ch19-section-01","level":2,"text":"## 19.1 面向对象编程与继承\n\n面向对象编程是过去三四十年软件开发中最重要的新思想之一。它引入了类、继承、私有方法、实例变量等概念。恰当使用这些机制，有助于改善软件设计。例如，私有方法和变量可以确保信息隐藏：类外部的代码无法调用私有方法或访问私有变量，也就不可能对它们产生外部依赖。\n\n继承是面向对象编程的重要组成部分。它有两种形式，对软件复杂性的影响不同。第一种是接口继承：父类定义一个或多个方法的签名，却不实现它们。每个子类都必须实现这些签名对应的方法，但可以采用不同方式。例如，接口可以定义执行 I/O 的方法，一个子类实现磁盘文件的 I/O，另一个子类实现网络套接字上的同类操作。\n\n接口继承通过在多种用途间复用同一接口来降低复杂性。解决一个问题时学到的知识，例如怎样使用 I/O 接口读写磁盘文件，可以用于解决其他问题，例如通过网络套接字通信。也可以从深度的角度理解：一个接口的不同实现越多，接口就越深。要让接口拥有多种实现，就必须抓住所有实现的共同要素，避开实现之间不同的细节；这正是抽象的要义。\n\n第二种是实现继承。父类不仅定义方法签名，还提供默认实现。子类可以继承父类实现，也可以定义同签名的新方法来覆盖它。如果没有实现继承，多个子类可能需要重复同一方法的实现，从而在子类之间产生依赖：修改时必须同步修改每个副本。实现继承减少了系统演化时需要修改的代码量，也就是减轻了第2章介绍的变更放大问题。\n\n但实现继承会在父类与各个子类之间建立依赖。父类的实例变量经常由父类和子类共同访问，导致继承层次内的信息泄漏，使人很难在不查看其他类的情况下修改其中一个类。例如，修改父类时，开发者可能需要检查所有子类，确保没有破坏任何功能。同样，子类覆盖父类方法时，开发者可能需要查看父类实现。最坏情况下，修改任何一个类，都要完整了解这个父类之下的整个类层次。大量使用实现继承的类层次，往往复杂性很高。\n\n实现继承应谨慎使用。使用之前，考虑组合能否提供相同好处。例如，可以用小型辅助类实现公共功能，让原来的各个类分别使用辅助类的能力，无需从父类继承这些功能。\n\n如果没有可行的替代方案，就尽量把父类管理的状态与子类管理的状态分开。一种方法是让某些实例变量完全由父类方法管理，子类只能只读访问，或通过父类的其他方法使用它们。这是在继承层次内部应用信息隐藏，以减少依赖。\n\n面向对象编程的机制有助于实现清晰设计，但机制本身并不保证好设计。例如，类很浅、接口复杂，或者允许外部访问内部状态，仍然会带来很高的复杂性。"},{"id":"ch19-section-02","level":2,"text":"## 19.2 敏捷开发\n\n敏捷开发是一种软件开发方式，源于20世纪90年代末关于让开发更轻量、灵活、渐进的一系列思想，并在2001年的一次从业者会议上得到正式定义。敏捷开发主要关注开发过程，例如团队组织、进度管理、单元测试的角色、客户沟通等，对软件设计本身关注较少。不过，它与本书的一些设计原则有关。\n\n敏捷开发最重要的思想之一，是开发应当渐进且迭代。软件系统通过一系列迭代逐步形成，每次增加并评估少量新功能，包含设计、测试和客户反馈。总体上，这与本书倡导的渐进方式相近。第1章提到，项目开始时无法把复杂系统想得足够透彻，因而无法一次确定最佳设计。获得好设计的最佳办法，是逐步开发系统，每一步增加少量新抽象，并根据经验重构已有抽象。这与敏捷开发相似。\n\n敏捷开发的一个风险是可能导致战术式编程。它容易让开发者把注意力放在功能上，忽略抽象，还鼓励推迟设计决策，以尽快交付能运行的软件。例如，有些敏捷实践者主张不要马上实现通用机制，先实现最小的专用机制，等确认有需求，再重构为更通用的形式。这些观点有一定道理，但与投资式做法相背，鼓励了更偏战术的编程方式，可能导致复杂性迅速积累。\n\n**渐进开发通常是好主意，但每一步应围绕抽象组织，不能只围绕功能。** 某个功能尚未需要一项抽象之前，完全可以暂不考虑它。一旦需要，就投入时间把它设计清楚，并按第6章建议，让它具有一定通用性。"},{"id":"ch19-section-03","level":2,"text":"## 19.3 单元测试\n\n过去，开发者很少编写测试；即使有测试，通常也由独立的质量保证团队编写。敏捷开发的一项原则是让测试与开发紧密结合，程序员应为自己的代码写测试。这种实践如今已经普及。测试通常分成单元测试和系统测试。开发者最常编写的是单元测试：规模小、目标集中，每项通常验证单个方法内的一小段代码。它可以独立运行，无需搭建系统的生产环境。单元测试经常与覆盖率工具配合，确保应用的每一行代码都得到测试。开发者每次编写新代码或修改已有代码，都有责任更新单元测试，保持适当覆盖率。\n\n另一类是系统测试，有时也称集成测试，用于确保应用各部分能够正确协作。它通常需要在生产环境中运行整个应用，更可能由独立的质量保证或测试团队编写。\n\n测试，特别是单元测试，在软件设计中很重要，因为它让重构更容易。没有测试集，对系统结构作重大调整就很危险。没有便捷的方法发现 bug，问题很可能直到新代码部署后才暴露，那时定位和修复成本更高。开发者因而会避免重构测试不完善的系统，为每个新功能或 bug 修复尽量减少代码改动。结果是复杂性不断积累，设计错误也得不到纠正。\n\n有了完善的测试，开发者重构时就更有信心，因为测试集能够发现大多数新引入的 bug。这鼓励开发者改善系统结构，得到更好的设计。单元测试尤其有价值：它的代码覆盖程度高于系统测试，更可能发现 bug。\n\n例如，在开发 Tcl 脚本语言时，我们决定用字节码编译器替换 Tcl 解释器来提高性能。这项重大改动影响了 Tcl 引擎几乎所有核心部分。幸好 Tcl 有一套出色的单元测试，我们把它用于新的字节码引擎。已有测试发现新引擎 bug 的效果很好，以至于字节码编译器发布 alpha 版后，只出现了一个 bug。"},{"id":"ch19-section-04","level":2,"text":"## 19.4 测试驱动开发\n\n测试驱动开发要求程序员先写单元测试，再写代码。创建新类时，先根据预期行为为类编写测试。由于类的代码还不存在，测试全都无法通过。接着逐个处理测试，编写刚好足以让当前测试通过的代码。所有测试通过，类就完成了。\n\n我大力支持单元测试，但不喜欢测试驱动开发。它的问题在于，把注意力放在让具体功能工作上，对寻找最佳设计关注不足。这完全是战术式编程，也带有它的全部缺点。测试驱动开发的步子太碎：任何时刻，都容易为了通过下一个测试而匆忙补入下一个功能。没有明确的设计时机，最终就容易一团糟。\n\n正如19.2节所述，开发应以抽象为单位，避免仅以功能为单位。一旦发现需要某项抽象，就应一次性设计它，至少设计出一套相对完整的基本功能，避免随着时间一点点拼凑。这样更可能得到清晰的设计，让各部分良好配合。\n\n修复 bug 时，先写测试就很合理。修复之前，先编写一个会因该 bug 失败的单元测试；然后修复 bug，确认测试现在能够通过。这是确保问题确实修复的最好办法。如果先修复再写测试，新测试可能根本没有触发原来的 bug，也就无法证明是否真的解决了问题。"},{"id":"ch19-section-05","level":2,"text":"## 19.5 设计模式\n\n设计模式是解决某类特定问题的常用方式，例如迭代器、观察者。Gamma、Helm、Johnson 和 Vlissides 合著的《设计模式：可复用面向对象软件的基础》推广了这一概念。如今，设计模式已广泛用于面向对象软件开发。\n\n设计模式为从零设计提供了一种替代选择：直接采用广为人知的模式。多数情况下，这是好事。设计模式之所以出现，是因为它们能解决常见问题，而且被普遍认为提供了清晰的方案。如果某个模式适合当前情况，通常很难再想出比它更好的其他方式。\n\n设计模式最大的风险是过度使用。已有模式无法清楚地解决所有问题；定制方案更清楚时，就不要硬套模式。采用模式不会自动改善系统，只有适合时才会带来改善。像软件设计中的许多思想一样，设计模式好，并不意味着模式越多越好。"},{"id":"ch19-section-06","level":2,"text":"## 19.6 Getter 和 setter\n\n在 Java 社区，getter 和 setter 是流行的设计模式。它们与类的某个实例变量关联，名称通常为 `getFoo` 和 `setFoo`，其中 `Foo` 是变量名。getter 返回变量当前值，setter 修改变量值。\n\n严格来说，它们并非必需，因为实例变量可以声明为公有。支持 getter 和 setter 的理由是，在获取或设置变量时可以执行附加功能，例如变量变化时更新相关值、通知监听者，或者限制取值。即使起初不需要这些功能，后来也可以在不改变接口的情况下添加。\n\n如果必须暴露实例变量，使用 getter 和 setter 可能合理；但更好的选择是从一开始就避免暴露实例变量。暴露变量意味着类的部分实现对外可见，违背信息隐藏，也增加接口复杂性。getter 和 setter 是浅方法，通常只有一行；它们给接口增添杂乱，却没有提供多少功能。应尽量避免 getter、setter，以及其他任何暴露实现数据的做法。\n\n确立一种设计模式的风险之一，是开发者认定它是好东西，便尽量多用。Java 中 getter 和 setter 的滥用就是这样出现的。"},{"id":"ch19-section-07","level":2,"text":"## 19.7 小结\n\n每当遇到新的软件开发范式，都应从复杂性的角度质疑：它真的有助于尽量降低大型软件系统的复杂性吗？许多提议乍看很好，深入考察后会发现，其中一些会加剧复杂性。"}],"notes":{}}</script>
+  <dialog id="font-menu" class="panel settings" aria-labelledby="settings-title" closedby="any">
+  <div class="panel-head"><h1 id="settings-title">阅读设置</h1><button type="button" data-close aria-label="关闭阅读设置" autofocus>×</button></div>
+  <div class="setting-row"><span>字号</span><div class="segments">
+    <button id="font-down" data-font="-1" type="button">缩小</button>
+    <button id="font-reset" data-font="reset" type="button">默认</button>
+    <button id="font-up" data-font="1" type="button">放大</button>
+  </div></div>
+  <label class="setting-row">主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+  <label class="setting-row">正文字体<select data-pref="face"><option value="sans">系统黑体</option><option value="serif">宋体</option><option value="kai">楷体</option></select></label>
+  <label class="setting-row">行距<select data-pref="leading"><option value="tight">紧凑</option><option value="normal">标准</option><option value="loose">宽松</option></select></label>
+  <label class="setting-row">正文宽度<select data-pref="measure"><option value="narrow">较窄</option><option value="normal">标准</option><option value="wide">较宽</option></select></label>
+  <label class="setting-row">代码自动换行<input type="checkbox" data-pref="wrap"></label>
+  <label class="setting-row">复制小节时带上出处<input type="checkbox" data-pref="cite"></label>
+  <label class="setting-row reader-only">专注阅读<input type="checkbox" data-pref="immersive"></label>
+  <p class="storage-warning" hidden>浏览器无法保存偏好，本页仍可使用。</p>
+</dialog>
+
+<dialog id="notebook" class="panel notebook" aria-labelledby="notebook-title" closedby="any">
+  <div class="panel-head"><h1 id="notebook-title">书签和笔记</h1><button type="button" data-close aria-label="关闭笔记" autofocus>×</button></div>
+  <div class="notebook-controls">
+    <select id="note-book" aria-label="筛选资料"><option value="">全部资料</option></select>
+    <select id="note-kind" aria-label="筛选笔记类型">
+      <option value="">全部类型</option><option value="bookmark">书签</option><option value="highlight">划线</option><option value="note">笔记</option>
+      <option>没懂</option><option>值得复习</option><option>可以实践</option>
+    </select>
+    <input type="search" id="note-search" placeholder="查找摘录和笔记" aria-label="查找摘录和笔记">
+  </div>
+  <div class="note-list"></div>
+  <div class="panel-foot">
+    <button class="reader-only action" id="write-note" type="button">写笔记</button>
+    <button type="button" id="export-md">导出 Markdown</button>
+    <button type="button" id="export-json">备份全部</button>
+    <button type="button" id="import-json">导入备份</button>
+    <input type="file" id="note-file" accept=".json,application/json" hidden>
+  </div>
+  <p class="storage-hint">笔记和进度仅保存在此浏览器。可用 JSON 备份在其他设备恢复。</p>
+  <p id="note-status" role="status"></p>
+</dialog>
+
+<dialog id="note-edit" class="panel" aria-labelledby="edit-title" closedby="closerequest">
+  <form id="edit-form">
+    <div class="panel-head"><h1 id="edit-title">写笔记</h1><button type="button" data-close aria-label="关闭编辑">×</button></div>
+    <p class="note-origin"></p>
+    <blockquote class="note-quote" hidden></blockquote>
+    <textarea id="note-text" maxlength="12000" aria-label="笔记内容" placeholder="记录此刻的想法…" rows="5" autofocus></textarea>
+    <div class="panel-foot">
+      <select id="note-label" aria-label="笔记标签"><option value="">不加标签</option><option>没懂</option><option>值得复习</option><option>可以实践</option></select>
+      <button type="button" data-close>取消</button>
+      <button type="submit" class="action">保存</button>
+    </div>
+    <p role="status" class="edit-status"></p>
+  </form>
+</dialog>
+
+<p id="notice" class="toast" role="status" aria-live="polite"></p>
+
 </body>
 </html>

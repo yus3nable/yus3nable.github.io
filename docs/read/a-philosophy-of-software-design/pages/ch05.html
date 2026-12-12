@@ -8,51 +8,100 @@
   <link rel="canonical" href="https://yus3nable.github.io/read/a-philosophy-of-software-design/pages/ch05.html">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
   <meta name="theme-color" content="#faf9f5">
-  <script src="../../../assets/theme.js?v=1794368222040350840"></script>
-  <link rel="stylesheet" href="../../../assets/reader.css?v=1794368222040350840">
-  <link rel="stylesheet" href="../../../assets/theme.css?v=1794368222040350840">
-  <script defer src="../../../assets/reader.js?v=1794368222040350840"></script>
+  <script src="../../../assets/theme.js?v=d758743e1467481e"></script>
+  <link rel="stylesheet" href="../../../assets/theme.css?v=d758743e1467481e">
+  <link rel="stylesheet" href="../../../assets/reader.css?v=d758743e1467481e">
+  <link rel="stylesheet" href="../../../assets/section-copy.css?v=d758743e1467481e">
+  <link rel="modulepreload" href="../../../assets/search.js?v=d758743e1467481e">
+  <script type="module" src="../../../assets/reader.js?v=d758743e1467481e"></script>
 </head>
-<body>
+<body class="reader">
+  <a class="skip-link" tabindex="0" href="#main">跳到正文</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+  <symbol id="notepad" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-2v18m3-13h5m-5 4h4"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="compact" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></symbol>
+  <symbol id="expanded" viewBox="0 0 24 24"><path d="M3 4h5v6H3zM3 14h5v6H3zM12 5h9m-9 4h6m-6 6h9m-9 4h6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
   <header class="top">
-    <a class="brand" href="../../../">yus3nable · 阅读室</a>
-    <div class="reading-controls"><div class="tools">
-      <button class="font-toggle" aria-expanded="false" aria-controls="font-menu" aria-label="调整字体大小">Aa</button>
-      <div class="font-menu" id="font-menu" hidden>
-        <button data-font="-1">缩小</button>
-        <button data-font="reset">默认</button>
-        <button data-font="1">放大</button>
+    <div class="top-inner">
+      <a class="brand" href="../../../" aria-label="返回阅读室"><svg aria-hidden="true"><use href="#book"/></svg><span>阅读室</span></a>
+      <span class="book-name">软件设计的哲学</span>
+      <div class="find-bar" role="group" aria-label="页内查找" hidden>
+        <span class="find-count" role="status"></span>
+        <button type="button" data-find="-1" aria-label="上一个匹配"><svg aria-hidden="true"><use href="#up"/></svg></button>
+        <button type="button" data-find="1" aria-label="下一个匹配"><svg aria-hidden="true"><use href="#down"/></svg></button>
+        <button type="button" data-find="close" aria-label="结束查找">×</button>
       </div>
-    </div><button class="theme-toggle" type="button" aria-label="切换到夜间模式" aria-pressed="false" title="切换到夜间模式"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
+      <div class="reading-controls">
+        <button class="icon-btn desktop-bookmark" type="button" data-bookmark data-enhance aria-label="添加书签" aria-pressed="false" title="添加书签" hidden>
+          <svg aria-hidden="true"><use href="#saved"/></svg>
+        </button>
+        <div class="tools" data-enhance hidden>
+  <button class="icon-btn notes-toggle" type="button" aria-label="书签和笔记" title="书签和笔记" data-open="notebook">
+    <svg aria-hidden="true"><use href="#notepad"/></svg>
+  </button>
+  <button class="font-toggle" type="button" aria-haspopup="dialog" aria-controls="font-menu" aria-label="阅读设置" title="阅读设置" data-open="font-menu">Aa</button>
+  <button class="icon-btn theme-toggle" type="button" aria-label="切换到夜间模式" title="切换到夜间模式" aria-pressed="false">
+    <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+    <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+  </button>
+</div>
+
+      </div>
+    </div>
   </header>
+  <div class="read-progress" aria-hidden="true"><div></div></div>
   <div class="layout">
     <aside>
-      <nav>
-        <input type="search" class="search" aria-label="搜索正文" placeholder="搜索正文" data-index="../search.json?v=1793974323933409155" data-prefix="../">
-        <ul class="search-results" aria-live="polite"></ul>
-        <details class="course-outline" open><summary>全部章节</summary><ol><li><a href="../index.html">软件设计的哲学</a></li><li><details class="chapter-outline"><summary><a href="copyright.html">版权与版本</a></summary><ul class="chapter-sections"><li><a href="copyright.html#copyright-section-01">印刷记录</a></li></ul></details></li><li><a href="preface.html">前言</a></li><li><details class="chapter-outline"><summary><a href="ch01.html">第1章 引言</a></summary><ul class="chapter-sections"><li><a href="ch01.html#ch01-section-01">1.1 如何使用本书</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch02.html">第2章 复杂性的性质</a></summary><ul class="chapter-sections"><li><a href="ch02.html#ch02-section-01">2.1 复杂性的定义</a></li><li><a href="ch02.html#ch02-section-02">2.2 复杂性的症状</a></li><li><a href="ch02.html#ch02-section-03">2.3 复杂性的成因</a></li><li><a href="ch02.html#ch02-section-04">2.4 复杂性逐步积累</a></li><li><a href="ch02.html#ch02-section-05">2.5 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch03.html">第3章 代码能运行还不够</a></summary><ul class="chapter-sections"><li><a href="ch03.html#ch03-section-01">3.1 战术式编程</a></li><li><a href="ch03.html#ch03-section-02">3.2 战略式编程</a></li><li><a href="ch03.html#ch03-section-03">3.3 应当投入多少？</a></li><li><a href="ch03.html#ch03-section-04">3.4 创业公司与投入</a></li><li><a href="ch03.html#ch03-section-05">3.5 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch04.html">第4章 模块应该有深度</a></summary><ul class="chapter-sections"><li><a href="ch04.html#ch04-section-01">4.1 模块化设计</a></li><li><a href="ch04.html#ch04-section-02">4.2 接口包含什么？</a></li><li><a href="ch04.html#ch04-section-03">4.3 抽象</a></li><li><a href="ch04.html#ch04-section-04">4.4 深模块</a></li><li><a href="ch04.html#ch04-section-05">4.5 浅模块</a><ul class="chapter-sections"><li><a href="ch04.html#ch04-section-06">危险信号：浅模块</a></li></ul></li><li><a href="ch04.html#ch04-section-07">4.6 类膨胀症</a></li><li><a href="ch04.html#ch04-section-08">4.7 示例：Java 与 Unix I/O</a></li><li><a href="ch04.html#ch04-section-09">4.8 小结</a></li></ul></details></li><li><details class="chapter-outline" open><summary><a href="ch05.html" aria-current="page">第5章 信息隐藏与信息泄漏</a></summary><ul class="chapter-sections"><li><a href="#ch05-section-01" data-section-id="ch05-section-01">5.1 信息隐藏</a></li><li><a href="#ch05-section-02" data-section-id="ch05-section-02">5.2 信息泄漏</a><ul class="chapter-sections"><li><a href="#ch05-section-03" data-section-id="ch05-section-03">危险信号：信息泄漏</a></li></ul></li><li><a href="#ch05-section-04" data-section-id="ch05-section-04">5.3 按时间顺序分解</a><ul class="chapter-sections"><li><a href="#ch05-section-05" data-section-id="ch05-section-05">危险信号：按时间顺序分解</a></li></ul></li><li><a href="#ch05-section-06" data-section-id="ch05-section-06">5.4 示例：HTTP 服务器</a></li><li><a href="#ch05-section-07" data-section-id="ch05-section-07">5.5 示例：类太多</a></li><li><a href="#ch05-section-08" data-section-id="ch05-section-08">5.6 示例：HTTP 参数处理</a></li><li><a href="#ch05-section-09" data-section-id="ch05-section-09">5.7 示例：HTTP 响应的默认值</a><ul class="chapter-sections"><li><a href="#ch05-section-10" data-section-id="ch05-section-10">危险信号：暴露过多</a></li></ul></li><li><a href="#ch05-section-11" data-section-id="ch05-section-11">5.8 类内部的信息隐藏</a></li><li><a href="#ch05-section-12" data-section-id="ch05-section-12">5.9 做过头了</a></li><li><a href="#ch05-section-13" data-section-id="ch05-section-13">5.10 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch06.html">第6章 通用模块更深</a></summary><ul class="chapter-sections"><li><a href="ch06.html#ch06-section-01">6.1 让类适度通用</a></li><li><a href="ch06.html#ch06-section-02">6.2 示例：为编辑器存储文本</a></li><li><a href="ch06.html#ch06-section-03">6.3 更通用的 API</a></li><li><a href="ch06.html#ch06-section-04">6.4 通用性改善信息隐藏</a></li><li><a href="ch06.html#ch06-section-05">6.5 可以问自己的问题</a></li><li><a href="ch06.html#ch06-section-06">6.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch07.html">第7章 不同层次，不同抽象</a></summary><ul class="chapter-sections"><li><a href="ch07.html#ch07-section-01">7.1 透传方法</a><ul class="chapter-sections"><li><a href="ch07.html#ch07-section-02">危险信号：透传方法</a></li></ul></li><li><a href="ch07.html#ch07-section-03">7.2 什么时候接口重复可以接受？</a></li><li><a href="ch07.html#ch07-section-04">7.3 装饰器</a></li><li><a href="ch07.html#ch07-section-05">7.4 接口与实现</a></li><li><a href="ch07.html#ch07-section-06">7.5 透传变量</a></li><li><a href="ch07.html#ch07-section-07">7.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch08.html">第8章 将复杂性下沉</a></summary><ul class="chapter-sections"><li><a href="ch08.html#ch08-section-01">8.1 示例：编辑器的文本类</a></li><li><a href="ch08.html#ch08-section-02">8.2 示例：配置参数</a></li><li><a href="ch08.html#ch08-section-03">8.3 过犹不及</a></li><li><a href="ch08.html#ch08-section-04">8.4 结论</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch09.html">第9章 合在一起更好，还是分开更好？</a></summary><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-01">9.1 共享信息时，放在一起</a></li><li><a href="ch09.html#ch09-section-02">9.2 能简化接口时，放在一起</a></li><li><a href="ch09.html#ch09-section-03">9.3 合并以消除重复</a></li><li><a href="ch09.html#ch09-section-04">9.4 将通用代码与专用代码分开</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-05">危险信号：重复</a></li></ul></li><li><a href="ch09.html#ch09-section-06">9.5 示例：插入光标与选区</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-07">危险信号：专用与通用混杂</a></li></ul></li><li><a href="ch09.html#ch09-section-08">9.6 示例：独立的日志类</a></li><li><a href="ch09.html#ch09-section-09">9.7 示例：编辑器的撤销机制</a></li><li><a href="ch09.html#ch09-section-10">9.8 拆分与合并方法</a><ul class="chapter-sections"><li><a href="ch09.html#ch09-section-11">危险信号：连体方法</a></li></ul></li><li><a href="ch09.html#ch09-section-12">9.9 结论</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch10.html">第10章 通过设计消除错误</a></summary><ul class="chapter-sections"><li><a href="ch10.html#ch10-section-01">10.1 为什么异常增加复杂性</a></li><li><a href="ch10.html#ch10-section-02">10.2 异常太多</a></li><li><a href="ch10.html#ch10-section-03">10.3 通过设计消除错误</a></li><li><a href="ch10.html#ch10-section-04">10.4 示例：Windows 中的文件删除</a></li><li><a href="ch10.html#ch10-section-05">10.5 示例：Java 的 substring 方法</a></li><li><a href="ch10.html#ch10-section-06">10.6 屏蔽异常</a></li><li><a href="ch10.html#ch10-section-07">10.7 异常聚合</a></li><li><a href="ch10.html#ch10-section-08">10.8 直接崩溃？</a></li><li><a href="ch10.html#ch10-section-09">10.9 通过设计消除特殊情况</a></li><li><a href="ch10.html#ch10-section-10">10.10 过犹不及</a></li><li><a href="ch10.html#ch10-section-11">10.11 结论</a></li></ul></details></li><li><a href="ch11.html">第11章 设计两次</a></li><li><details class="chapter-outline"><summary><a href="ch12.html">第12章 为什么写注释？四种借口</a></summary><ul class="chapter-sections"><li><a href="ch12.html#ch12-section-01">12.1 好代码能自我说明</a></li><li><a href="ch12.html#ch12-section-02">12.2 没时间写注释</a></li><li><a href="ch12.html#ch12-section-03">12.3 注释会过时，误导读者</a></li><li><a href="ch12.html#ch12-section-04">12.4 见过的注释都没用</a></li><li><a href="ch12.html#ch12-section-05">12.5 好注释的好处</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch13.html">第13章 注释应说明代码中看不出的信息</a></summary><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-01">13.1 选定规范</a></li><li><a href="ch13.html#ch13-section-02">13.2 不要重复代码</a><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-03">危险信号：注释重复代码</a></li></ul></li><li><a href="ch13.html#ch13-section-04">13.3 较低层次的注释提高精确度</a></li><li><a href="ch13.html#ch13-section-05">13.4 较高层次的注释增进直观理解</a></li><li><a href="ch13.html#ch13-section-06">13.5 接口文档</a><ul class="chapter-sections"><li><a href="ch13.html#ch13-section-07">危险信号：实现文档混入接口</a></li></ul></li><li><a href="ch13.html#ch13-section-08">13.6 实现注释：说明做什么及原因，避免复述做法</a></li><li><a href="ch13.html#ch13-section-09">13.7 跨模块的设计决定</a></li><li><a href="ch13.html#ch13-section-10">13.8 结论</a></li><li><a href="ch13.html#ch13-section-11">13.9 第13.5节问题的答案</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch14.html">第14章 选择名称</a></summary><ul class="chapter-sections"><li><a href="ch14.html#ch14-section-01">14.1 示例：糟糕的名称导致 bug</a></li><li><a href="ch14.html#ch14-section-02">14.2 让读者形成清晰印象</a></li><li><a href="ch14.html#ch14-section-03">14.3 名称应当精确</a><ul class="chapter-sections"><li><a href="ch14.html#ch14-section-04">危险信号：名称含糊</a></li><li><a href="ch14.html#ch14-section-05">危险信号：名称难选</a></li></ul></li><li><a href="ch14.html#ch14-section-06">14.4 一致地使用名称</a></li><li><a href="ch14.html#ch14-section-07">14.5 不同意见：Go 风格指南</a></li><li><a href="ch14.html#ch14-section-08">14.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch15.html">第15章 先写注释</a></summary><ul class="chapter-sections"><li><a href="ch15.html#ch15-section-01">15.1 拖到最后的注释，质量往往不好</a></li><li><a href="ch15.html#ch15-section-02">15.2 先写注释</a></li><li><a href="ch15.html#ch15-section-03">15.3 注释是一种设计工具</a><ul class="chapter-sections"><li><a href="ch15.html#ch15-section-04">危险信号：难以描述</a></li></ul></li><li><a href="ch15.html#ch15-section-05">15.4 早点写注释，写起来更愉快</a></li><li><a href="ch15.html#ch15-section-06">15.5 早点写注释，成本高吗？</a></li><li><a href="ch15.html#ch15-section-07">15.6 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch16.html">第16章 修改现有代码</a></summary><ul class="chapter-sections"><li><a href="ch16.html#ch16-section-01">16.1 坚持战略式思考</a></li><li><a href="ch16.html#ch16-section-02">16.2 维护注释：让注释靠近代码</a></li><li><a href="ch16.html#ch16-section-03">16.3 将说明写进代码，别只留在提交日志里</a></li><li><a href="ch16.html#ch16-section-04">16.4 维护注释：避免重复</a></li><li><a href="ch16.html#ch16-section-05">16.5 维护注释：检查 diff</a></li><li><a href="ch16.html#ch16-section-06">16.6 高层次的注释更容易维护</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch17.html">第17章 一致性</a></summary><ul class="chapter-sections"><li><a href="ch17.html#ch17-section-01">17.1 一致性的例子</a></li><li><a href="ch17.html#ch17-section-02">17.2 确保一致性</a></li><li><a href="ch17.html#ch17-section-03">17.3 过犹不及</a></li><li><a href="ch17.html#ch17-section-04">17.4 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch18.html">第18章 代码应当一目了然</a></summary><ul class="chapter-sections"><li><a href="ch18.html#ch18-section-01">18.1 让代码更清楚的做法</a></li><li><a href="ch18.html#ch18-section-02">18.2 让代码变得难懂的因素</a><ul class="chapter-sections"><li><a href="ch18.html#ch18-section-03">危险信号：代码不够清楚</a></li></ul></li><li><a href="ch18.html#ch18-section-04">18.3 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch19.html">第19章 软件开发趋势</a></summary><ul class="chapter-sections"><li><a href="ch19.html#ch19-section-01">19.1 面向对象编程与继承</a></li><li><a href="ch19.html#ch19-section-02">19.2 敏捷开发</a></li><li><a href="ch19.html#ch19-section-03">19.3 单元测试</a></li><li><a href="ch19.html#ch19-section-04">19.4 测试驱动开发</a></li><li><a href="ch19.html#ch19-section-05">19.5 设计模式</a></li><li><a href="ch19.html#ch19-section-06">19.6 Getter 和 setter</a></li><li><a href="ch19.html#ch19-section-07">19.7 小结</a></li></ul></details></li><li><details class="chapter-outline"><summary><a href="ch20.html">第20章 为性能而设计</a></summary><ul class="chapter-sections"><li><a href="ch20.html#ch20-section-01">20.1 如何考虑性能</a></li><li><a href="ch20.html#ch20-section-02">20.2 修改前先测量</a></li><li><a href="ch20.html#ch20-section-03">20.3 围绕关键路径设计</a></li><li><a href="ch20.html#ch20-section-04">20.4 示例：RAMCloud 的 Buffer</a></li><li><a href="ch20.html#ch20-section-05">20.5 小结</a></li></ul></details></li><li><a href="ch21.html">第21章 结语</a></li><li><a href="index.html">索引</a></li><li><a href="principles.html">设计原则汇总</a></li><li><details class="chapter-outline"><summary><a href="red-flags.html">危险信号汇总</a></summary><ul class="chapter-sections"><li><a href="red-flags.html#red-flags-section-01">浅模块</a></li><li><a href="red-flags.html#red-flags-section-02">信息泄漏</a></li><li><a href="red-flags.html#red-flags-section-03">按时间顺序分解</a></li><li><a href="red-flags.html#red-flags-section-04">暴露过多细节</a></li><li><a href="red-flags.html#red-flags-section-05">透传方法</a></li><li><a href="red-flags.html#red-flags-section-06">重复</a></li><li><a href="red-flags.html#red-flags-section-07">专用与通用代码混杂</a></li><li><a href="red-flags.html#red-flags-section-08">相互纠缠的方法</a></li><li><a href="red-flags.html#red-flags-section-09">注释重复代码</a></li><li><a href="red-flags.html#red-flags-section-10">实现文档侵入接口说明</a></li><li><a href="red-flags.html#red-flags-section-11">名称含糊</a></li><li><a href="red-flags.html#red-flags-section-12">难以命名</a></li><li><a href="red-flags.html#red-flags-section-13">难以描述</a></li><li><a href="red-flags.html#red-flags-section-14">代码含义不清楚</a></li></ul></details></li><li><a href="author.html">关于作者</a></li></ol></details>
+      <nav id="reader-nav" aria-label="阅读目录" tabindex="-1">
+        <div class="search-box" data-enhance hidden>
+          <div class="search-input">
+            <svg aria-hidden="true"><use href="#magnifier"/></svg>
+            <input type="search" maxlength="512" class="search" aria-label="搜索正文" placeholder="搜索正文" autocomplete="off" data-index="../search.json?v=d4abd42f6534ec21" data-prefix="../">
+          </div>
+          <div class="search-content" hidden>
+            <div class="segments scope-switch" role="group" aria-label="阅读搜索范围">
+              <button type="button" data-scope="book" aria-pressed="true">全书</button>
+              <button type="button" data-scope="chapter" aria-pressed="false">本章</button>
+            </div>
+            <p role="status" class="search-status"></p>
+            <div class="search-results"></div>
+            <button class="more show-more" type="button" hidden>查看更多结果</button>
+            <button class="more retry" type="button" hidden>重试</button>
+          </div>
+        </div>
+        <details class="course-outline"><summary>全部章节</summary><ol><li><div class="chapter-row" data-page="title"><a href="../index.html">软件设计的哲学</a></div></li><li><div class="chapter-row" data-page="copyright"><a href="copyright.html">版权与版本</a><button hidden type="button" class="chapter-toggle" data-chapter="copyright" aria-label="版权与版本的小节" aria-controls="rr-sections-1" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-1" hidden></div></li><li><div class="chapter-row" data-page="preface"><a href="preface.html">前言</a></div></li><li><div class="chapter-row" data-page="ch01"><a href="ch01.html">第1章 引言</a><button hidden type="button" class="chapter-toggle" data-chapter="ch01" aria-label="第1章 引言的小节" aria-controls="rr-sections-3" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-3" hidden></div></li><li><div class="chapter-row" data-page="ch02"><a href="ch02.html">第2章 复杂性的性质</a><button hidden type="button" class="chapter-toggle" data-chapter="ch02" aria-label="第2章 复杂性的性质的小节" aria-controls="rr-sections-4" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-4" hidden></div></li><li><div class="chapter-row" data-page="ch03"><a href="ch03.html">第3章 代码能运行还不够</a><button hidden type="button" class="chapter-toggle" data-chapter="ch03" aria-label="第3章 代码能运行还不够的小节" aria-controls="rr-sections-5" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-5" hidden></div></li><li><div class="chapter-row" data-page="ch04"><a href="ch04.html">第4章 模块应该有深度</a><button hidden type="button" class="chapter-toggle" data-chapter="ch04" aria-label="第4章 模块应该有深度的小节" aria-controls="rr-sections-6" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-6" hidden></div></li><li><div class="chapter-row" data-page="ch05"><a href="ch05.html" aria-current="page">第5章 信息隐藏与信息泄漏</a><button hidden type="button" class="chapter-toggle" data-chapter="ch05" aria-label="第5章 信息隐藏与信息泄漏的小节" aria-controls="rr-sections-7" aria-expanded="true"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-7"><ul class="chapter-sections"><li><a href="#ch05-section-01" data-section-id="ch05-section-01">5.1 信息隐藏</a></li><li><a href="#ch05-section-02" data-section-id="ch05-section-02">5.2 信息泄漏</a><ul><li><a href="#ch05-section-03" data-section-id="ch05-section-03">危险信号：信息泄漏</a></li></ul></li><li><a href="#ch05-section-04" data-section-id="ch05-section-04">5.3 按时间顺序分解</a><ul><li><a href="#ch05-section-05" data-section-id="ch05-section-05">危险信号：按时间顺序分解</a></li></ul></li><li><a href="#ch05-section-06" data-section-id="ch05-section-06">5.4 示例：HTTP 服务器</a></li><li><a href="#ch05-section-07" data-section-id="ch05-section-07">5.5 示例：类太多</a></li><li><a href="#ch05-section-08" data-section-id="ch05-section-08">5.6 示例：HTTP 参数处理</a></li><li><a href="#ch05-section-09" data-section-id="ch05-section-09">5.7 示例：HTTP 响应的默认值</a><ul><li><a href="#ch05-section-10" data-section-id="ch05-section-10">危险信号：暴露过多</a></li></ul></li><li><a href="#ch05-section-11" data-section-id="ch05-section-11">5.8 类内部的信息隐藏</a></li><li><a href="#ch05-section-12" data-section-id="ch05-section-12">5.9 做过头了</a></li><li><a href="#ch05-section-13" data-section-id="ch05-section-13">5.10 小结</a></li></ul></div></li><li><div class="chapter-row" data-page="ch06"><a href="ch06.html">第6章 通用模块更深</a><button hidden type="button" class="chapter-toggle" data-chapter="ch06" aria-label="第6章 通用模块更深的小节" aria-controls="rr-sections-8" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-8" hidden></div></li><li><div class="chapter-row" data-page="ch07"><a href="ch07.html">第7章 不同层次，不同抽象</a><button hidden type="button" class="chapter-toggle" data-chapter="ch07" aria-label="第7章 不同层次，不同抽象的小节" aria-controls="rr-sections-9" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-9" hidden></div></li><li><div class="chapter-row" data-page="ch08"><a href="ch08.html">第8章 将复杂性下沉</a><button hidden type="button" class="chapter-toggle" data-chapter="ch08" aria-label="第8章 将复杂性下沉的小节" aria-controls="rr-sections-10" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-10" hidden></div></li><li><div class="chapter-row" data-page="ch09"><a href="ch09.html">第9章 合在一起更好，还是分开更好？</a><button hidden type="button" class="chapter-toggle" data-chapter="ch09" aria-label="第9章 合在一起更好，还是分开更好？的小节" aria-controls="rr-sections-11" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-11" hidden></div></li><li><div class="chapter-row" data-page="ch10"><a href="ch10.html">第10章 通过设计消除错误</a><button hidden type="button" class="chapter-toggle" data-chapter="ch10" aria-label="第10章 通过设计消除错误的小节" aria-controls="rr-sections-12" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-12" hidden></div></li><li><div class="chapter-row" data-page="ch11"><a href="ch11.html">第11章 设计两次</a></div></li><li><div class="chapter-row" data-page="ch12"><a href="ch12.html">第12章 为什么写注释？四种借口</a><button hidden type="button" class="chapter-toggle" data-chapter="ch12" aria-label="第12章 为什么写注释？四种借口的小节" aria-controls="rr-sections-14" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-14" hidden></div></li><li><div class="chapter-row" data-page="ch13"><a href="ch13.html">第13章 注释应说明代码中看不出的信息</a><button hidden type="button" class="chapter-toggle" data-chapter="ch13" aria-label="第13章 注释应说明代码中看不出的信息的小节" aria-controls="rr-sections-15" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-15" hidden></div></li><li><div class="chapter-row" data-page="ch14"><a href="ch14.html">第14章 选择名称</a><button hidden type="button" class="chapter-toggle" data-chapter="ch14" aria-label="第14章 选择名称的小节" aria-controls="rr-sections-16" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-16" hidden></div></li><li><div class="chapter-row" data-page="ch15"><a href="ch15.html">第15章 先写注释</a><button hidden type="button" class="chapter-toggle" data-chapter="ch15" aria-label="第15章 先写注释的小节" aria-controls="rr-sections-17" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-17" hidden></div></li><li><div class="chapter-row" data-page="ch16"><a href="ch16.html">第16章 修改现有代码</a><button hidden type="button" class="chapter-toggle" data-chapter="ch16" aria-label="第16章 修改现有代码的小节" aria-controls="rr-sections-18" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-18" hidden></div></li><li><div class="chapter-row" data-page="ch17"><a href="ch17.html">第17章 一致性</a><button hidden type="button" class="chapter-toggle" data-chapter="ch17" aria-label="第17章 一致性的小节" aria-controls="rr-sections-19" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-19" hidden></div></li><li><div class="chapter-row" data-page="ch18"><a href="ch18.html">第18章 代码应当一目了然</a><button hidden type="button" class="chapter-toggle" data-chapter="ch18" aria-label="第18章 代码应当一目了然的小节" aria-controls="rr-sections-20" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-20" hidden></div></li><li><div class="chapter-row" data-page="ch19"><a href="ch19.html">第19章 软件开发趋势</a><button hidden type="button" class="chapter-toggle" data-chapter="ch19" aria-label="第19章 软件开发趋势的小节" aria-controls="rr-sections-21" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-21" hidden></div></li><li><div class="chapter-row" data-page="ch20"><a href="ch20.html">第20章 为性能而设计</a><button hidden type="button" class="chapter-toggle" data-chapter="ch20" aria-label="第20章 为性能而设计的小节" aria-controls="rr-sections-22" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-22" hidden></div></li><li><div class="chapter-row" data-page="ch21"><a href="ch21.html">第21章 结语</a></div></li><li><div class="chapter-row" data-page="index"><a href="index.html">索引</a></div></li><li><div class="chapter-row" data-page="principles"><a href="principles.html">设计原则汇总</a></div></li><li><div class="chapter-row" data-page="red-flags"><a href="red-flags.html">危险信号汇总</a><button hidden type="button" class="chapter-toggle" data-chapter="red-flags" aria-label="危险信号汇总的小节" aria-controls="rr-sections-26" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-26" hidden></div></li><li><div class="chapter-row" data-page="author"><a href="author.html">关于作者</a></div></li></ol></details>
       </nav>
     </aside>
-    <main>
-      <p class="meta">书籍</p>
-      <article class="prose" data-material-id="a-philosophy-of-software-design" data-page-id="ch05"><!-- SOURCE pdf-040-b000 -->
+    <main tabindex="-1" id="main">
+      <article class="prose" data-material-id="a-philosophy-of-software-design" data-page-id="ch05">
 <div id="pdf-040-b000" hidden></div>
-<!-- SOURCE pdf-040-b001 -->
+
 <div id="pdf-040-b001" hidden></div>
 <h1 id="chapter-05">第5章 信息隐藏与信息泄漏</h1>
-<!-- SOURCE pdf-040-b002 -->
+
 <div id="pdf-040-b002" hidden></div>
 <p>第 4 章提出模块应该有深度。本章及接下来几章，将介绍创建深模块的方法。</p>
-<!-- SOURCE pdf-040-b003 -->
+
 <div id="pdf-040-b003" hidden></div>
-<h2 id="ch05-section-01">5.1 信息隐藏<button type="button" class="copy-section" data-copy-section="ch05-section-01" aria-label="复制“5.1 信息隐藏”小节" title="复制“5.1 信息隐藏”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-040-b004 -->
+<h2 id="ch05-section-01">5.1 信息隐藏</h2>
+
 <div id="pdf-040-b004" hidden></div>
 <p>实现深模块最重要的技术是信息隐藏。这项技术由 David Parnas 首先提出<sup id="fnref:ch05-1"><a class="footnote-ref" href="#fn:ch05-1">1</a></sup>。基本思想是，每个模块应封装少量知识，这些知识代表设计决定。知识蕴含在模块实现中，不出现在接口里，其他模块也就看不到。</p>
-<!-- SOURCE pdf-040-b005 -->
+
 <div id="pdf-040-b005" hidden></div>
 <p>模块隐藏的信息通常是某种机制的实现细节，例如：</p>
-<!-- SOURCE pdf-040-b006 -->
+
 <div id="pdf-040-b006" hidden></div>
 <ul>
 <li>如何在 B 树中存储信息并高效访问。</li>
@@ -62,64 +111,64 @@
 <li>如何解析 JSON 文档。</li>
 </ul>
 <p>隐藏的信息包括与机制相关的数据结构和算法，也可以包括页面大小等低层细节，或“多数文件都很小”这样的更高层、更抽象的假设。</p>
-<!-- SOURCE pdf-040-b007 -->
+
 <div id="pdf-040-b007" hidden></div>
-<!-- SOURCE pdf-041-b000 -->
+
 <div id="pdf-041-b000" hidden></div>
 <p>信息隐藏从两个方面降低复杂性。首先，它简化模块接口。接口呈现模块功能更简单、更抽象的视图，隐藏细节，降低使用者的认知负担。例如，使用 B 树类的开发者，无须操心节点的理想扇出数，也无须操心如何让树保持平衡。其次，信息隐藏让系统更容易演化。如果某项信息被隐藏，模块之外就不存在对它的依赖，相关设计变化只影响这一个模块。例如，TCP 协议改变了，譬如引入新的拥塞控制机制，就必须修改协议实现，但用 TCP 收发数据的上层代码应当无须修改。</p>
-<!-- SOURCE pdf-041-b001 -->
+
 <div id="pdf-041-b001" hidden></div>
 <p>设计新模块时，应仔细思考哪些信息可以隐藏。如果能隐藏更多信息，通常也能简化接口，让模块更深。</p>
-<!-- SOURCE pdf-041-b002 -->
+
 <div id="pdf-041-b002" hidden></div>
 <p>注意，把类的变量和方法声明为 private，并不等于信息隐藏。私有成员能阻止类外直接访问，有助于信息隐藏。但关于私有成员的信息仍可能通过 getter、setter 等公有方法暴露。此时，变量的性质和用法暴露的程度，与公有变量一样。</p>
-<!-- SOURCE pdf-041-b003 -->
+
 <div id="pdf-041-b003" hidden></div>
 <p>最好的信息隐藏，是把信息完全藏在模块内部，让它与模块用户无关、对用户不可见。但部分隐藏也有价值。例如，某项功能或信息只有少数用户需要，并且通过单独的方法访问，在最常见的用法中不可见，那么这项信息就大体被隐藏了。与每位用户都能看到的信息相比，它造成的依赖更少。</p>
-<!-- SOURCE pdf-041-b004 -->
+
 <div id="pdf-041-b004" hidden></div>
-<h2 id="ch05-section-02">5.2 信息泄漏<button type="button" class="copy-section" data-copy-section="ch05-section-02" aria-label="复制“5.2 信息泄漏”小节" title="复制“5.2 信息泄漏”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-041-b005 -->
+<h2 id="ch05-section-02">5.2 信息泄漏</h2>
+
 <div id="pdf-041-b005" hidden></div>
-<!-- SOURCE pdf-042-b000 -->
+
 <div id="pdf-042-b000" hidden></div>
 <p>信息隐藏的反面是信息泄漏。当一个设计决定体现在多个模块中时，就发生了信息泄漏。这在模块之间建立依赖：该决定发生任何改变，所有相关模块都得修改。如果某项信息体现在模块接口中，按定义它就已经泄漏；所以接口越简单，信息隐藏往往越好。不过，即使接口中没有出现信息，它也可能泄漏。假设两个类都知道某种文件格式，一个负责读取，另一个负责写入。即便两个接口都没有暴露格式，它们仍依赖该格式：格式改变，两者都必须修改。这种暗中泄漏比接口泄漏更有害，因为它不明显。</p>
-<!-- SOURCE pdf-042-b001 -->
+
 <div id="pdf-042-b001" hidden></div>
 <p>信息泄漏是软件设计中最重要的危险信号之一。对它保持高度敏感，是软件设计者可以学到的最佳能力之一。遇到类之间的信息泄漏时，问自己：“如何重新组织这些类，让这项知识只影响一个类？”如果相关类较小，又与泄漏信息密切相关，合并为一个类可能合理。另一种办法是从所有相关类中抽出信息，创建一个新类专门封装它。但只有找到能抽象掉细节的简单接口，这种方法才有效。如果新类仍通过接口暴露大部分知识，就没有多少价值，只不过把暗中泄漏变成了接口泄漏。</p>
-<!-- SOURCE pdf-042-b003 -->
+
 <div id="pdf-042-b003" hidden></div>
-<h3 id="ch05-section-03">危险信号：信息泄漏<button type="button" class="copy-section" data-copy-section="ch05-section-03" aria-label="复制“危险信号：信息泄漏”小节" title="复制“危险信号：信息泄漏”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h3>
-<!-- SOURCE pdf-042-b005 -->
+<h3 id="ch05-section-03">危险信号：信息泄漏</h3>
+
 <div id="pdf-042-b005" hidden></div>
 <p>同一项知识在多处使用，就发生了信息泄漏，例如两个不同的类都理解某种文件格式。</p>
-<!-- SOURCE pdf-042-b006 -->
+
 <div id="pdf-042-b006" hidden></div>
-<h2 id="ch05-section-04">5.3 按时间顺序分解<button type="button" class="copy-section" data-copy-section="ch05-section-04" aria-label="复制“5.3 按时间顺序分解”小节" title="复制“5.3 按时间顺序分解”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-042-b007 -->
+<h2 id="ch05-section-04">5.3 按时间顺序分解</h2>
+
 <div id="pdf-042-b007" hidden></div>
-<!-- SOURCE pdf-043-b000 -->
+
 <div id="pdf-043-b000" hidden></div>
 <p>信息泄漏的常见原因之一，是一种我称为“按时间顺序分解”的设计方式：系统结构对应操作的执行顺序。设想一个应用，读取特定格式的文件，修改内容，再写回文件。按时间顺序分解，可能得到三个类：一个读取，一个修改，一个写出新版本。读取和写入步骤都掌握文件格式，产生信息泄漏。解决办法是把文件读写的主要机制合并到同一个类，应用在读取、写入两个阶段都使用它。编程时，操作的先后顺序往往占据头脑，因此很容易落入这种陷阱。但多数设计决定会在应用运行过程中的多个不同时间点体现出来，按时间顺序分解就经常造成信息泄漏。</p>
-<!-- SOURCE pdf-043-b001 -->
+
 <div id="pdf-043-b001" hidden></div>
 <p>顺序通常确实重要，因此会体现在应用的某个地方。但只有当这种模块结构符合信息隐藏时，例如不同阶段使用完全不同的信息，才应让顺序体现在模块结构中。<strong>设计模块时，应关注完成各项任务所需的知识，避免仅按任务发生的先后顺序划分。</strong></p>
-<!-- SOURCE pdf-043-b003 -->
+
 <div id="pdf-043-b003" hidden></div>
-<h3 id="ch05-section-05">危险信号：按时间顺序分解<button type="button" class="copy-section" data-copy-section="ch05-section-05" aria-label="复制“危险信号：按时间顺序分解”小节" title="复制“危险信号：按时间顺序分解”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h3>
-<!-- SOURCE pdf-043-b005 -->
+<h3 id="ch05-section-05">危险信号：按时间顺序分解</h3>
+
 <div id="pdf-043-b005" hidden></div>
 <p>按时间顺序分解会让执行顺序体现在代码结构中：发生在不同时间的操作，放在不同方法或类里。如果执行过程中多个时点使用同一项知识，这项知识就会被编码在多处，造成信息泄漏。</p>
-<!-- SOURCE pdf-043-b006 -->
+
 <div id="pdf-043-b006" hidden></div>
-<h2 id="ch05-section-06">5.4 示例：HTTP 服务器<button type="button" class="copy-section" data-copy-section="ch05-section-06" aria-label="复制“5.4 示例：HTTP 服务器”小节" title="复制“5.4 示例：HTTP 服务器”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-043-b007 -->
+<h2 id="ch05-section-06">5.4 示例：HTTP 服务器</h2>
+
 <div id="pdf-043-b007" hidden></div>
 <p>为说明信息隐藏的问题，来看软件设计课中学生实现 HTTP 协议时作出的设计决定。他们做得好的地方，以及遇到的问题，都值得了解。</p>
-<!-- SOURCE pdf-043-b008 -->
+
 <div id="pdf-043-b008" hidden></div>
 <p>HTTP 是浏览器与 Web 服务器通信的机制。用户在浏览器中点击链接或提交表单，浏览器就通过 HTTP 经网络向服务器发送请求。服务器处理请求后，向浏览器发送响应，通常包含需要显示的新页面。HTTP 协议规定请求和响应的格式，两者都用文本表示。图 5.1 是提交表单的 HTTP 请求示例。课程要求学生实现一个或多个类，让 Web 服务器容易接收 HTTP 请求并发送响应。</p>
-<p><img alt="图5.1：HTTP POST请求" src="../assets/pdf-044-img1.jpeg" /></p>
+<p><a href="../assets/pdf-044-img1.jpeg" class="image-link"><img alt="图5.1：HTTP POST请求" src="../assets/pdf-044-img1.jpeg" width="385" height="146" loading="lazy" decoding="async"></a></p>
 <pre><code class="language-http">POST /comments/create?photo_id=246 HTTP/1.1
 Host: www.example.com
 User-Agent: Mozilla/5.0
@@ -130,121 +179,211 @@ Content-Length: 40
 
 comment=What+a+cute+baby%21&amp;priority=low
 </code></pre>
-<!-- SOURCE pdf-044-b001 -->
+
 <div id="pdf-044-b001" hidden></div>
 <p><strong>图 5.1：</strong>HTTP 协议中的 POST 请求由经 TCP 套接字发送的文本构成。每个请求包含起始行、一组以空行结束的头部，以及可选的正文。起始行包含请求类型（POST 用于提交表单数据）、表示操作的 URL（/comments/create）及可选参数（photo_id 的值为 246），还有发送方使用的 HTTP 协议版本。每个头部行由名称（如 Content-Length）及其值组成。本例正文包含额外参数 comment 和 priority。图中 Method、Parameter(s)、Protocol Version、Headers、Body 分别表示方法、参数、协议版本、头部和正文。</p>
-<!-- SOURCE pdf-044-b002 -->
+
 <div id="pdf-044-b002" hidden></div>
-<h2 id="ch05-section-07">5.5 示例：类太多<button type="button" class="copy-section" data-copy-section="ch05-section-07" aria-label="复制“5.5 示例：类太多”小节" title="复制“5.5 示例：类太多”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-044-b003 -->
+<h2 id="ch05-section-07">5.5 示例：类太多</h2>
+
 <div id="pdf-044-b003" hidden></div>
-<!-- SOURCE pdf-044-b004 -->
+
 <div id="pdf-044-b004" hidden></div>
 <p>学生最常见的错误，是把代码划分为大量浅类，导致类之间的信息泄漏。有一组用两个类接收 HTTP 请求：第一个从网络连接读取请求，存为字符串；第二个解析字符串。这是按时间顺序分解的例子：“先读取请求，再解析。”但不解析消息的大部分内容，就无法读完 HTTP 请求，因此出现了信息泄漏。例如，Content-Length 头部指定请求正文的长度，必须解析头部才能计算请求总长度。两个类于是都要理解 HTTP 请求的大部分结构，也都包含重复的解析代码。调用者的工作也更复杂：接收一个请求，需要按特定顺序调用不同类里的两个方法。</p>
-<!-- SOURCE pdf-044-b005 -->
+
 <div id="pdf-044-b005" hidden></div>
 <p>两个类共享这么多信息，更好的做法是合并为一个类，同时负责读取和解析请求。这样把请求格式的全部知识隔离在一个类中，信息隐藏更好；调用者的接口也更简单，只需调用一个方法。</p>
-<!-- SOURCE pdf-044-b006 -->
+
 <div id="pdf-044-b006" hidden></div>
-<!-- SOURCE pdf-045-b000 -->
+
 <div id="pdf-045-b000" hidden></div>
 <p>这个例子体现了软件设计中的一个普遍规律：<strong>让类稍微大一点，往往可以改善信息隐藏。</strong>这样做的一个理由，是把与某项能力（例如解析 HTTP 请求）相关的所有代码集中起来，让一个类包含这项能力的全部内容。另一个理由是提高接口层次：例如，一次计算有三个步骤，可以用一个方法完成整个计算，无须为每一步分别提供方法。这能简化接口。前一段的例子同时体现两项好处：合并后，HTTP 请求解析代码集中在一起，对外可见的两个方法也合为一个。新类比原来的类更深。</p>
-<!-- SOURCE pdf-045-b001 -->
+
 <div id="pdf-045-b001" hidden></div>
 <p>当然，扩大类也可能过度，例如用一个类实现整个应用。第 9 章会讨论哪些情况下适合把代码分成多个较小的类。</p>
-<!-- SOURCE pdf-045-b002 -->
+
 <div id="pdf-045-b002" hidden></div>
-<h2 id="ch05-section-08">5.6 示例：HTTP 参数处理<button type="button" class="copy-section" data-copy-section="ch05-section-08" aria-label="复制“5.6 示例：HTTP 参数处理”小节" title="复制“5.6 示例：HTTP 参数处理”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-045-b003 -->
+<h2 id="ch05-section-08">5.6 示例：HTTP 参数处理</h2>
+
 <div id="pdf-045-b003" hidden></div>
 <p>服务器收到 HTTP 请求后，需要访问其中一些信息。例如，处理图 5.1 请求的代码可能需要 photo_id 的值。参数可以放在请求首行，如图中的 photo_id；有时也可以放在正文，如 comment 和 priority。每个参数都有名称和值，值采用一种称为 URL 编码的特殊编码。例如，图中 comment 值用“+”表示空格，用“%21”表示“!”。处理请求时，服务器需要某些参数的值，而且希望拿到解码后的形式。</p>
-<!-- SOURCE pdf-045-b004 -->
+
 <div id="pdf-045-b004" hidden></div>
 <p>多数学生项目在参数处理上作出了两个好的选择。第一，他们认识到服务器应用并不关心参数出现在请求首行还是正文，于是向调用者隐藏区别，把两处参数合在一起。第二，他们隐藏了 URL 编码知识：HTTP 解析器先解码，再把参数值返回给 Web 服务器，所以图中的 comment 返回为“What a cute baby!”，而不保留“What+a+cute+baby%21”。这两处信息隐藏都简化了使用 HTTP 模块的代码所面对的 API。</p>
-<!-- SOURCE pdf-045-b005 -->
+
 <div id="pdf-045-b005" hidden></div>
-<!-- SOURCE pdf-046-b000 -->
+
 <div id="pdf-046-b000" hidden></div>
-<!-- SOURCE pdf-046-b001 -->
+
 <div id="pdf-046-b001" hidden></div>
-<!-- SOURCE pdf-046-b002 -->
+
 <div id="pdf-046-b002" hidden></div>
 <p>不过，多数学生用来返回参数的接口太浅，错失了进一步隐藏信息的机会。多数项目用 HTTPRequest 对象保存解析后的请求，并提供如下单一方法返回参数：</p>
 <pre><code class="language-java">public Map&lt;String, String&gt; getParams() {
     return this.params;
 }
 </code></pre>
-<!-- SOURCE pdf-046-b003 -->
+
 <div id="pdf-046-b003" hidden></div>
-<!-- SOURCE pdf-046-b004 -->
+
 <div id="pdf-046-b004" hidden></div>
 <p>这个方法返回的是内部保存全部参数的 Map 引用，调用一次得到整张映射表，并非单个参数。它很浅，暴露了 HTTPRequest 保存参数所用的内部表示。内部表示一变，接口也得变，所有调用者都要修改。实现变化往往涉及主要数据结构的表示变化，例如为了提高性能。因此，应尽量避免暴露内部数据结构。这种做法还增加了调用者的工作：先调用 getParams，再调用另一个方法，从 Map 获取具体参数。调用者还必须知道，不能修改 getParams 返回的 Map，否则会影响 HTTPRequest 的内部状态。</p>
-<!-- SOURCE pdf-046-b005 -->
+
 <div id="pdf-046-b005" hidden></div>
-<!-- SOURCE pdf-046-b006 -->
+
 <div id="pdf-046-b006" hidden></div>
 <p>更好的参数取值接口如下：</p>
 <pre><code class="language-java">public String getParameter(String name) { ... }
 public int getIntParameter(String name) { ... }
 </code></pre>
-<!-- SOURCE pdf-046-b007 -->
+
 <div id="pdf-046-b007" hidden></div>
 <p>getParameter 以字符串返回参数值，接口比 getParams 稍深；更重要的是，它隐藏了参数的内部表示。getIntParameter 把 HTTP 请求中的参数字符串转换为整数，例如图 5.1 的 photo_id。调用者无须另外要求字符串转整数，转换机制也被隐藏。需要时还可以增加其他类型的方法，例如 getDoubleParameter。以上方法在参数不存在，或无法转换为所需类型时，都会抛出异常；示例代码省略了异常声明。</p>
-<!-- SOURCE pdf-046-b008 -->
+
 <div id="pdf-046-b008" hidden></div>
-<h2 id="ch05-section-09">5.7 示例：HTTP 响应的默认值<button type="button" class="copy-section" data-copy-section="ch05-section-09" aria-label="复制“5.7 示例：HTTP 响应的默认值”小节" title="复制“5.7 示例：HTTP 响应的默认值”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-046-b009 -->
+<h2 id="ch05-section-09">5.7 示例：HTTP 响应的默认值</h2>
+
 <div id="pdf-046-b009" hidden></div>
-<!-- SOURCE pdf-047-b000 -->
+
 <div id="pdf-047-b000" hidden></div>
 <p>HTTP 项目还需要支持生成 HTTP 响应。学生在这方面最常见的错误，是默认值不充分。每个响应必须指定 HTTP 协议版本，有一组要求调用者创建响应对象时显式提供版本。但响应版本必须与请求对象中的版本对应，而且发送响应时本来就必须传入请求，用它确定响应发往哪里。让 HTTP 类自动提供响应版本更合理。调用者很可能不知道该填哪个版本；如果让调用者填写，HTTP 库与调用者之间还可能产生信息泄漏。HTTP 响应也包含指定发送时间的 Date 头部，HTTP 库同样应该提供合理默认值。</p>
-<!-- SOURCE pdf-047-b001 -->
+
 <div id="pdf-047-b001" hidden></div>
 <p>默认值体现了“让常见情况尽可能简单”的接口设计原则，也是一种部分信息隐藏：正常情况下，调用者无须知道这个有默认值的项目存在。少数需要覆盖默认值的情况，调用者才须了解该值，并调用专门的方法修改。</p>
-<!-- SOURCE pdf-047-b002 -->
+
 <div id="pdf-047-b002" hidden></div>
 <p>只要可能，类就应主动“做正确的事”，无须显式要求，默认值正是一个例子。原书第 26 页的 Java I/O 例子从反面说明了这一点。文件 I/O 对缓冲的需求如此普遍，使用者不该还得显式提出要求，甚至无须知道它存在；I/O 类应自动提供缓冲。最好的功能，是连它存在都不知道，就已经享受到的功能。</p>
-<!-- SOURCE pdf-047-b004 -->
+
 <div id="pdf-047-b004" hidden></div>
-<h3 id="ch05-section-10">危险信号：暴露过多<button type="button" class="copy-section" data-copy-section="ch05-section-10" aria-label="复制“危险信号：暴露过多”小节" title="复制“危险信号：暴露过多”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h3>
-<!-- SOURCE pdf-047-b006 -->
+<h3 id="ch05-section-10">危险信号：暴露过多</h3>
+
 <div id="pdf-047-b006" hidden></div>
 <p>如果常用功能的 API 强迫用户了解其他很少使用的功能，就会增加那些用不到罕见功能的用户的认知负担。</p>
-<!-- SOURCE pdf-047-b007 -->
+
 <div id="pdf-047-b007" hidden></div>
-<h2 id="ch05-section-11">5.8 类内部的信息隐藏<button type="button" class="copy-section" data-copy-section="ch05-section-11" aria-label="复制“5.8 类内部的信息隐藏”小节" title="复制“5.8 类内部的信息隐藏”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-047-b008 -->
+<h2 id="ch05-section-11">5.8 类内部的信息隐藏</h2>
+
 <div id="pdf-047-b008" hidden></div>
-<!-- SOURCE pdf-048-b000 -->
+
 <div id="pdf-048-b000" hidden></div>
 <p>本章例子主要讨论类的对外 API，但信息隐藏也适用于系统其他层次，例如类内部。设计私有方法时，应尽量让每个方法封装一些信息或能力，向类的其他部分隐藏。同时，尽量减少每个实例变量的使用位置。有些变量必须在类中广泛访问，另一些只在少数位置需要。减少变量的使用位置，就能消除类内依赖，降低复杂性。</p>
-<!-- SOURCE pdf-048-b001 -->
+
 <div id="pdf-048-b001" hidden></div>
-<h2 id="ch05-section-12">5.9 做过头了<button type="button" class="copy-section" data-copy-section="ch05-section-12" aria-label="复制“5.9 做过头了”小节" title="复制“5.9 做过头了”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-048-b002 -->
+<h2 id="ch05-section-12">5.9 做过头了</h2>
+
 <div id="pdf-048-b002" hidden></div>
 <p>只有模块外部不需要的信息，隐藏起来才有意义。外部需要的信息就不能隐藏。假设模块性能受某些配置参数影响，不同用法需要不同设置，那么就必须在接口中暴露这些参数，以便适当调整。软件设计者应尽量减少模块外所需的信息；例如，模块能自动调整配置，就比暴露配置参数更好。但必须识别外部确实需要的信息，并确保它可见。</p>
-<!-- SOURCE pdf-048-b003 -->
+
 <div id="pdf-048-b003" hidden></div>
-<h2 id="ch05-section-13">5.10 小结<button type="button" class="copy-section" data-copy-section="ch05-section-13" aria-label="复制“5.10 小结”小节" title="复制“5.10 小结”小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-symbol"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2"/></g><path class="copy-success" d="m5 12 4 4L19 6"/><path class="copy-error" d="m7 7 10 10M17 7 7 17"/></svg></button></h2>
-<!-- SOURCE pdf-048-b004 -->
+<h2 id="ch05-section-13">5.10 小结</h2>
+
 <div id="pdf-048-b004" hidden></div>
 <p>信息隐藏与深模块密切相关。模块隐藏的信息越多，往往提供的功能越多，接口却更小，模块因而更深。反过来，如果隐藏的信息不多，要么功能不多，要么接口复杂；无论哪一种，模块都浅。</p>
-<!-- SOURCE pdf-048-b005 -->
+
 <div id="pdf-048-b005" hidden></div>
 <p>把系统分解为模块时，尽量不要受运行时操作顺序影响，否则容易按时间顺序分解，导致信息泄漏和浅模块。应当思考应用完成任务需要哪些知识，让每个模块封装其中一项或少量几项。这样才能得到清晰、简单、模块具有深度的设计。</p>
-<!-- SOURCE pdf-049-b000 -->
+
 <div id="pdf-049-b000" hidden></div>
 <div class="footnote">
-<hr />
+<hr>
 <ol>
 <li id="fn:ch05-1">
-<p>David Parnas，“On the Criteria to be Used in Decomposing Systems into Modules”，《Communications of the ACM》，1972 年 12 月。&#160;<a class="footnote-backref" href="#fnref:ch05-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>David Parnas，“On the Criteria to be Used in Decomposing Systems into Modules”，《Communications of the ACM》，1972 年 12 月。 <a class="footnote-backref" href="#fnref:ch05-1" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 </ol>
-</div><p class="copy-status" role="status" aria-live="polite"></p><script type="application/json" class="section-copy-data">{"ch05-section-01": "## 5.1 信息隐藏\n\n实现深模块最重要的技术是信息隐藏。这项技术由 David Parnas 首先提出[^ch05-1]。基本思想是，每个模块应封装少量知识，这些知识代表设计决定。知识蕴含在模块实现中，不出现在接口里，其他模块也就看不到。\n\n模块隐藏的信息通常是某种机制的实现细节，例如：\n\n- 如何在 B 树中存储信息并高效访问。\n- 如何确定文件中各逻辑块对应的物理磁盘块。\n- 如何实现 TCP 网络协议。\n- 如何在多核处理器上调度线程。\n- 如何解析 JSON 文档。\n\n隐藏的信息包括与机制相关的数据结构和算法，也可以包括页面大小等低层细节，或“多数文件都很小”这样的更高层、更抽象的假设。\n\n信息隐藏从两个方面降低复杂性。首先，它简化模块接口。接口呈现模块功能更简单、更抽象的视图，隐藏细节，降低使用者的认知负担。例如，使用 B 树类的开发者，无须操心节点的理想扇出数，也无须操心如何让树保持平衡。其次，信息隐藏让系统更容易演化。如果某项信息被隐藏，模块之外就不存在对它的依赖，相关设计变化只影响这一个模块。例如，TCP 协议改变了，譬如引入新的拥塞控制机制，就必须修改协议实现，但用 TCP 收发数据的上层代码应当无须修改。\n\n设计新模块时，应仔细思考哪些信息可以隐藏。如果能隐藏更多信息，通常也能简化接口，让模块更深。\n\n注意，把类的变量和方法声明为 private，并不等于信息隐藏。私有成员能阻止类外直接访问，有助于信息隐藏。但关于私有成员的信息仍可能通过 getter、setter 等公有方法暴露。此时，变量的性质和用法暴露的程度，与公有变量一样。\n\n最好的信息隐藏，是把信息完全藏在模块内部，让它与模块用户无关、对用户不可见。但部分隐藏也有价值。例如，某项功能或信息只有少数用户需要，并且通过单独的方法访问，在最常见的用法中不可见，那么这项信息就大体被隐藏了。与每位用户都能看到的信息相比，它造成的依赖更少。", "ch05-section-02": "## 5.2 信息泄漏\n\n信息隐藏的反面是信息泄漏。当一个设计决定体现在多个模块中时，就发生了信息泄漏。这在模块之间建立依赖：该决定发生任何改变，所有相关模块都得修改。如果某项信息体现在模块接口中，按定义它就已经泄漏；所以接口越简单，信息隐藏往往越好。不过，即使接口中没有出现信息，它也可能泄漏。假设两个类都知道某种文件格式，一个负责读取，另一个负责写入。即便两个接口都没有暴露格式，它们仍依赖该格式：格式改变，两者都必须修改。这种暗中泄漏比接口泄漏更有害，因为它不明显。\n\n信息泄漏是软件设计中最重要的危险信号之一。对它保持高度敏感，是软件设计者可以学到的最佳能力之一。遇到类之间的信息泄漏时，问自己：“如何重新组织这些类，让这项知识只影响一个类？”如果相关类较小，又与泄漏信息密切相关，合并为一个类可能合理。另一种办法是从所有相关类中抽出信息，创建一个新类专门封装它。但只有找到能抽象掉细节的简单接口，这种方法才有效。如果新类仍通过接口暴露大部分知识，就没有多少价值，只不过把暗中泄漏变成了接口泄漏。\n\n### 危险信号：信息泄漏\n\n同一项知识在多处使用，就发生了信息泄漏，例如两个不同的类都理解某种文件格式。", "ch05-section-03": "### 危险信号：信息泄漏\n\n同一项知识在多处使用，就发生了信息泄漏，例如两个不同的类都理解某种文件格式。", "ch05-section-04": "## 5.3 按时间顺序分解\n\n信息泄漏的常见原因之一，是一种我称为“按时间顺序分解”的设计方式：系统结构对应操作的执行顺序。设想一个应用，读取特定格式的文件，修改内容，再写回文件。按时间顺序分解，可能得到三个类：一个读取，一个修改，一个写出新版本。读取和写入步骤都掌握文件格式，产生信息泄漏。解决办法是把文件读写的主要机制合并到同一个类，应用在读取、写入两个阶段都使用它。编程时，操作的先后顺序往往占据头脑，因此很容易落入这种陷阱。但多数设计决定会在应用运行过程中的多个不同时间点体现出来，按时间顺序分解就经常造成信息泄漏。\n\n顺序通常确实重要，因此会体现在应用的某个地方。但只有当这种模块结构符合信息隐藏时，例如不同阶段使用完全不同的信息，才应让顺序体现在模块结构中。**设计模块时，应关注完成各项任务所需的知识，避免仅按任务发生的先后顺序划分。**\n\n### 危险信号：按时间顺序分解\n\n按时间顺序分解会让执行顺序体现在代码结构中：发生在不同时间的操作，放在不同方法或类里。如果执行过程中多个时点使用同一项知识，这项知识就会被编码在多处，造成信息泄漏。", "ch05-section-05": "### 危险信号：按时间顺序分解\n\n按时间顺序分解会让执行顺序体现在代码结构中：发生在不同时间的操作，放在不同方法或类里。如果执行过程中多个时点使用同一项知识，这项知识就会被编码在多处，造成信息泄漏。", "ch05-section-06": "## 5.4 示例：HTTP 服务器\n\n为说明信息隐藏的问题，来看软件设计课中学生实现 HTTP 协议时作出的设计决定。他们做得好的地方，以及遇到的问题，都值得了解。\n\nHTTP 是浏览器与 Web 服务器通信的机制。用户在浏览器中点击链接或提交表单，浏览器就通过 HTTP 经网络向服务器发送请求。服务器处理请求后，向浏览器发送响应，通常包含需要显示的新页面。HTTP 协议规定请求和响应的格式，两者都用文本表示。图 5.1 是提交表单的 HTTP 请求示例。课程要求学生实现一个或多个类，让 Web 服务器容易接收 HTTP 请求并发送响应。\n\n![图5.1：HTTP POST请求](https://yus3nable.github.io/read/a-philosophy-of-software-design/assets/pdf-044-img1.jpeg)\n\n```http\nPOST /comments/create?photo_id=246 HTTP/1.1\nHost: www.example.com\nUser-Agent: Mozilla/5.0\nAccept: text/html, */*\nAccept-Language: en-us\nAccept-Charset: ISO-8859-1,utf-8\nContent-Length: 40\n\ncomment=What+a+cute+baby%21\u0026priority=low\n```\n\n**图 5.1：**HTTP 协议中的 POST 请求由经 TCP 套接字发送的文本构成。每个请求包含起始行、一组以空行结束的头部，以及可选的正文。起始行包含请求类型（POST 用于提交表单数据）、表示操作的 URL（/comments/create）及可选参数（photo_id 的值为 246），还有发送方使用的 HTTP 协议版本。每个头部行由名称（如 Content-Length）及其值组成。本例正文包含额外参数 comment 和 priority。图中 Method、Parameter(s)、Protocol Version、Headers、Body 分别表示方法、参数、协议版本、头部和正文。", "ch05-section-07": "## 5.5 示例：类太多\n\n学生最常见的错误，是把代码划分为大量浅类，导致类之间的信息泄漏。有一组用两个类接收 HTTP 请求：第一个从网络连接读取请求，存为字符串；第二个解析字符串。这是按时间顺序分解的例子：“先读取请求，再解析。”但不解析消息的大部分内容，就无法读完 HTTP 请求，因此出现了信息泄漏。例如，Content-Length 头部指定请求正文的长度，必须解析头部才能计算请求总长度。两个类于是都要理解 HTTP 请求的大部分结构，也都包含重复的解析代码。调用者的工作也更复杂：接收一个请求，需要按特定顺序调用不同类里的两个方法。\n\n两个类共享这么多信息，更好的做法是合并为一个类，同时负责读取和解析请求。这样把请求格式的全部知识隔离在一个类中，信息隐藏更好；调用者的接口也更简单，只需调用一个方法。\n\n这个例子体现了软件设计中的一个普遍规律：**让类稍微大一点，往往可以改善信息隐藏。**这样做的一个理由，是把与某项能力（例如解析 HTTP 请求）相关的所有代码集中起来，让一个类包含这项能力的全部内容。另一个理由是提高接口层次：例如，一次计算有三个步骤，可以用一个方法完成整个计算，无须为每一步分别提供方法。这能简化接口。前一段的例子同时体现两项好处：合并后，HTTP 请求解析代码集中在一起，对外可见的两个方法也合为一个。新类比原来的类更深。\n\n当然，扩大类也可能过度，例如用一个类实现整个应用。第 9 章会讨论哪些情况下适合把代码分成多个较小的类。", "ch05-section-08": "## 5.6 示例：HTTP 参数处理\n\n服务器收到 HTTP 请求后，需要访问其中一些信息。例如，处理图 5.1 请求的代码可能需要 photo_id 的值。参数可以放在请求首行，如图中的 photo_id；有时也可以放在正文，如 comment 和 priority。每个参数都有名称和值，值采用一种称为 URL 编码的特殊编码。例如，图中 comment 值用“+”表示空格，用“%21”表示“!”。处理请求时，服务器需要某些参数的值，而且希望拿到解码后的形式。\n\n多数学生项目在参数处理上作出了两个好的选择。第一，他们认识到服务器应用并不关心参数出现在请求首行还是正文，于是向调用者隐藏区别，把两处参数合在一起。第二，他们隐藏了 URL 编码知识：HTTP 解析器先解码，再把参数值返回给 Web 服务器，所以图中的 comment 返回为“What a cute baby!”，而不保留“What+a+cute+baby%21”。这两处信息隐藏都简化了使用 HTTP 模块的代码所面对的 API。\n\n不过，多数学生用来返回参数的接口太浅，错失了进一步隐藏信息的机会。多数项目用 HTTPRequest 对象保存解析后的请求，并提供如下单一方法返回参数：\n\n```java\npublic Map\u003cString, String\u003e getParams() {\n    return this.params;\n}\n```\n\n这个方法返回的是内部保存全部参数的 Map 引用，调用一次得到整张映射表，并非单个参数。它很浅，暴露了 HTTPRequest 保存参数所用的内部表示。内部表示一变，接口也得变，所有调用者都要修改。实现变化往往涉及主要数据结构的表示变化，例如为了提高性能。因此，应尽量避免暴露内部数据结构。这种做法还增加了调用者的工作：先调用 getParams，再调用另一个方法，从 Map 获取具体参数。调用者还必须知道，不能修改 getParams 返回的 Map，否则会影响 HTTPRequest 的内部状态。\n\n更好的参数取值接口如下：\n\n```java\npublic String getParameter(String name) { ... }\npublic int getIntParameter(String name) { ... }\n```\n\ngetParameter 以字符串返回参数值，接口比 getParams 稍深；更重要的是，它隐藏了参数的内部表示。getIntParameter 把 HTTP 请求中的参数字符串转换为整数，例如图 5.1 的 photo_id。调用者无须另外要求字符串转整数，转换机制也被隐藏。需要时还可以增加其他类型的方法，例如 getDoubleParameter。以上方法在参数不存在，或无法转换为所需类型时，都会抛出异常；示例代码省略了异常声明。", "ch05-section-09": "## 5.7 示例：HTTP 响应的默认值\n\nHTTP 项目还需要支持生成 HTTP 响应。学生在这方面最常见的错误，是默认值不充分。每个响应必须指定 HTTP 协议版本，有一组要求调用者创建响应对象时显式提供版本。但响应版本必须与请求对象中的版本对应，而且发送响应时本来就必须传入请求，用它确定响应发往哪里。让 HTTP 类自动提供响应版本更合理。调用者很可能不知道该填哪个版本；如果让调用者填写，HTTP 库与调用者之间还可能产生信息泄漏。HTTP 响应也包含指定发送时间的 Date 头部，HTTP 库同样应该提供合理默认值。\n\n默认值体现了“让常见情况尽可能简单”的接口设计原则，也是一种部分信息隐藏：正常情况下，调用者无须知道这个有默认值的项目存在。少数需要覆盖默认值的情况，调用者才须了解该值，并调用专门的方法修改。\n\n只要可能，类就应主动“做正确的事”，无须显式要求，默认值正是一个例子。原书第 26 页的 Java I/O 例子从反面说明了这一点。文件 I/O 对缓冲的需求如此普遍，使用者不该还得显式提出要求，甚至无须知道它存在；I/O 类应自动提供缓冲。最好的功能，是连它存在都不知道，就已经享受到的功能。\n\n### 危险信号：暴露过多\n\n如果常用功能的 API 强迫用户了解其他很少使用的功能，就会增加那些用不到罕见功能的用户的认知负担。", "ch05-section-10": "### 危险信号：暴露过多\n\n如果常用功能的 API 强迫用户了解其他很少使用的功能，就会增加那些用不到罕见功能的用户的认知负担。", "ch05-section-11": "## 5.8 类内部的信息隐藏\n\n本章例子主要讨论类的对外 API，但信息隐藏也适用于系统其他层次，例如类内部。设计私有方法时，应尽量让每个方法封装一些信息或能力，向类的其他部分隐藏。同时，尽量减少每个实例变量的使用位置。有些变量必须在类中广泛访问，另一些只在少数位置需要。减少变量的使用位置，就能消除类内依赖，降低复杂性。", "ch05-section-12": "## 5.9 做过头了\n\n只有模块外部不需要的信息，隐藏起来才有意义。外部需要的信息就不能隐藏。假设模块性能受某些配置参数影响，不同用法需要不同设置，那么就必须在接口中暴露这些参数，以便适当调整。软件设计者应尽量减少模块外所需的信息；例如，模块能自动调整配置，就比暴露配置参数更好。但必须识别外部确实需要的信息，并确保它可见。", "ch05-section-13": "## 5.10 小结\n\n信息隐藏与深模块密切相关。模块隐藏的信息越多，往往提供的功能越多，接口却更小，模块因而更深。反过来，如果隐藏的信息不多，要么功能不多，要么接口复杂；无论哪一种，模块都浅。\n\n把系统分解为模块时，尽量不要受运行时操作顺序影响，否则容易按时间顺序分解，导致信息泄漏和浅模块。应当思考应用完成任务需要哪些知识，让每个模块封装其中一项或少量几项。这样才能得到清晰、简单、模块具有深度的设计。\n\n[^ch05-1]: David Parnas，“On the Criteria to be Used in Decomposing Systems into Modules”，《Communications of the ACM》，1972 年 12 月。"}</script></article>
-      <nav class="page-nav"><a rel="prev" href="ch04.html">← 第4章 模块应该有深度</a><a rel="next" href="ch06.html">第6章 通用模块更深 →</a></nav>
+</div></article>
+      <nav class="page-nav" aria-label="章节翻页"><a rel="prev" href="ch04.html"><small>← 上一篇</small>第4章 模块应该有深度</a><a rel="next" href="ch06.html"><small>下一篇 →</small>第6章 通用模块更深</a></nav>
     </main>
   </div>
+  <div class="mobile-dock" data-enhance hidden>
+    <button type="button" data-nav="outline"><svg aria-hidden="true"><use href="#list"/></svg>目录</button>
+    <button type="button" data-nav="search"><svg aria-hidden="true"><use href="#magnifier"/></svg>搜索</button>
+    <button type="button" data-bookmark aria-pressed="false"><svg aria-hidden="true"><use href="#saved"/></svg>书签</button>
+    <button type="button" data-open="notebook"><svg aria-hidden="true"><use href="#notepad"/></svg>笔记</button>
+    <button type="button" data-open="font-menu"><span aria-hidden="true">Aa</span>设置</button>
+  </div>
+  <div class="quick-actions" data-enhance hidden>
+    <button type="button" id="back-to-reading" hidden>← 回到刚才</button>
+    <button type="button" data-nav="outline" class="focus-control" aria-label="目录"><svg aria-hidden="true"><use href="#list"/></svg></button>
+    <button type="button" data-open="font-menu" class="focus-control" aria-label="阅读设置">Aa</button>
+    <button type="button" id="exit-focus" hidden>退出专注</button>
+  </div>
+  <div id="excerpt-tools" hidden>
+    <button type="button" id="highlight-text">划线</button>
+    <button type="button" id="annotate-text">写笔记</button>
+  </div>
+  <dialog id="nav-panel" class="panel" aria-labelledby="drawer-title" closedby="any">
+    <div class="panel-head"><h1 id="drawer-title">目录</h1><button type="button" data-close aria-label="关闭目录" autofocus>×</button></div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图" closedby="any">
+    <div class="viewer-controls">
+      <button type="button" data-zoom="-1" aria-label="缩小图片">−</button>
+      <button type="button" data-zoom="reset">适应屏幕</button>
+      <button type="button" data-zoom="1" aria-label="放大图片">＋</button>
+      <a id="image-video" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a id="image-source" target="_blank" rel="noopener">原图</a>
+      <button type="button" data-close aria-label="关闭大图" autofocus>×</button>
+    </div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="图片滚动区"><img alt=""></div>
+    <p class="viewer-caption"></p>
+  </dialog>
+  <script id="page-data" type="application/json">{"id":"a-philosophy-of-software-design","book":"软件设计的哲学","page":"ch05","title":"第5章 信息隐藏与信息泄漏","route":"pages/ch05.html","version":"9451cd6307afe835","single":false,"outlineVersion":"f0f2590b5b56bcc5","kind":"书籍"}</script>
+  <script class="section-copy-data" type="application/json">{"chunks":[{"id":"ch05-section-01","level":2,"text":"## 5.1 信息隐藏\n\n实现深模块最重要的技术是信息隐藏。这项技术由 David Parnas 首先提出[^ch05-1]。基本思想是，每个模块应封装少量知识，这些知识代表设计决定。知识蕴含在模块实现中，不出现在接口里，其他模块也就看不到。\n\n模块隐藏的信息通常是某种机制的实现细节，例如：\n\n- 如何在 B 树中存储信息并高效访问。\n- 如何确定文件中各逻辑块对应的物理磁盘块。\n- 如何实现 TCP 网络协议。\n- 如何在多核处理器上调度线程。\n- 如何解析 JSON 文档。\n\n隐藏的信息包括与机制相关的数据结构和算法，也可以包括页面大小等低层细节，或“多数文件都很小”这样的更高层、更抽象的假设。\n\n信息隐藏从两个方面降低复杂性。首先，它简化模块接口。接口呈现模块功能更简单、更抽象的视图，隐藏细节，降低使用者的认知负担。例如，使用 B 树类的开发者，无须操心节点的理想扇出数，也无须操心如何让树保持平衡。其次，信息隐藏让系统更容易演化。如果某项信息被隐藏，模块之外就不存在对它的依赖，相关设计变化只影响这一个模块。例如，TCP 协议改变了，譬如引入新的拥塞控制机制，就必须修改协议实现，但用 TCP 收发数据的上层代码应当无须修改。\n\n设计新模块时，应仔细思考哪些信息可以隐藏。如果能隐藏更多信息，通常也能简化接口，让模块更深。\n\n注意，把类的变量和方法声明为 private，并不等于信息隐藏。私有成员能阻止类外直接访问，有助于信息隐藏。但关于私有成员的信息仍可能通过 getter、setter 等公有方法暴露。此时，变量的性质和用法暴露的程度，与公有变量一样。\n\n最好的信息隐藏，是把信息完全藏在模块内部，让它与模块用户无关、对用户不可见。但部分隐藏也有价值。例如，某项功能或信息只有少数用户需要，并且通过单独的方法访问，在最常见的用法中不可见，那么这项信息就大体被隐藏了。与每位用户都能看到的信息相比，它造成的依赖更少。","refs":["ch05-1"]},{"id":"ch05-section-02","level":2,"text":"## 5.2 信息泄漏\n\n信息隐藏的反面是信息泄漏。当一个设计决定体现在多个模块中时，就发生了信息泄漏。这在模块之间建立依赖：该决定发生任何改变，所有相关模块都得修改。如果某项信息体现在模块接口中，按定义它就已经泄漏；所以接口越简单，信息隐藏往往越好。不过，即使接口中没有出现信息，它也可能泄漏。假设两个类都知道某种文件格式，一个负责读取，另一个负责写入。即便两个接口都没有暴露格式，它们仍依赖该格式：格式改变，两者都必须修改。这种暗中泄漏比接口泄漏更有害，因为它不明显。\n\n信息泄漏是软件设计中最重要的危险信号之一。对它保持高度敏感，是软件设计者可以学到的最佳能力之一。遇到类之间的信息泄漏时，问自己：“如何重新组织这些类，让这项知识只影响一个类？”如果相关类较小，又与泄漏信息密切相关，合并为一个类可能合理。另一种办法是从所有相关类中抽出信息，创建一个新类专门封装它。但只有找到能抽象掉细节的简单接口，这种方法才有效。如果新类仍通过接口暴露大部分知识，就没有多少价值，只不过把暗中泄漏变成了接口泄漏。"},{"id":"ch05-section-03","level":3,"text":"### 危险信号：信息泄漏\n\n同一项知识在多处使用，就发生了信息泄漏，例如两个不同的类都理解某种文件格式。"},{"id":"ch05-section-04","level":2,"text":"## 5.3 按时间顺序分解\n\n信息泄漏的常见原因之一，是一种我称为“按时间顺序分解”的设计方式：系统结构对应操作的执行顺序。设想一个应用，读取特定格式的文件，修改内容，再写回文件。按时间顺序分解，可能得到三个类：一个读取，一个修改，一个写出新版本。读取和写入步骤都掌握文件格式，产生信息泄漏。解决办法是把文件读写的主要机制合并到同一个类，应用在读取、写入两个阶段都使用它。编程时，操作的先后顺序往往占据头脑，因此很容易落入这种陷阱。但多数设计决定会在应用运行过程中的多个不同时间点体现出来，按时间顺序分解就经常造成信息泄漏。\n\n顺序通常确实重要，因此会体现在应用的某个地方。但只有当这种模块结构符合信息隐藏时，例如不同阶段使用完全不同的信息，才应让顺序体现在模块结构中。**设计模块时，应关注完成各项任务所需的知识，避免仅按任务发生的先后顺序划分。**"},{"id":"ch05-section-05","level":3,"text":"### 危险信号：按时间顺序分解\n\n按时间顺序分解会让执行顺序体现在代码结构中：发生在不同时间的操作，放在不同方法或类里。如果执行过程中多个时点使用同一项知识，这项知识就会被编码在多处，造成信息泄漏。"},{"id":"ch05-section-06","level":2,"text":"## 5.4 示例：HTTP 服务器\n\n为说明信息隐藏的问题，来看软件设计课中学生实现 HTTP 协议时作出的设计决定。他们做得好的地方，以及遇到的问题，都值得了解。\n\nHTTP 是浏览器与 Web 服务器通信的机制。用户在浏览器中点击链接或提交表单，浏览器就通过 HTTP 经网络向服务器发送请求。服务器处理请求后，向浏览器发送响应，通常包含需要显示的新页面。HTTP 协议规定请求和响应的格式，两者都用文本表示。图 5.1 是提交表单的 HTTP 请求示例。课程要求学生实现一个或多个类，让 Web 服务器容易接收 HTTP 请求并发送响应。\n\n![图5.1：HTTP POST请求](https://yus3nable.github.io/read/a-philosophy-of-software-design/assets/pdf-044-img1.jpeg)\n\n```http\nPOST /comments/create?photo_id=246 HTTP/1.1\nHost: www.example.com\nUser-Agent: Mozilla/5.0\nAccept: text/html, */*\nAccept-Language: en-us\nAccept-Charset: ISO-8859-1,utf-8\nContent-Length: 40\n\ncomment=What+a+cute+baby%21\u0026priority=low\n```\n\n**图 5.1：**HTTP 协议中的 POST 请求由经 TCP 套接字发送的文本构成。每个请求包含起始行、一组以空行结束的头部，以及可选的正文。起始行包含请求类型（POST 用于提交表单数据）、表示操作的 URL（/comments/create）及可选参数（photo_id 的值为 246），还有发送方使用的 HTTP 协议版本。每个头部行由名称（如 Content-Length）及其值组成。本例正文包含额外参数 comment 和 priority。图中 Method、Parameter(s)、Protocol Version、Headers、Body 分别表示方法、参数、协议版本、头部和正文。"},{"id":"ch05-section-07","level":2,"text":"## 5.5 示例：类太多\n\n学生最常见的错误，是把代码划分为大量浅类，导致类之间的信息泄漏。有一组用两个类接收 HTTP 请求：第一个从网络连接读取请求，存为字符串；第二个解析字符串。这是按时间顺序分解的例子：“先读取请求，再解析。”但不解析消息的大部分内容，就无法读完 HTTP 请求，因此出现了信息泄漏。例如，Content-Length 头部指定请求正文的长度，必须解析头部才能计算请求总长度。两个类于是都要理解 HTTP 请求的大部分结构，也都包含重复的解析代码。调用者的工作也更复杂：接收一个请求，需要按特定顺序调用不同类里的两个方法。\n\n两个类共享这么多信息，更好的做法是合并为一个类，同时负责读取和解析请求。这样把请求格式的全部知识隔离在一个类中，信息隐藏更好；调用者的接口也更简单，只需调用一个方法。\n\n这个例子体现了软件设计中的一个普遍规律：**让类稍微大一点，往往可以改善信息隐藏。**这样做的一个理由，是把与某项能力（例如解析 HTTP 请求）相关的所有代码集中起来，让一个类包含这项能力的全部内容。另一个理由是提高接口层次：例如，一次计算有三个步骤，可以用一个方法完成整个计算，无须为每一步分别提供方法。这能简化接口。前一段的例子同时体现两项好处：合并后，HTTP 请求解析代码集中在一起，对外可见的两个方法也合为一个。新类比原来的类更深。\n\n当然，扩大类也可能过度，例如用一个类实现整个应用。第 9 章会讨论哪些情况下适合把代码分成多个较小的类。"},{"id":"ch05-section-08","level":2,"text":"## 5.6 示例：HTTP 参数处理\n\n服务器收到 HTTP 请求后，需要访问其中一些信息。例如，处理图 5.1 请求的代码可能需要 photo_id 的值。参数可以放在请求首行，如图中的 photo_id；有时也可以放在正文，如 comment 和 priority。每个参数都有名称和值，值采用一种称为 URL 编码的特殊编码。例如，图中 comment 值用“+”表示空格，用“%21”表示“!”。处理请求时，服务器需要某些参数的值，而且希望拿到解码后的形式。\n\n多数学生项目在参数处理上作出了两个好的选择。第一，他们认识到服务器应用并不关心参数出现在请求首行还是正文，于是向调用者隐藏区别，把两处参数合在一起。第二，他们隐藏了 URL 编码知识：HTTP 解析器先解码，再把参数值返回给 Web 服务器，所以图中的 comment 返回为“What a cute baby!”，而不保留“What+a+cute+baby%21”。这两处信息隐藏都简化了使用 HTTP 模块的代码所面对的 API。\n\n不过，多数学生用来返回参数的接口太浅，错失了进一步隐藏信息的机会。多数项目用 HTTPRequest 对象保存解析后的请求，并提供如下单一方法返回参数：\n\n```java\npublic Map\u003cString, String\u003e getParams() {\n    return this.params;\n}\n```\n\n这个方法返回的是内部保存全部参数的 Map 引用，调用一次得到整张映射表，并非单个参数。它很浅，暴露了 HTTPRequest 保存参数所用的内部表示。内部表示一变，接口也得变，所有调用者都要修改。实现变化往往涉及主要数据结构的表示变化，例如为了提高性能。因此，应尽量避免暴露内部数据结构。这种做法还增加了调用者的工作：先调用 getParams，再调用另一个方法，从 Map 获取具体参数。调用者还必须知道，不能修改 getParams 返回的 Map，否则会影响 HTTPRequest 的内部状态。\n\n更好的参数取值接口如下：\n\n```java\npublic String getParameter(String name) { ... }\npublic int getIntParameter(String name) { ... }\n```\n\ngetParameter 以字符串返回参数值，接口比 getParams 稍深；更重要的是，它隐藏了参数的内部表示。getIntParameter 把 HTTP 请求中的参数字符串转换为整数，例如图 5.1 的 photo_id。调用者无须另外要求字符串转整数，转换机制也被隐藏。需要时还可以增加其他类型的方法，例如 getDoubleParameter。以上方法在参数不存在，或无法转换为所需类型时，都会抛出异常；示例代码省略了异常声明。"},{"id":"ch05-section-09","level":2,"text":"## 5.7 示例：HTTP 响应的默认值\n\nHTTP 项目还需要支持生成 HTTP 响应。学生在这方面最常见的错误，是默认值不充分。每个响应必须指定 HTTP 协议版本，有一组要求调用者创建响应对象时显式提供版本。但响应版本必须与请求对象中的版本对应，而且发送响应时本来就必须传入请求，用它确定响应发往哪里。让 HTTP 类自动提供响应版本更合理。调用者很可能不知道该填哪个版本；如果让调用者填写，HTTP 库与调用者之间还可能产生信息泄漏。HTTP 响应也包含指定发送时间的 Date 头部，HTTP 库同样应该提供合理默认值。\n\n默认值体现了“让常见情况尽可能简单”的接口设计原则，也是一种部分信息隐藏：正常情况下，调用者无须知道这个有默认值的项目存在。少数需要覆盖默认值的情况，调用者才须了解该值，并调用专门的方法修改。\n\n只要可能，类就应主动“做正确的事”，无须显式要求，默认值正是一个例子。原书第 26 页的 Java I/O 例子从反面说明了这一点。文件 I/O 对缓冲的需求如此普遍，使用者不该还得显式提出要求，甚至无须知道它存在；I/O 类应自动提供缓冲。最好的功能，是连它存在都不知道，就已经享受到的功能。"},{"id":"ch05-section-10","level":3,"text":"### 危险信号：暴露过多\n\n如果常用功能的 API 强迫用户了解其他很少使用的功能，就会增加那些用不到罕见功能的用户的认知负担。"},{"id":"ch05-section-11","level":2,"text":"## 5.8 类内部的信息隐藏\n\n本章例子主要讨论类的对外 API，但信息隐藏也适用于系统其他层次，例如类内部。设计私有方法时，应尽量让每个方法封装一些信息或能力，向类的其他部分隐藏。同时，尽量减少每个实例变量的使用位置。有些变量必须在类中广泛访问，另一些只在少数位置需要。减少变量的使用位置，就能消除类内依赖，降低复杂性。"},{"id":"ch05-section-12","level":2,"text":"## 5.9 做过头了\n\n只有模块外部不需要的信息，隐藏起来才有意义。外部需要的信息就不能隐藏。假设模块性能受某些配置参数影响，不同用法需要不同设置，那么就必须在接口中暴露这些参数，以便适当调整。软件设计者应尽量减少模块外所需的信息；例如，模块能自动调整配置，就比暴露配置参数更好。但必须识别外部确实需要的信息，并确保它可见。"},{"id":"ch05-section-13","level":2,"text":"## 5.10 小结\n\n信息隐藏与深模块密切相关。模块隐藏的信息越多，往往提供的功能越多，接口却更小，模块因而更深。反过来，如果隐藏的信息不多，要么功能不多，要么接口复杂；无论哪一种，模块都浅。\n\n把系统分解为模块时，尽量不要受运行时操作顺序影响，否则容易按时间顺序分解，导致信息泄漏和浅模块。应当思考应用完成任务需要哪些知识，让每个模块封装其中一项或少量几项。这样才能得到清晰、简单、模块具有深度的设计。"}],"notes":{"ch05-1":"[^ch05-1]: David Parnas，“On the Criteria to be Used in Decomposing Systems into Modules”，《Communications of the ACM》，1972 年 12 月。"}}</script>
+  <dialog id="font-menu" class="panel settings" aria-labelledby="settings-title" closedby="any">
+  <div class="panel-head"><h1 id="settings-title">阅读设置</h1><button type="button" data-close aria-label="关闭阅读设置" autofocus>×</button></div>
+  <div class="setting-row"><span>字号</span><div class="segments">
+    <button id="font-down" data-font="-1" type="button">缩小</button>
+    <button id="font-reset" data-font="reset" type="button">默认</button>
+    <button id="font-up" data-font="1" type="button">放大</button>
+  </div></div>
+  <label class="setting-row">主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+  <label class="setting-row">正文字体<select data-pref="face"><option value="sans">系统黑体</option><option value="serif">宋体</option><option value="kai">楷体</option></select></label>
+  <label class="setting-row">行距<select data-pref="leading"><option value="tight">紧凑</option><option value="normal">标准</option><option value="loose">宽松</option></select></label>
+  <label class="setting-row">正文宽度<select data-pref="measure"><option value="narrow">较窄</option><option value="normal">标准</option><option value="wide">较宽</option></select></label>
+  <label class="setting-row">代码自动换行<input type="checkbox" data-pref="wrap"></label>
+  <label class="setting-row">复制小节时带上出处<input type="checkbox" data-pref="cite"></label>
+  <label class="setting-row reader-only">专注阅读<input type="checkbox" data-pref="immersive"></label>
+  <p class="storage-warning" hidden>浏览器无法保存偏好，本页仍可使用。</p>
+</dialog>
+
+<dialog id="notebook" class="panel notebook" aria-labelledby="notebook-title" closedby="any">
+  <div class="panel-head"><h1 id="notebook-title">书签和笔记</h1><button type="button" data-close aria-label="关闭笔记" autofocus>×</button></div>
+  <div class="notebook-controls">
+    <select id="note-book" aria-label="筛选资料"><option value="">全部资料</option></select>
+    <select id="note-kind" aria-label="筛选笔记类型">
+      <option value="">全部类型</option><option value="bookmark">书签</option><option value="highlight">划线</option><option value="note">笔记</option>
+      <option>没懂</option><option>值得复习</option><option>可以实践</option>
+    </select>
+    <input type="search" id="note-search" placeholder="查找摘录和笔记" aria-label="查找摘录和笔记">
+  </div>
+  <div class="note-list"></div>
+  <div class="panel-foot">
+    <button class="reader-only action" id="write-note" type="button">写笔记</button>
+    <button type="button" id="export-md">导出 Markdown</button>
+    <button type="button" id="export-json">备份全部</button>
+    <button type="button" id="import-json">导入备份</button>
+    <input type="file" id="note-file" accept=".json,application/json" hidden>
+  </div>
+  <p class="storage-hint">笔记和进度仅保存在此浏览器。可用 JSON 备份在其他设备恢复。</p>
+  <p id="note-status" role="status"></p>
+</dialog>
+
+<dialog id="note-edit" class="panel" aria-labelledby="edit-title" closedby="closerequest">
+  <form id="edit-form">
+    <div class="panel-head"><h1 id="edit-title">写笔记</h1><button type="button" data-close aria-label="关闭编辑">×</button></div>
+    <p class="note-origin"></p>
+    <blockquote class="note-quote" hidden></blockquote>
+    <textarea id="note-text" maxlength="12000" aria-label="笔记内容" placeholder="记录此刻的想法…" rows="5" autofocus></textarea>
+    <div class="panel-foot">
+      <select id="note-label" aria-label="笔记标签"><option value="">不加标签</option><option>没懂</option><option>值得复习</option><option>可以实践</option></select>
+      <button type="button" data-close>取消</button>
+      <button type="submit" class="action">保存</button>
+    </div>
+    <p role="status" class="edit-status"></p>
+  </form>
+</dialog>
+
+<p id="notice" class="toast" role="status" aria-live="polite"></p>
+
 </body>
 </html>

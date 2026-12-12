@@ -1,0 +1,10 @@
+{
+  "name": "reading-room",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "prettier": { "printWidth": 105 },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs tests/*.test.js"
+  }
+}

@@ -1,63 +1,52 @@
+import { initShared, enhance } from "./shared.js";
+import { fragmentId, takeJump } from "./storage.js";
+import { createPosition } from "./position.js";
+import { textMap } from "./text.js";
+import { initNavigation } from "./navigation.js";
+import { initCopy } from "./copy.js";
+import { initViewer } from "./viewer.js";
+import { initNotebook } from "./notes.js";
 
-const toggle=document.querySelector('.font-toggle');
-const menu=document.querySelector('.font-menu');
-const key='reading-room:font-size';
-function size(value){value=Math.min(22,Math.max(14,value));document.documentElement.style.fontSize=value+'px';localStorage.setItem(key,String(value));}
-const stored=Number(localStorage.getItem(key));if(stored>=14&&stored<=22)size(stored);
-toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});
-document.querySelectorAll('[data-font]').forEach(button=>button.addEventListener('click',()=>{const current=parseFloat(getComputedStyle(document.documentElement).fontSize);size(button.dataset.font==='reset'?16:current+Number(button.dataset.font));}));
-document.addEventListener('click',event=>{if(!event.target.closest('.tools')){menu.hidden=true;toggle.setAttribute('aria-expanded','false');}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}});
-const search=document.querySelector('.search');let index=null;
-search.addEventListener('input',async()=>{const results=document.querySelector('.search-results');results.replaceChildren();const query=search.value.trim().toLowerCase();if(!query)return;try{if(!index)index=await fetch(search.dataset.index).then(response=>{if(!response.ok)throw new Error('搜索加载失败');return response.json();});const matches=index.filter(row=>(row.title+' '+row.text).toLowerCase().includes(query)).slice(0,12);for(const row of matches){const li=document.createElement('li');const a=document.createElement('a');a.href=search.dataset.prefix+row.route;a.textContent=row.title;li.append(a);results.append(li);}if(!matches.length)results.textContent='没有找到匹配内容';}catch(error){results.textContent=error.message;}});
+const article = document.querySelector(".prose");
+const info = JSON.parse(document.getElementById("page-data").textContent);
+if (info.external) {
+  const { loadCompanion } = await import("./companion.js");
+  if (await loadCompanion(article, info)) initialize();
+} else initialize();
 
-const outline=document.querySelector('.course-outline, .outline');if(outline)outline.open=window.matchMedia('(min-width:800px)').matches;
+function initialize() {
+  const canonical = document.querySelector('link[rel="canonical"]').href;
+  const baseURL = info.source || new URL(info.route === "./" ? "./" : "../", canonical).href;
 
-const sectionLinks = [...document.querySelectorAll('[data-section-id]')];
-const sections = sectionLinks.map(link => ({link, heading: document.getElementById(link.dataset.sectionId)}));
-function markCurrentSection() {
-  let current = null;
-  for (const section of sections) {
-    if (section.heading.getBoundingClientRect().top > window.innerHeight * .3) break;
-    current = section.link;
-  }
-  for (const {link} of sections) {
-    if (link === current) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-if (sections.length) {
-  let pending = false;
-  window.addEventListener('scroll', () => {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(() => { markCurrentSection(); pending = false; });
-  }, {passive: true});
-  window.addEventListener('load', markCurrentSection);
-  window.addEventListener('hashchange', markCurrentSection);
-  markCurrentSection();
-}
-
-const copyData = document.querySelectorAll('.section-copy-data')[0];
-if (copyData) {
-  const sectionText = JSON.parse(copyData.textContent);
-  const copyStatus = document.querySelector('.copy-status');
-  document.querySelectorAll('[data-copy-section]').forEach(button => {
-    button.addEventListener('click', async () => {
-      button.disabled = true;
-      copyStatus.textContent = '';
-      try {
-        await navigator.clipboard.writeText(sectionText[button.dataset.copySection]);
-        button.dataset.copyState = 'copied';
-        copyStatus.textContent = '本小节已复制';
-      } catch (error) {
-        button.dataset.copyState = 'error';
-        copyStatus.textContent = '复制失败，请重试或选中文字复制。';
-        console.error('小节复制失败', error);
-      } finally {
-        button.disabled = false;
-        setTimeout(() => { delete button.dataset.copyState; }, 1800);
-      }
-    });
+  initShared();
+  initCopy(article, canonical);
+  initViewer(article);
+  const navigation = initNavigation(info);
+  const position = createPosition(article, info, navigation.markCurrent);
+  const reader = { info, article, baseURL, position, map: textMap(article) };
+  const search = navigation.attach(reader);
+  const notebook = initNotebook(reader);
+  article.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]:not([data-nav])');
+    if (link && !event.defaultPrevented && !link.classList.contains("footnote-backref"))
+      position.remember();
   });
+  enhance();
+  position.start();
+  if (location.hash) {
+    // WebKit can realign a fragment after the first scroll. Keep the temporary
+    // fragment until native navigation ends, then expose the normal section URL.
+    const initialURL = location.href;
+    const locate = () =>
+      requestAnimationFrame(() => {
+        if (location.href !== initialURL) return;
+        const jump = takeJump();
+        if (!jump) return;
+        const id = fragmentId(location);
+        if (jump.words) search.showMatches(jump.words, id, jump.offset);
+        else if (!notebook.go(jump.uid)) document.getElementById(id)?.scrollIntoView();
+      });
+    if (document.readyState === "complete") locate();
+    else window.addEventListener("load", locate, { once: true });
+  }
 }

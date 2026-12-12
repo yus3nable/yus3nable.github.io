@@ -1,16 +1,42 @@
 {
   "collections": 10,
-  "search_documents": 1615,
+  "search_documents": 3576,
   "documents_by_collection": {
+    "nju-gense-2026": 218,
+    "bv1lsht6feaq": 9,
+    "bv1a5sf6neqv": 24,
+    "learning-compression-engineering": 20,
+    "a-philosophy-of-software-design": 176,
+    "database-system-concepts-7e": 1264,
+    "callback-mental-model": 17,
     "nju-os-reading": 942,
-    "nju-gense-2026": 13,
-    "ostep-zh-markdown": 486,
-    "programmer-self-cultivation-reading": 97,
-    "bv1lsht6feaq": 1,
-    "bv1a5sf6neqv": 1,
-    "learning-compression-engineering": 1,
-    "a-philosophy-of-software-design": 28,
-    "database-system-concepts-7e": 45,
-    "callback-mental-model": 1
+    "ostep-zh-markdown": 591,
+    "programmer-self-cultivation-reading": 315
+  },
+  "external_sources": {
+    "nju-os-reading": {
+      "url": "https://yus3nable.github.io/nju-os-reading/assets/search.json",
+      "snapshot_at": "2026-12-12T17:09:22+00:00",
+      "digest": "7a5c365a3bff596f",
+      "rows": 942
+    },
+    "ostep-zh-markdown": {
+      "url": "https://yus3nable.github.io/ostep-zh-markdown/search/search_index.json",
+      "snapshot_at": "2026-12-12T17:09:24+00:00",
+      "digest": "2cc19e5413b5b70d",
+      "rows": 591
+    },
+    "programmer-self-cultivation-reading": {
+      "url": "https://yus3nable.github.io/programmer-self-cultivation-reading/search/search_index.json",
+      "snapshot_at": "2026-12-12T17:09:26+00:00",
+      "digest": "db9a9af4a65160f4",
+      "rows": 315
+    }
+  },
+  "checks": {
+    "pages": 90,
+    "images": 749,
+    "checked_fragments": 3386,
+    "external_pages": 1525
   }
 }
