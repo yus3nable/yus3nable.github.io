@@ -1,8 +1,8 @@
 {
   "collections": 10,
-  "search_documents": 3576,
+  "search_documents": 3657,
   "documents_by_collection": {
-    "nju-gense-2026": 218,
+    "nju-gense-2026": 299,
     "bv1lsht6feaq": 9,
     "bv1a5sf6neqv": 24,
     "learning-compression-engineering": 20,
@@ -16,27 +16,27 @@
   "external_sources": {
     "nju-os-reading": {
       "url": "https://yus3nable.github.io/nju-os-reading/assets/search.json",
-      "snapshot_at": "2026-12-13T03:50:53+00:00",
+      "snapshot_at": "2026-12-13T13:10:25+00:00",
       "digest": "7a5c365a3bff596f",
       "rows": 942
     },
     "ostep-zh-markdown": {
       "url": "https://yus3nable.github.io/ostep-zh-markdown/search/search_index.json",
-      "snapshot_at": "2026-12-13T03:50:55+00:00",
+      "snapshot_at": "2026-12-13T13:10:26+00:00",
       "digest": "2cc19e5413b5b70d",
       "rows": 591
     },
     "programmer-self-cultivation-reading": {
       "url": "https://yus3nable.github.io/programmer-self-cultivation-reading/search/search_index.json",
-      "snapshot_at": "2026-12-13T03:50:56+00:00",
+      "snapshot_at": "2026-12-13T13:10:27+00:00",
       "digest": "db9a9af4a65160f4",
       "rows": 315
     }
   },
   "checks": {
     "pages": 90,
-    "images": 749,
-    "checked_fragments": 3386,
+    "images": 805,
+    "checked_fragments": 3548,
     "external_pages": 1525
   }
 }

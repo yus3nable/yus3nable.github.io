@@ -1,4 +1,4 @@
-import { button, element, notice } from "./shared.js?v=6b60706dc99a5d0b";
+import { button, element, notice } from "./shared.js?v=64f78769065f93a1";
 
 export function sectionMarkdown(payload, id) {
   const start = payload.chunks.findIndex((section) => section.id === id);

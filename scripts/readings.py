@@ -10,6 +10,9 @@ from urllib.parse import urljoin
 
 import markdown
 from lxml import html
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
 
 from media import rewrite_assets, video_links
 from sections import copy_payload, headings, search_passages, section_list
@@ -115,6 +118,20 @@ def neighbors(page, reading_order):
     return link(-1, 'prev'), link(1, 'next')
 
 
+def highlight_examples(article):
+    """Only opt-in fenced examples. Preserve literal text for search and copying."""
+    for code in article.xpath('./pre[@class="syntax"]/code[starts-with(@class, "language-")]'):
+        language = code.get('class').removeprefix('language-')
+        lexer = get_lexer_by_name(language, stripnl=False, ensurenl=False)
+        original = code.text_content()
+        markup = highlight(original, lexer, HtmlFormatter(nowrap=True))
+        colored = html.fragment_fromstring(f'<code>{markup}</code>')
+        if colored.text_content() != original:
+            raise ValueError(f'代码着色改变了原文：{language}')
+        colored.attrib.update(code.attrib)
+        code.getparent().replace(code, colored)
+
+
 def prepare_page(page, *, material, routes, item, data, output, previous, first, toc_routes, aliases):
     text = page.source.read_text(encoding='utf-8')
     converter = markdown.Markdown(
@@ -133,6 +150,7 @@ def prepare_page(page, *, material, routes, item, data, output, previous, first,
         previous=previous,
         interview=data.get('format') == 'interview',
     )
+    highlight_examples(article)
     if not article.xpath('./h1'):
         article.insert(0, html.Element('h1'))
         article[0].text = page.title

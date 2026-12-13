@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 425" width="680" height="425" role="img"><title>支付超时之后，哪些条件仍须成立？</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#666b66"/></marker></defs>
+<rect width="100%" height="100%" fill="#f7f4eb" rx="14"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="340" y="47" font-size="28" font-weight="650" text-anchor="middle" fill="#242923">支付超时之后，哪些条件仍须成立？</text>
+<rect x="222" y="81" width="236" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="340" y="115" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">用户是否已确认？</text>
+<path d="M340 135 L165 189" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<text x="165" y="158" font-size="20" font-weight="450" text-anchor="middle" fill="#242923">未确认</text>
+<rect x="42" y="194" width="247" height="52" rx="9" stroke="#984129" stroke-width="1.5" fill="#f4e3d9"/>
+<text x="165" y="228" font-size="23" font-weight="560" text-anchor="middle" fill="#984129">拒绝扣款</text>
+<path d="M340 135 L515 189" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<text x="515" y="158" font-size="20" font-weight="450" text-anchor="middle" fill="#242923">已确认</text>
+<rect x="392" y="194" width="247" height="52" rx="9" stroke="#20635b" stroke-width="1.5" fill="#e2eee8"/>
+<text x="515" y="228" font-size="23" font-weight="560" text-anchor="middle" fill="#20635b">允许发起扣款</text>
+<path d="M515 248 v40" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<rect x="392" y="294" width="246" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="515" y="328" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">超时 · 策略待定</text>
+<text x="164" y="327" font-size="23" font-weight="450" text-anchor="middle" fill="#242923">重试？等待？报错？</text>
+<path d="M387 320 h-95" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<text x="340" y="398" font-size="24" font-weight="600" text-anchor="middle" fill="#984129">不变量 · 累计扣款不能超过应付金额</text>
+</g></svg>

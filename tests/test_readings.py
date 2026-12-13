@@ -7,10 +7,24 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from readings import build_readings
+from lxml import html
+
+from readings import build_readings, highlight_examples
 
 
 class ReadingBuildTests(unittest.TestCase):
+    def test_highlighting_preserves_code_and_leaves_plain_fences_alone(self):
+        article = html.fromstring(
+            '<article><pre class="syntax"><code class="language-c">'
+            '#include &lt;stdio.h&gt;\nif (x &lt; y) goto release;\n</code></pre>'
+            '<pre><code class="language-c">int x;\n</code></pre></article>'
+        )
+        original = article.text_content()
+        highlight_examples(article)
+        self.assertEqual(article.text_content(), original)
+        self.assertTrue(article.xpath('./pre[1]/code/span'))
+        self.assertFalse(article.xpath('.//stdio.h | ./pre[2]/code/span'))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

@@ -35,7 +35,23 @@ export function locateQuote(text, saved) {
       bestScore = score;
     }
   }
-  return best === -1 ? null : { from: best, to: best + quote.length };
+  if (best !== -1) return { from: best, to: best + quote.length };
+  // An editor may have split a paragraph between sentences. Only restore
+  // an unambiguous match, without relaxing wording or punctuation.
+  const breaks = /([。！？])\n/g;
+  const needle = quote.replace(breaks, "$1");
+  if (!/[。！？]./.test(needle)) return null;
+  const joined = text.replace(breaks, "$1");
+  const start = joined.indexOf(needle);
+  if (start < 0 || joined.indexOf(needle, start + 1) !== -1) return null;
+  const span = { from: start, to: start + needle.length };
+  for (const match of text.matchAll(breaks)) {
+    const newline = match.index + 1;
+    if (newline >= span.to) break;
+    if (newline <= span.from) span.from++;
+    span.to++;
+  }
+  return span;
 }
 
 export function textMap(article) {

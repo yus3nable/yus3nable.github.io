@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 341" width="680" height="341" role="img"><title>同一项服务，两条调用路径</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#666b66"/></marker></defs>
+<rect width="100%" height="100%" fill="#f7f4eb" rx="14"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="340" y="47" font-size="28" font-weight="650" text-anchor="middle" fill="#242923">同一项服务，两条调用路径</text>
+<rect x="34" y="104" width="132" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="100" y="138" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">Agent</text>
+<path d="M170 130h90" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<text x="215" y="107" font-size="20" font-weight="450" text-anchor="middle" fill="#242923">模拟点击</text>
+<rect x="267" y="104" width="167" height="52" rx="9" stroke="#20635b" stroke-width="1.5" fill="#e2eee8"/>
+<text x="350" y="138" font-size="23" font-weight="560" text-anchor="middle" fill="#20635b">App 界面</text>
+<path d="M437 130h79" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<rect x="522" y="104" width="128" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="586" y="138" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">点外卖</text>
+<rect x="34" y="221" width="132" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="100" y="255" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">Agent</text>
+<path d="M170 247h90" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<text x="215" y="224" font-size="20" font-weight="450" text-anchor="middle" fill="#242923">直接调用</text>
+<rect x="267" y="221" width="167" height="52" rx="9" stroke="#984129" stroke-width="1.5" fill="#f4e3d9"/>
+<text x="350" y="255" font-size="23" font-weight="560" text-anchor="middle" fill="#984129">服务 API</text>
+<path d="M437 247h79" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<rect x="522" y="221" width="128" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="586" y="255" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">点外卖</text>
+<text x="340" y="312" font-size="21" font-weight="450" text-anchor="middle" fill="#242923">前者需要操作界面，后者依赖明确的服务约定。</text>
+</g></svg>

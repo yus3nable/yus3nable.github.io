@@ -1,6 +1,6 @@
-import { button, catalog, element, notice, showDialog, siteRoot } from "./shared.js?v=6b60706dc99a5d0b";
-import { entryURL, jumpURL, local, progress, saveProgress, validId, validLocation } from "./storage.js?v=6b60706dc99a5d0b";
-import { locateQuote } from "./text.js?v=6b60706dc99a5d0b";
+import { button, catalog, element, notice, showDialog, siteRoot } from "./shared.js?v=64f78769065f93a1";
+import { entryURL, jumpURL, local, progress, saveProgress, validId, validLocation } from "./storage.js?v=64f78769065f93a1";
+import { locateQuote } from "./text.js?v=64f78769065f93a1";
 
 const storageKey = "notes-v1";
 const labels = ["", "没懂", "值得复习", "可以实践"];

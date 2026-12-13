@@ -1,5 +1,5 @@
-import { progress, readerURL, saveProgress, session, validLocation } from "./storage.js?v=6b60706dc99a5d0b";
-import { notice, siteRoot } from "./shared.js?v=6b60706dc99a5d0b";
+import { progress, readerURL, saveProgress, session, validLocation } from "./storage.js?v=64f78769065f93a1";
+import { notice, siteRoot } from "./shared.js?v=64f78769065f93a1";
 
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 

@@ -1,6 +1,6 @@
-import { createLoader, element, loadJSON, siteRoot } from "./shared.js?v=6b60706dc99a5d0b";
-import { jumpURL } from "./storage.js?v=6b60706dc99a5d0b";
-import { wordIndex } from "./text.js?v=6b60706dc99a5d0b";
+import { createLoader, element, loadJSON, siteRoot } from "./shared.js?v=64f78769065f93a1";
+import { jumpURL } from "./storage.js?v=64f78769065f93a1";
+import { wordIndex } from "./text.js?v=64f78769065f93a1";
 
 export function tokensFor(input) {
   return [...new Set(input.trim().toLowerCase().split(/\s+/).filter(Boolean))];

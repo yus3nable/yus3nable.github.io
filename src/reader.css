@@ -317,6 +317,19 @@ aside #reader-nav {
 .prose code {
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
+.prose pre.syntax :is(.k, .kd, .kn, .kt, .kr, .kc, .ow, .nf) {
+  color: var(--accent);
+  font-weight: 600;
+}
+.prose pre.syntax :is(.s, .s1, .s2, .mi, .mf, .m, .nb) {
+  color: #196359;
+}
+[data-theme="dark"] .prose pre.syntax :is(.s, .s1, .s2, .mi, .mf, .m, .nb) {
+  color: #98d7ca;
+}
+.prose pre.syntax :is(.c, .c1, .cm, .cp) {
+  color: var(--muted);
+}
 .prose :not(pre) > code {
   padding: 0.12em 0.29em;
   background: var(--code);

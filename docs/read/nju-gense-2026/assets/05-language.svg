@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 433" width="680" height="433" role="img"><title>同一条规则，怎样逐步写得更明确</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#666b66"/></marker></defs>
+<rect width="100%" height="100%" fill="#f7f4eb" rx="14"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="340" y="47" font-size="28" font-weight="650" text-anchor="middle" fill="#242923">同一条规则，怎样逐步写得更明确</text>
+<rect x="47" y="80" width="132" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="113" y="114" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">需求</text>
+<rect x="206" y="80" width="438" height="52" rx="9" stroke="#20635b" stroke-width="1.5" fill="#e2eee8"/>
+<text x="425" y="114" font-size="23" font-weight="560" text-anchor="middle" fill="#20635b">选课前要修过先修课</text>
+<path d="M113 133 v29" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<rect x="47" y="168" width="132" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="113" y="202" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">检查表</text>
+<rect x="206" y="168" width="438" height="52" rx="9" stroke="#20635b" stroke-width="1.5" fill="#e2eee8"/>
+<text x="425" y="202" font-size="23" font-weight="560" text-anchor="middle" fill="#20635b">是否允许特批？由谁审批？</text>
+<path d="M113 221 v29" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<rect x="47" y="256" width="132" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="113" y="290" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">设计</text>
+<rect x="206" y="256" width="438" height="52" rx="9" stroke="#20635b" stroke-width="1.5" fill="#e2eee8"/>
+<text x="425" y="290" font-size="23" font-weight="560" text-anchor="middle" fill="#20635b">区分先修通过与特批通过</text>
+<path d="M113 309 v29" marker-end="url(#arrow)" stroke="#666b66" stroke-width="2.5" fill="none"/>
+<rect x="47" y="344" width="132" height="52" rx="9" stroke="#242923" stroke-width="1.5" fill="#eeece4"/>
+<text x="113" y="378" font-size="23" font-weight="560" text-anchor="middle" fill="#242923">实现</text>
+<rect x="206" y="344" width="438" height="52" rx="9" stroke="#984129" stroke-width="1.5" fill="#f4e3d9"/>
+<text x="425" y="378" font-size="23" font-weight="560" text-anchor="middle" fill="#984129">逐项判断，返回选课结果</text>
+</g></svg>

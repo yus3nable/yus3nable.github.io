@@ -85,3 +85,12 @@ test("同一句出现多次，依据前后文重新挂接划线", () => {
     { from: 8, to: 10 },
   ]);
 });
+
+test("讲稿拆段后只恢复文字不变且唯一的跨句划线", () => {
+  const text = "开头。\n甲。\n乙？\n丙。\n结尾";
+  const span = locateQuote(text, { quote: "甲。乙？丙。" });
+  assert.equal(text.slice(span.from, span.to), "甲。\n乙？\n丙。");
+  assert.equal(locateQuote(text + text, { quote: "甲。乙？丙。" }), null);
+  assert.equal(locateQuote(text, { quote: "甲。乙！丙。" }), null);
+  assert.equal(locateQuote("甲\n乙", { quote: "甲乙" }), null);
+});
