@@ -1,5 +1,5 @@
 /* Read only the article. Source scripts, navigation, forms and inline styling stay on the original site. */
-import { element } from "./shared.js?v=d758743e1467481e";
+import { element } from "./shared.js?v=6b60706dc99a5d0b";
 
 const allowed = new Set(
   (

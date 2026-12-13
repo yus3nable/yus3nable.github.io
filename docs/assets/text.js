@@ -106,12 +106,15 @@ export function textMap(article) {
     while (from < to && /\s/.test(text[from])) from++;
     while (to > from && /\s/.test(text[to - 1])) to--;
     if (from >= to) return null;
+    return excerpt({ from, to }, range.getBoundingClientRect());
+  }
+  function excerpt({ from, to }, rect) {
     return {
       from,
       quote: text.slice(from, to),
       before: text.slice(Math.max(0, from - 32), from),
       after: text.slice(to, to + 32),
-      rect: range.getBoundingClientRect(),
+      rect,
     };
   }
   function renderFallback() {
@@ -124,8 +127,9 @@ export function textMap(article) {
     for (const [key, spans] of paint) {
       // Process non-overlapping runs in reverse so earlier offsets remain valid.
       let boundary = Infinity;
-      for (const span of [...spans].sort((a, b) => b.from - a.from)) {
-        if (span.to > boundary) continue;
+      for (const original of [...spans].sort((a, b) => b.from - a.from)) {
+        const span = { from: original.from, to: Math.min(original.to, boundary) };
+        if (span.to <= span.from) continue;
         boundary = span.from;
         const first = pointAt(span.from, false);
         for (let i = nodes.indexOf(first); i < nodes.length && nodes[i].start < span.to; i++) {
@@ -182,6 +186,19 @@ export function textMap(article) {
     selected() {
       ensure();
       return selected();
+    },
+    bounds(span) {
+      ensure();
+      return rangeOf(span).getBoundingClientRect();
+    },
+    // Match the tapped line, not the empty space in a multiline bounding box.
+    hitTest(span, x, y) {
+      ensure();
+      for (const rect of rangeOf(span).getClientRects()) {
+        if (rect.left <= x && x < rect.right && rect.top <= y && y < rect.bottom)
+          return excerpt(span, rect);
+      }
+      return null;
     },
     getBlock(offset) {
       ensure();

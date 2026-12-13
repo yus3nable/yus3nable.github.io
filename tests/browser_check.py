@@ -296,6 +296,71 @@ class BrowserChecks(unittest.TestCase):
         p.wait_for_timeout(550)
         self.assertAlmostEqual(p.evaluate('scrollY'), current_y, delta=10)
 
+    def test_tap_annotation_and_keep_note(self):
+        context = self.browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
+        self.addCleanup(context.close)
+        p = context.new_page()
+        p.on('pageerror', lambda error: self.errors.append(str(error)))
+        p.goto(self.base + CHAPTER)
+        p.wait_for_selector('html.enhanced', state='attached')
+        quote = select_excerpt(p)
+        mark = p.locator('#highlight-text')
+        mark.tap()
+        self.assertEqual(highlight(p, 'annotation')['text'], quote)
+
+        def tap_mark():
+            x, y = p.evaluate("""() => {
+                const range = CSS.highlights?.get("annotation")?.values().next().value ??
+                    document.querySelector('mark[data-reader-mark="annotation"]');
+                const rect = Array.from(range.getClientRects()).filter(r => r.width > 5).at(-1);
+                return [rect.x + rect.width / 2, rect.y + rect.height / 2];
+            }""")
+            p.touchscreen.tap(x, y)
+            expect(mark).to_have_text('取消划线')
+            expect(mark).to_be_visible()
+
+        tap_mark()
+        p.locator('#annotate-text').tap()
+        p.fill('#note-text', '保留这条笔记')
+        p.select_option('#note-label', '值得复习')
+        p.locator('#note-edit [type=submit]').tap()
+        tap_mark()
+        expect(p.locator('#annotate-text')).to_have_text('编辑笔记')
+        mark.tap()
+        self.assertIsNone(highlight(p, 'annotation'))
+        p.reload()
+        p.wait_for_selector('html.enhanced', state='attached')
+        self.assertIsNone(highlight(p, 'annotation'))
+        p.locator('.mobile-dock [data-open=notebook]').tap()
+        card = p.locator('.note-card')
+        expect(card).to_have_count(1)
+        for expected in [quote, '保留这条笔记', '值得复习']:
+            expect(card).to_contain_text(expected)
+
+    def test_reselect_part_of_annotation(self):
+        p = self.page
+        p.add_init_script('Object.defineProperty(window, "Highlight", {value: undefined})')
+        self.open(CHAPTER)
+        select_excerpt(p)
+        button = p.locator('#highlight-text')
+        button.click()
+        p.locator('mark[data-reader-mark="annotation"]').first.evaluate("""mark => {
+            const range = new Range();
+            range.setStart(mark.firstChild, 2);
+            range.setEnd(mark.firstChild, 5);
+            getSelection().removeAllRanges();
+            getSelection().addRange(range);
+        }""")
+        expect(button).to_have_text('取消划线')
+        p.keyboard.press('Escape')
+        expect(button).to_be_hidden()
+        p.evaluate('getSelection().removeAllRanges()')
+        p.locator('mark[data-reader-mark="annotation"]').first.click()
+        expect(button).to_be_visible()
+        button.press('Enter')
+        self.assertIsNone(highlight(p, 'annotation'))
+        self.assertEqual(p.evaluate('JSON.parse(localStorage.getItem("reading-room:notes-v1"))'), [])
+
     def test_notes_export_recovery_and_locations(self):
         self.open(CHAPTER)
         p = self.page

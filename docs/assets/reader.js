@@ -1,16 +1,17 @@
-import { initShared, enhance } from "./shared.js?v=d758743e1467481e";
-import { fragmentId, takeJump } from "./storage.js?v=d758743e1467481e";
-import { createPosition } from "./position.js?v=d758743e1467481e";
-import { textMap } from "./text.js?v=d758743e1467481e";
-import { initNavigation } from "./navigation.js?v=d758743e1467481e";
-import { initCopy } from "./copy.js?v=d758743e1467481e";
-import { initViewer } from "./viewer.js?v=d758743e1467481e";
-import { initNotebook } from "./notes.js?v=d758743e1467481e";
+import { initShared, enhance } from "./shared.js?v=6b60706dc99a5d0b";
+import { fragmentId, takeJump } from "./storage.js?v=6b60706dc99a5d0b";
+import { createPosition } from "./position.js?v=6b60706dc99a5d0b";
+import { textMap } from "./text.js?v=6b60706dc99a5d0b";
+import { initNavigation } from "./navigation.js?v=6b60706dc99a5d0b";
+import { initCopy } from "./copy.js?v=6b60706dc99a5d0b";
+import { initViewer } from "./viewer.js?v=6b60706dc99a5d0b";
+import { initNotebook } from "./notes.js?v=6b60706dc99a5d0b";
+import { initExcerptTools } from "./excerpt.js?v=6b60706dc99a5d0b";
 
 const article = document.querySelector(".prose");
 const info = JSON.parse(document.getElementById("page-data").textContent);
 if (info.external) {
-  const { loadCompanion } = await import("./companion.js?v=d758743e1467481e");
+  const { loadCompanion } = await import("./companion.js?v=6b60706dc99a5d0b");
   if (await loadCompanion(article, info)) initialize();
 } else initialize();
 
@@ -26,6 +27,7 @@ function initialize() {
   const reader = { info, article, baseURL, position, map: textMap(article) };
   const search = navigation.attach(reader);
   const notebook = initNotebook(reader);
+  initExcerptTools(reader, notebook);
   article.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]:not([data-nav])');
     if (link && !event.defaultPrevented && !link.classList.contains("footnote-backref"))

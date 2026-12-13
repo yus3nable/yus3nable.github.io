@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { exportMarkdown, mergeBackup, validNote } from "../src/notes.js";
+import {
+  annotationGroups,
+  exportMarkdown,
+  mergeBackup,
+  validNote,
+  withoutHighlight,
+} from "../src/notes.js";
+import { matchingAnnotation } from "../src/excerpt.js";
 import { fragmentId, jumpURL, takeJump } from "../src/storage.js";
 
 const item = { id: "a", title: "原书", url: "https://example.test/read/a/" };
@@ -79,4 +86,33 @@ test("新标签页无需会话存储，读取后清除临时片段，笔记内�
   assert.equal(takeJump(base, state), null);
   assert.equal(takeJump(new URL(base.href + "~rr~note=../foo"), state), null);
   assert.equal(fragmentId(new URL("https://example.test/#%xy")), "");
+});
+test("取消同一处重复划线，保留笔记、标签、书签和别处相同文字", () => {
+  const saved = { ...note, quote: "重复", from: 3, before: "重复 ", after: "" };
+  const line = { ...saved, kind: "highlight", uid: "line", text: "", label: "" };
+  const other = { ...line, uid: "other", from: 0, before: "", after: " 重复" };
+  const bookmark = { ...note, kind: "bookmark", uid: "saved" };
+  const entries = [other, saved, line, { ...line, uid: "copy" }, bookmark];
+  const groups = annotationGroups("重复 重复", entries);
+  assert.equal(groups.length, 2);
+  const target = matchingAnnotation(groups, { from: 4, quote: "复" });
+  assert.equal(target.entries.length, 3);
+  assert.equal(matchingAnnotation(groups, { from: 2, quote: " " }), null);
+  assert.equal(matchingAnnotation(groups, { from: 0, quote: "重复 重复" }), null);
+  const remaining = withoutHighlight(entries, target.entries, 2000);
+  assert.deepEqual(remaining, [other, { ...saved, unmarked: true, updated: 2000 }, bookmark]);
+  assert.equal(annotationGroups("重复 重复", remaining).length, 1);
+  const imported = mergeBackup([], backup(remaining), [item]);
+  assert.deepEqual(imported.notes, remaining);
+  assert.deepEqual(mergeBackup([saved], backup(remaining), [item]).notes[0], remaining[1]);
+  assert.ok(exportMarkdown(remaining, [item]).includes("测试笔记"));
+});
+
+test("独立划线移除后不留下空记录，同位置的标签不会丢失", () => {
+  const line = { ...note, quote: "原文", from: 2, before: "", after: "", kind: "highlight", text: "" };
+  assert.deepEqual(withoutHighlight([{ ...line, label: "" }], [line]), []);
+  const [kept] = withoutHighlight([line], [line]);
+  assert.equal(kept.label, "值得复习");
+  assert.equal(kept.kind, "note");
+  assert.ok(kept.unmarked && validNote(kept));
 });

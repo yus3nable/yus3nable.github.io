@@ -15,6 +15,7 @@ export function validNote(record) {
     Object.hasOwn(kinds, record.kind) &&
     labels.includes(record.label) &&
     stringWithin(record.text, 12000) &&
+    (record.unmarked == null || typeof record.unmarked === "boolean") &&
     (!record.quote ||
       (stringWithin(record.quote, 20000) &&
         Number.isSafeInteger(record.from) &&
@@ -57,8 +58,11 @@ export function mergeBackup(existing, backup, items) {
           ["id", "route", "kind", "anchor", "text", "quote", "label", "from"].every(
             (k) => old[k] === note[k],
           )
-        )
+        ) {
+          if (note.updated > old.updated && !!note.unmarked !== !!old.unmarked)
+            all.set(uid, { ...note, uid });
           break;
+        }
         uid = `${note.uid.slice(0, 100)}-${note.updated}-${++suffix}`;
       }
       if (!all.has(uid)) {
@@ -69,6 +73,29 @@ export function mergeBackup(existing, backup, items) {
   }
   const positions = backup.progress.filter((entry) => known.has(entry.id));
   return { notes: [...all.values()], positions, added, skipped };
+}
+
+// A standalone line and one or more notes can all paint the same passage.
+export function annotationGroups(text, entries) {
+  const groups = new Map();
+  for (const entry of entries) {
+    if (!entry.quote || entry.unmarked || entry.kind === "bookmark") continue;
+    const span = locateQuote(text, entry);
+    if (!span) continue;
+    const key = span.from + ":" + span.to;
+    if (!groups.has(key)) groups.set(key, { ...span, entries: [] });
+    groups.get(key).entries.push(entry);
+  }
+  return [...groups.values()].sort((a, b) => a.to - a.from - (b.to - b.from));
+}
+
+export function withoutHighlight(all, entries, updated = Date.now()) {
+  const ids = new Set(entries.map((entry) => entry.uid));
+  return all.flatMap((entry) => {
+    if (!ids.has(entry.uid)) return [entry];
+    if (entry.kind === "highlight" && !entry.text && !entry.label) return [];
+    return [{ ...entry, kind: "note", unmarked: true, updated }];
+  });
 }
 
 function markdownEscape(value) {
@@ -135,7 +162,7 @@ export function initNotebook(reader = null) {
   const info = reader?.info;
   let items = [],
     draft,
-    currentSelection;
+    annotations = [];
   const onPage = (note) => info && note.id === info.id && note.route === info.route;
   let bookmarks = [];
   const currentBookmark = () => {
@@ -159,12 +186,9 @@ export function initNotebook(reader = null) {
     if (!reader) return;
     const entries = notes().filter(onPage);
     bookmarks = entries.filter((n) => n.kind === "bookmark");
-    const ranges = entries
-      .filter((n) => n.quote)
-      .map((n) => locateQuote(reader.map.text, n))
-      .filter(Boolean);
-    if (ranges.length || reader.hasHighlights) reader.map.highlight("annotation", ranges);
-    reader.hasHighlights = ranges.length > 0;
+    const hadMarks = annotations.length > 0;
+    annotations = entries.some((entry) => entry.quote) ? annotationGroups(reader.map.text, entries) : [];
+    if (annotations.length || hadMarks) reader.map.highlight("annotation", annotations);
     setBookmarkState();
   }
   function setBookmarkState() {
@@ -196,6 +220,10 @@ export function initNotebook(reader = null) {
       "已移除" + kinds[entry.kind],
     );
   }
+  function unmark(entries) {
+    const kept = entries.some((entry) => entry.kind === "note" || entry.text || entry.label);
+    save(withoutHighlight(notes(), entries), kept ? "已取消划线，笔记已保留" : "已取消划线");
+  }
   function openEditor(entry) {
     draft = entry;
     text.value = entry.text;
@@ -218,12 +246,13 @@ export function initNotebook(reader = null) {
   editor.querySelector("form").addEventListener("submit", (event) => {
     event.preventDefault();
     const value = text.value.trim();
-    if (!value && !draft.quote && draft.kind !== "bookmark") {
+    if (!value && draft.kind !== "bookmark" && (!draft.quote || (draft.unmarked && !label.value))) {
       editor.querySelector(".edit-status").textContent = "写下想法后再保存。";
       return;
     }
     editor.close();
-    const kind = draft.kind === "bookmark" ? "bookmark" : value ? "note" : "highlight";
+    let kind = draft.kind;
+    if (kind !== "bookmark") kind = value || draft.unmarked ? "note" : "highlight";
     put({ ...draft, label: label.value, text: value, kind }, "笔记已保存");
     draft = null;
   });
@@ -287,10 +316,29 @@ export function initNotebook(reader = null) {
       card.append(
         body,
         button("编辑", () => openEditor(entry)),
-        button("移除", () => {
-          if (window.confirm("移除这条" + kinds[entry.kind] + "？")) remove(entry);
-        }),
       );
+      if (entry.quote && !entry.unmarked && entry.kind !== "bookmark") {
+        card.append(
+          button("取消划线", () => {
+            const samePassage = notes().filter(
+              (n) =>
+                n.kind !== "bookmark" &&
+                n.id === entry.id &&
+                n.route === entry.route &&
+                n.from === entry.from &&
+                n.quote === entry.quote &&
+                !n.unmarked,
+            );
+            unmark(samePassage);
+          }),
+        );
+      }
+      if (entry.kind !== "highlight" || entry.label || entry.text)
+        card.append(
+          button("移除", () => {
+            if (window.confirm("移除这条" + kinds[entry.kind] + "？")) remove(entry);
+          }),
+        );
       list.append(card);
     }
   }
@@ -357,7 +405,6 @@ export function initNotebook(reader = null) {
     }
   });
   if (!reader) return;
-  const tools = document.querySelector("#excerpt-tools");
   function create(kind, selection) {
     const spot = reader.position.snapshot();
     const record = { ...spot, kind, uid: uid(), text: "", label: "" };
@@ -379,54 +426,11 @@ export function initNotebook(reader = null) {
       else if (!existing.text || window.confirm("移除此书签及其笔记？")) remove(existing);
     });
   });
-  panel.querySelector("#write-note").onclick = () => openEditor(create("note", currentSelection));
-  function useSelection(kind) {
-    if (!currentSelection) return;
-    if (currentSelection.quote.length > 20000) {
-      notice("选中的文字超过两万字，请缩短选区。");
-      return;
-    }
-    const entry = create(kind, currentSelection);
-    window.getSelection().removeAllRanges();
-    tools.hidden = true;
-    if (kind === "highlight") put(entry, "已划线");
-    else openEditor(entry);
-  }
-  tools.addEventListener("pointerdown", (event) => event.preventDefault());
-  document.querySelector("#highlight-text").onclick = () => useSelection("highlight");
-  document.querySelector("#annotate-text").onclick = () => useSelection("note");
-  let selectionTimer, scrollTimer;
-  function showTools() {
-    if (document.querySelector("dialog[open]")) {
-      tools.hidden = true;
-      return;
-    }
-    currentSelection = window.getSelection()?.isCollapsed ? null : reader.map.selected();
-    tools.hidden = !currentSelection;
-    if (!currentSelection) return;
-    const rect = currentSelection.rect;
-    tools.style.left =
-      Math.max(
-        10,
-        Math.min(
-          innerWidth - tools.offsetWidth - 10,
-          rect.left + rect.width / 2 - tools.offsetWidth / 2,
-        ),
-      ) + "px";
-    const y = rect.top > 130 ? rect.top - tools.offsetHeight - 10 : rect.bottom + 10;
-    tools.style.top = clampTop(y, tools.offsetHeight) + "px";
-  }
-  function clampTop(y, h) {
-    return Math.min(innerHeight - h - 74, Math.max(y, 8));
-  }
-  document.addEventListener("selectionchange", () => {
-    clearTimeout(selectionTimer);
-    selectionTimer = setTimeout(showTools, 110);
-  });
+  panel.querySelector("#write-note").onclick = () => openEditor(create("note", reader.map.selected()));
+  let scrollTimer;
   window.addEventListener(
     "scroll",
     () => {
-      if (!tools.hidden) tools.hidden = true;
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(setBookmarkState, 140);
     },
@@ -434,6 +438,16 @@ export function initNotebook(reader = null) {
   );
   paintNotes();
   return {
+    get annotations() {
+      return annotations;
+    },
+    highlight(selection) {
+      put(create("highlight", selection), "已划线");
+    },
+    unmark,
+    annotate(selection, existing) {
+      openEditor(existing || create("note", selection));
+    },
     go(uid) {
       const note = notes().find((n) => n.uid === uid && onPage(n));
       if (!note) return false;

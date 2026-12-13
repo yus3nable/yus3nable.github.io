@@ -1,7 +1,7 @@
-import { enhance, element, initShared, isTyping, siteRoot } from "./shared.js?v=d758743e1467481e";
-import { entryURL, local, migrateHistory, progress, readerURL } from "./storage.js?v=d758743e1467481e";
-import { bindQuery, resultLink, resultList, searchLibrary, selectSources } from "./search.js?v=d758743e1467481e";
-import { initNotebook } from "./notes.js?v=d758743e1467481e";
+import { enhance, element, initShared, isTyping, siteRoot } from "./shared.js?v=6b60706dc99a5d0b";
+import { entryURL, local, migrateHistory, progress, readerURL } from "./storage.js?v=6b60706dc99a5d0b";
+import { bindQuery, resultLink, resultList, searchLibrary, selectSources } from "./search.js?v=6b60706dc99a5d0b";
+import { initNotebook } from "./notes.js?v=6b60706dc99a5d0b";
 
 const byId = (id) => document.getElementById(id);
 const libraryData = byId("library-data");

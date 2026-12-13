@@ -470,7 +470,15 @@ mark[data-reader-mark="active-match"] {
   background: var(--ink);
   color: var(--paper);
 }
-#excerpt-tools button:hover {
+#excerpt-tools button {
+  min-height: 44px;
+  white-space: nowrap;
+}
+#excerpt-tools button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
+#excerpt-tools button:is(:hover, :active) {
   background: var(--muted);
 }
 

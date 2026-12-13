@@ -6,6 +6,7 @@ import { initNavigation } from "./navigation.js";
 import { initCopy } from "./copy.js";
 import { initViewer } from "./viewer.js";
 import { initNotebook } from "./notes.js";
+import { initExcerptTools } from "./excerpt.js";
 
 const article = document.querySelector(".prose");
 const info = JSON.parse(document.getElementById("page-data").textContent);
@@ -26,6 +27,7 @@ function initialize() {
   const reader = { info, article, baseURL, position, map: textMap(article) };
   const search = navigation.attach(reader);
   const notebook = initNotebook(reader);
+  initExcerptTools(reader, notebook);
   article.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]:not([data-nav])');
     if (link && !event.defaultPrevented && !link.classList.contains("footnote-backref"))

@@ -16,19 +16,19 @@
   "external_sources": {
     "nju-os-reading": {
       "url": "https://yus3nable.github.io/nju-os-reading/assets/search.json",
-      "snapshot_at": "2026-12-12T17:09:22+00:00",
+      "snapshot_at": "2026-12-13T03:50:53+00:00",
       "digest": "7a5c365a3bff596f",
       "rows": 942
     },
     "ostep-zh-markdown": {
       "url": "https://yus3nable.github.io/ostep-zh-markdown/search/search_index.json",
-      "snapshot_at": "2026-12-12T17:09:24+00:00",
+      "snapshot_at": "2026-12-13T03:50:55+00:00",
       "digest": "2cc19e5413b5b70d",
       "rows": 591
     },
     "programmer-self-cultivation-reading": {
       "url": "https://yus3nable.github.io/programmer-self-cultivation-reading/search/search_index.json",
-      "snapshot_at": "2026-12-12T17:09:26+00:00",
+      "snapshot_at": "2026-12-13T03:50:56+00:00",
       "digest": "db9a9af4a65160f4",
       "rows": 315
     }
