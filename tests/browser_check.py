@@ -132,6 +132,29 @@ class BrowserChecks(unittest.TestCase):
             document.querySelector(".document-result") && !document.querySelector(".document-result").hidden;
         }""")
 
+    def test_article_series(self):
+        self.open('/')
+        p = self.page
+        p.click('[data-filter="Anthropic"]')
+        series = p.locator('[data-id="anthropic-fde-notes"] .series')
+        expect(series.locator('summary')).to_have_text('FDE · 5 篇')
+        expect(series.locator('a')).to_have_count(5)
+        expect(series.locator('a').first).to_be_visible()
+        for width in (1366, 390, 320):
+            p.set_viewport_size({'width': width, 'height': 844})
+            self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        p.reload()
+        series.locator('a').nth(2).click()
+        expect(p.locator('article')).to_have_attribute('data-page-id', '03')
+        expect(p.locator('article img')).to_have_count(8)
+        p.click('a[rel="next"]')
+        expect(p.locator('article')).to_have_attribute('data-page-id', '04')
+        self.open('/?category=Anthropic')
+        self.find('黄金数据集')
+        self.assertIn('Anthropic', p.locator('#results-list a').first.inner_text())
+        p.click('[data-filter="全部"]')
+        self.assertNotIn('category=', p.url)
+
     def test_search_and_exact_jump(self):
         self.open('/')
         p = self.page

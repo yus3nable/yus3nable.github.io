@@ -149,6 +149,52 @@
     ]
   },
   {
+    "id": "anthropic-fde-notes",
+    "title": "Anthropic FDE 一线笔记",
+    "subtitle": "Notes from the Field",
+    "kind": "文章",
+    "category": "Anthropic",
+    "subcategory": "FDE",
+    "detail": "Anthropic · {lessons} 篇",
+    "description": "从筛选业务场景到上线维护，Anthropic 一线工程师讲解 Agent 的基础设施、持续运行、子 Agent 分工与旧系统改造。",
+    "topics": [
+      "FDE",
+      "AI",
+      "Agent",
+      "企业应用",
+      "代码现代化"
+    ],
+    "url": "https://yus3nable.github.io/read/anthropic-fde-notes/",
+    "searchPath": "search.json",
+    "updated": "2026-12-21",
+    "cover": "anthropic-fde-notes.svg",
+    "source_keys": [
+      "https://claude.com/resources/collections/notes-from-the-field",
+      "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "https://claude.com/resources/articles/building-always-on-agents",
+      "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects"
+    ],
+    "coverStyle": {
+      "paper": "#ac5439",
+      "ink": "#fff6e7",
+      "lines": [
+        "FDE",
+        "一线笔记"
+      ],
+      "caption": "ANTHROPIC",
+      "footer": "NOTES FROM THE FIELD",
+      "motif": "tree"
+    },
+    "aliases": [
+      "Anthropic",
+      "FDE",
+      "一线笔记",
+      "Forward Deployed Engineering"
+    ]
+  },
+  {
     "id": "bv1lsht6feaq",
     "title": "一个月 2500 个 PR 的 AI 工作流",
     "subtitle": "Lauren Tan 访谈",

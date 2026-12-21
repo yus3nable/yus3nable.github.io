@@ -1,4 +1,4 @@
-import { notice } from "./shared.js?v=64f78769065f93a1";
+import { notice } from "./shared.js?v=ade99d7ea2cb4d28";
 
 // Mobile selection handles often stop a few characters short of the saved range.
 export function matchingAnnotation(annotations, { from, quote }) {

@@ -1,8 +1,8 @@
-import { element, loadJSON, showDialog, isTyping, notice } from "./shared.js?v=64f78769065f93a1";
-import { fragmentId, readerURL, samePage } from "./storage.js?v=64f78769065f93a1";
-import { lastBefore } from "./position.js?v=64f78769065f93a1";
-import { bindQuery, rankRows, resultLink, resultList, sortMatches } from "./search.js?v=64f78769065f93a1";
-import { findOccurrences, wordIndex } from "./text.js?v=64f78769065f93a1";
+import { element, loadJSON, showDialog, isTyping, notice } from "./shared.js?v=ade99d7ea2cb4d28";
+import { fragmentId, readerURL, samePage } from "./storage.js?v=ade99d7ea2cb4d28";
+import { lastBefore } from "./position.js?v=ade99d7ea2cb4d28";
+import { bindQuery, rankRows, resultLink, resultList, sortMatches } from "./search.js?v=ade99d7ea2cb4d28";
+import { findOccurrences, wordIndex } from "./text.js?v=ade99d7ea2cb4d28";
 
 function chapterLinks(headings, base) {
   const list = element("ul", null, "chapter-sections");

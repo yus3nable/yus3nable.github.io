@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>什么时候该把子 Agent 合回主循环 · 阅读室</title>
+  <link rel="canonical" href="https://yus3nable.github.io/read/anthropic-fde-notes/pages/04.html">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#faf9f5">
+  <script src="../../../assets/theme.js?v=ade99d7ea2cb4d28"></script>
+  <link rel="stylesheet" href="../../../assets/theme.css?v=ade99d7ea2cb4d28">
+  <link rel="stylesheet" href="../../../assets/reader.css?v=ade99d7ea2cb4d28">
+  <link rel="stylesheet" href="../../../assets/section-copy.css?v=ade99d7ea2cb4d28">
+  <link rel="modulepreload" href="../../../assets/search.js?v=ade99d7ea2cb4d28">
+  <script type="module" src="../../../assets/reader.js?v=ade99d7ea2cb4d28"></script>
+</head>
+<body class="reader">
+  <a class="skip-link" tabindex="0" href="#main">跳到正文</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+  <symbol id="notepad" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-2v18m3-13h5m-5 4h4"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="compact" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></symbol>
+  <symbol id="expanded" viewBox="0 0 24 24"><path d="M3 4h5v6H3zM3 14h5v6H3zM12 5h9m-9 4h6m-6 6h9m-9 4h6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="../../../" aria-label="返回阅读室"><svg aria-hidden="true"><use href="#book"/></svg><span>阅读室</span></a>
+      <span class="book-name">Anthropic FDE 一线笔记</span>
+      <div class="find-bar" role="group" aria-label="页内查找" hidden>
+        <span class="find-count" role="status"></span>
+        <button type="button" data-find="-1" aria-label="上一个匹配"><svg aria-hidden="true"><use href="#up"/></svg></button>
+        <button type="button" data-find="1" aria-label="下一个匹配"><svg aria-hidden="true"><use href="#down"/></svg></button>
+        <button type="button" data-find="close" aria-label="结束查找">×</button>
+      </div>
+      <div class="reading-controls">
+        <button class="icon-btn desktop-bookmark" type="button" data-bookmark data-enhance aria-label="添加书签" aria-pressed="false" title="添加书签" hidden>
+          <svg aria-hidden="true"><use href="#saved"/></svg>
+        </button>
+        <div class="tools" data-enhance hidden>
+  <button class="icon-btn notes-toggle" type="button" aria-label="书签和笔记" title="书签和笔记" data-open="notebook">
+    <svg aria-hidden="true"><use href="#notepad"/></svg>
+  </button>
+  <button class="font-toggle" type="button" aria-haspopup="dialog" aria-controls="font-menu" aria-label="阅读设置" title="阅读设置" data-open="font-menu">Aa</button>
+  <button class="icon-btn theme-toggle" type="button" aria-label="切换到夜间模式" title="切换到夜间模式" aria-pressed="false">
+    <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+    <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+  </button>
+</div>
+
+      </div>
+    </div>
+  </header>
+  <div class="read-progress" aria-hidden="true"><div></div></div>
+  <div class="layout">
+    <aside>
+      <nav id="reader-nav" aria-label="阅读目录" tabindex="-1">
+        <div class="search-box" data-enhance hidden>
+          <div class="search-input">
+            <svg aria-hidden="true"><use href="#magnifier"/></svg>
+            <input type="search" maxlength="512" class="search" aria-label="搜索正文" placeholder="搜索正文" autocomplete="off" data-index="../search.json?v=d461cb2eb275113d" data-prefix="../">
+          </div>
+          <div class="search-content" hidden>
+            <div class="segments scope-switch" role="group" aria-label="阅读搜索范围">
+              <button type="button" data-scope="book" aria-pressed="true">全部文章</button>
+              <button type="button" data-scope="chapter" aria-pressed="false">本篇</button>
+            </div>
+            <p role="status" class="search-status"></p>
+            <div class="search-results"></div>
+            <button class="more show-more" type="button" hidden>查看更多结果</button>
+            <button class="more retry" type="button" hidden>重试</button>
+          </div>
+        </div>
+        <details class="course-outline"><summary>全部文章</summary><ol><li><div class="chapter-row" data-page="01"><a href="../index.html">我们怎样把一个想法做成真正上线的 AI Agent</a><button hidden type="button" class="chapter-toggle" data-chapter="01" aria-label="我们怎样把一个想法做成真正上线的 AI Agent的小节" aria-controls="rr-sections-0" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-0" hidden></div></li><li><div class="chapter-row" data-page="02"><a href="02.html">别让基础设施拖慢 Agent 开发</a><button hidden type="button" class="chapter-toggle" data-chapter="02" aria-label="别让基础设施拖慢 Agent 开发的小节" aria-controls="rr-sections-1" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-1" hidden></div></li><li><div class="chapter-row" data-page="03"><a href="03.html">怎样让 Agent 持续运行</a><button hidden type="button" class="chapter-toggle" data-chapter="03" aria-label="怎样让 Agent 持续运行的小节" aria-controls="rr-sections-2" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-2" hidden></div></li><li><div class="chapter-row" data-page="04"><a href="04.html" aria-current="page">什么时候该把子 Agent 合回主循环</a><button hidden type="button" class="chapter-toggle" data-chapter="04" aria-label="什么时候该把子 Agent 合回主循环的小节" aria-controls="rr-sections-3" aria-expanded="true"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-3"><ul class="chapter-sections"><li><a href="#s-106f5def086f9372" data-section-id="s-106f5def086f9372">大型组织做统一入口，容易遇到哪些问题</a></li><li><a href="#s-d4d950d4216efc85" data-section-id="s-d4d950d4216efc85">把上下文留在一起，需要什么再加载什么</a><ul><li><a href="#s-915d44e05fd2c0b7" data-section-id="s-915d44e05fd2c0b7">需要分工时，按上下文划分</a></li></ul></li><li><a href="#agent_1" data-section-id="agent_1">怎样逐步把子 Agent 合回去</a><ul><li><a href="#s-4a2d78192b1274f2" data-section-id="s-4a2d78192b1274f2">合并之前，先测用户的任务能不能完成</a></li><li><a href="#s-0b353d6c4f94d718" data-section-id="s-0b353d6c4f94d718">先找出共用大量信息的专家</a></li><li><a href="#agent_2" data-section-id="agent_2">仍然需要独立运行的，让主 Agent 把它当作工具调用</a></li><li><a href="#agent_3" data-section-id="agent_3">一次只替换一个子 Agent</a></li></ul></li><li><a href="#agent_4" data-section-id="agent_4">多个团队怎样一起维护同一个 Agent</a><ul><li><a href="#s-7c5d7232b7f3ba70" data-section-id="s-7c5d7232b7f3ba70">需要采取行动、读取实时数据或返回固定格式时，用工具</a></li><li><a href="#s-6f0b03b27f05135d" data-section-id="s-6f0b03b27f05135d">需要知道一个团队怎样做事时，用技能</a></li><li><a href="#s-9023e8cd02689971" data-section-id="s-9023e8cd02689971">只在偶尔需要查阅时，用知识库</a></li></ul></li><li><a href="#s-5f850b1d9668ece3" data-section-id="s-5f850b1d9668ece3">帮助团队做迁移的工具</a></li></ul></div></li><li><div class="chapter-row" data-page="05"><a href="05.html">用 AI 改造旧系统，动手前要准备什么</a><button hidden type="button" class="chapter-toggle" data-chapter="05" aria-label="用 AI 改造旧系统，动手前要准备什么的小节" aria-controls="rr-sections-4" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-4" hidden></div></li></ol></details>
+      </nav>
+    </aside>
+    <main tabindex="-1" id="main">
+      <article class="prose" data-material-id="anthropic-fde-notes" data-page-id="04"><h1 id="agent">什么时候该把子 Agent 合回主循环</h1>
+<p><a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">英文原文 · Building agents: When to fold subagents into your main agent loop</a></p>
+<p>原作者 Diane Sarkis · 2026-10-22 · 第一人称中文重述</p>
+<p>我们在 Claude Platform 上做过不少使用子 Agent 的系统，<a href="https://www.anthropic.com/engineering/multi-agent-research-system">多 Agent 研究系统</a>就是其中一个。子 Agent 各自有自己的上下文窗口、工具和指令，由<a href="https://claude.com/resources/articles/multi-agent-coordination-patterns">协调者安排工作</a>。需要独立验证、并行处理任务，或者给不同部分分别设置权限时，这种设计很有用。</p>
+<p>不过，最近应用 AI 团队在一些企业项目里发现，把负责分派任务、制订计划和处理特定业务的子 Agent 合回主循环，效果反而更好。</p>
+<p>我们在<a href="https://claude.com/resources/articles/the-anatomy-of-effective-commerce-agents#:~:text=In%20our%20comparisons%20across%20several%20enterprise%20deployments,latency%20per%20task">几个企业部署项目中</a>比较过三种方案。一种把所有要求都写进同一段提示词，一种拆给多个子 Agent，还有一种让<a href="https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work">一个 Agent 按需使用技能</a>。第三种方案的质量经常好于前两种，完成一次任务的成本和等待时间也往往更低。</p>
+<p>有家公司给客户用的 Agent 里有十来个专门分工的子 Agent。要让它们都以符合公司品牌的方式和客户交流，团队很费心。几层调用增加的等待时间，也影响了客户体验。</p>
+<p>我们还经常看到这样的设计。先判断用户意图，再走一条固定的多步推理流程，把用户分群，为各群体设计不同的推荐分支，最后在上面再加一个多 Agent 协调器。</p>
+<p>看完具体需求，我们给出的反馈常常是，今天的模型已经能自己处理其中不少工作。一份清楚的系统提示词、四五个功能简单的数据工具，加上严格的输出限制，就可能覆盖大部分需求。</p>
+<p><a href="../assets/04-01.gif" class="image-link"><img alt="图 1　分派器和多个专门分工的子 Agent 怎样协作" src="../assets/04-01.gif" width="2024" height="884" decoding="async"></a></p>
+<p class="illustration-caption">图 1　分派器和多个专门分工的子 Agent 怎样协作</p>
+<p>有几种情况，我们仍然会认真考虑保留子 Agent。</p>
+<ul>
+<li>已经测到，同一个 Agent 的上下文越来越长，任务表现也随之下降。</li>
+<li>有多项工作需要并行处理，各自都适合从全新的上下文开始，做完就可以丢掉那部分上下文。</li>
+<li>单个 Agent 很难选对工具，或者系统提示词里出现了相互冲突的要求。</li>
+</ul>
+<p>我们在企业里更常看到的却是，每个团队、每类问题各配一个子 Agent。最后，系统架构长得和公司的组织架构图差不多。康威定律在这里又出现了。</p>
+<p>如果你已经在 Claude Platform 上使用多个子 Agent，我们准备了一套<a href="https://github.com/anthropics/single-agent-loop-kit">迁移工具</a>。它会带你识别现有设计、评估其他做法、验证哪种更合适。里面有一个模拟系统，可以先试一次，再用到自己的 Agent 上。</p>
+<h2 id="s-106f5def086f9372">大型组织做统一入口，容易遇到哪些问题</h2>
+<p>企业常常想把好几种产品和服务放进同一个客户入口。各项能力分属不同团队，最容易开始的办法，就是让每个团队先做自己的 Agent，最后由平台团队加一个总协调器。也有团队让主 Agent 把其他 Agent 当作 MCP 工具来调用。</p>
+<p>起初，分工看起来很清楚。真正把这些部分连起来，麻烦就出现了。</p>
+<p><strong>每次转交，都得决定把哪些信息带过去。</strong> 不同 Agent 来回传递上下文，细节很容易丢失。</p>
+<p><strong>子 Agent 很快越积越多。</strong> 每个团队都能交付自己的版本，最后可能有几百个职责重叠的 Agent，缺少统一标准，也说不清谁对整体负责。</p>
+<p><strong>公共提示词越来越难维护。</strong> 每个团队都往里面加一句，最后规则互相打架，面对用户说话的口吻也不一致。</p>
+<p><strong>各团队的评估都很局部。</strong> 每个人围绕自己的子任务出题，却没人审核和维护整套评估。管理层看到的分数很难反映整个任务完成得怎么样。</p>
+<p><strong>用户得等更久。</strong> 有位客户把自己的多 Agent 执行框架和单 Agent 循环放在一起测，后者的运行速度大约是前者的两倍。</p>
+<h2 id="s-d4d950d4216efc85">把上下文留在一起，需要什么再加载什么</h2>
+<p>不同团队各自维护专家能力，用协调器调度子 Agent 是合理的选择。还有一种经常更有效的办法。业务知识通过技能按需加载，工具则用到时再搜索、加载。Agent 起初只看见简短说明，等需要用到某一项，才读入完整内容。这种做法叫渐进式披露。</p>
+<p>为什么值得试？我们主要看到了三个变化。</p>
+<p>首先，长时间运行的 Agent 经常要把前后几项工作中发现的事实联系起来。让它看到之前每一步的结果，它能利用的信息就比几份子 Agent 的摘要丰富。<a href="https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them">上下文窗口少了，转交时丢掉的细节也少了。</a></p>
+<p>其次，能完成很多种工作，并不意味着一开始就得加载全部规程。技能和工具可以按需提供，原先迫使我们拆分子 Agent 的上下文压力也就小了。我们曾针对能力更强的模型，把 <a href="https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/">Claude Code 的系统提示词缩短了 80% 以上</a>。其中一部分精简就来自按需加载技能和工具。</p>
+<p>最后，模型自己能承担的工作多了。从 Opus 4.5 开始，模型在同一个循环中能处理的事情已经超过许多团队的预期。到了 Opus 5.5 和 Fable 5.1，思考功能无法关闭。较新的模型越来越会在工作过程中说明进展、检查结果，执行框架里一些原来专门负责这些事情的环节也就显得多余了。</p>
+<p>模型每进步一次，我们都有机会把更多决定交还给它。简单的主循环也更容易换用下一代模型。在我们帮客户做过的迁移中，限制新模型发挥的往往正是原来那套固定的多 Agent 结构。</p>
+<p>这对设计也有要求。系统提示词得有人认真维护，技能和工具的描述要让模型在恰当的时机选中它们，上下文窗口、记忆和笔记各自怎么用，也得安排好。我们建议由一个规模较小的中央团队负责系统提示词和端到端质量，新工具和评估上线前都由他们审核。团队小一些，迭代和协调起来都更快。</p>
+<h3 id="s-915d44e05fd2c0b7">需要分工时，按上下文划分</h3>
+<p>如果决定保留多个 Agent，我们会从能满足要求的最简单组合开始，比如一个负责生成、一个负责验证，或由一个协调者调用几个子 Agent。</p>
+<p>划分时，我们最关心的是每份工作需要从其他地方知道多少，做完之后能不能只交回一份简洁的结果。几条可以独立推进的研究路径、接口清楚的不同组件、只根据输入输出做验证的任务，都比较适合拆开。</p>
+<p>单纯按问题类型拆分，子 Agent 可能得一遍遍把信息传给对方。每转述一次，细节就少一点。</p>
+<p><a href="../assets/04-02.png" class="image-link"><img alt="图 2　按问题类型拆分时，信息怎样在多个子 Agent 之间来回传递" src="../previews/41c504ca1aade6f9.webp" width="2024" height="980" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 2　按问题类型拆分时，信息怎样在多个子 Agent 之间来回传递</p>
+<h2 id="agent_1">怎样逐步把子 Agent 合回去</h2>
+<p>不少团队已经在生产环境里运行一套协调器和多个专家 Agent。我们先说清楚希望逐步试到什么样的设计。</p>
+<p>一个模型使用一个上下文窗口，按需要反复调用工具。执行框架保留<a href="https://platform.claude.com/docs/en/build-with-claude/task-budgets">轮数和费用上限</a>，控制哪些写操作必须先通过审批。</p>
+<p>第一轮，模型在当前上下文里写下计划。每一轮，它可以提出一批工具调用，执行框架并行处理，再把原始结果交还给同一个模型。模型根据结果决定继续查、向用户提问，还是直接作答。它既制订计划，也亲自执行，工作中途得到新信息就能改计划。</p>
+<p>模型作答，或者达到预算上限，这一轮循环就结束了。有需要时，还可以在回答后检查任务目标是否达成，或再做一次独立验证。</p>
+<p>原来分散在各处的职责，可以重新安排。</p>
+<ul>
+<li>每一步由模型根据已有结果决定，不必再写一段程序，逐条查规则来改写计划。</li>
+<li>先做什么、后做什么，特定业务通常怎么办，放进技能。</li>
+<li>校验、审批这些硬性限制由工具执行。对话中途临时需要的能力，例如查记忆，也做成工具。</li>
+<li>获取成本很低、几乎每次都需要的资料，可以继续由程序预先加载，比如确认几处提到的对象是否是同一个。组装请求、解析流式返回、在用户澄清后恢复执行等机械工作，也可以留在工具内部。</li>
+</ul>
+<p>许多团队希望 Agent 最终能理解用户比较高层的目标，代替用户完成工作。让它把前面了解到的情况都保留在同一个上下文里，对这件事很有帮助。</p>
+<h3 id="s-4a2d78192b1274f2">合并之前，先测用户的任务能不能完成</h3>
+<p>我们建议由中央团队维护一套共同的端到端评估，各业务团队在交付技能时再附上一套规模较小的专项评估。一开始，哪怕只有十个质量可靠的案例，也能着手比较。</p>
+<p>先按评分细则评价最后的回复，是个不错的起点。还保留协调器时，顺便检查它有没有选对专家。合并之后，换成检查 Agent 有没有加载正确的技能、调用合适的工具。随着评估完善，要逐渐把重点放在用户交代的任务最后到底完成了没有。比较不同架构时，这个结果最有分量。</p>
+<p>有些企业系统很难重放当时的操作，用户会怎么回应也不容易模拟。我们内部有一种做法，是给重要事件记下时间戳，以后就能按当时的顺序重放，专门测试某一段行为。</p>
+<h3 id="s-0b353d6c4f94d718">先找出共用大量信息的专家</h3>
+<p>不用一次就改完。可以先合并几个领域相近的 Agent，也可以把仍需独立工作的 Agent 包装成工具，或者把一整个子 Agent 的工作拆进技能和工具里。</p>
+<p><a href="../assets/04-03.gif" class="image-link"><img alt="图 3　逐步减少子 Agent 的三种做法" src="../assets/04-03.gif" width="2024" height="892" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 3　逐步减少子 Agent 的三种做法</p>
+<p>第一次合并前，先有一小套端到端评估。接着从使用频率高的子 Agent 看起，找出哪些最需要共用上下文。</p>
+<p>如果两位专家总是接着对方的结果往下做，经常读同一批资料，或者经常一起被调用，就值得<a href="https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them">试着合并</a>。比如，生产流量里有相当一部分都是先找第一位专家、紧接着找第二位，这两者之间的依赖已经很紧，可以先试着合成一个领域 Agent。</p>
+<h3 id="agent_2">仍然需要独立运行的，让主 Agent 把它当作工具调用</h3>
+<p>如果前面提到的几种情况确实存在，要保留子 Agent，可以由主 Agent 继续和用户交谈，需要时再调用专家。只有专家必须亲自和用户沟通，我们才建议把整段对话交过去。其余情形都可以继续尝试用主循环里的技能和工具完成。</p>
+<p>这个过渡办法不需要重写现有专家。可以给它们约好<a href="https://claude.com/resources/articles/structured-outputs-on-the-claude-developer-platform">统一的返回格式</a>，让主 Agent 根据实际数据复核结论，也减少最后综合答案时要读的内容。在进一步合并之前，还能先测出当前方案完成任务的水平，留作比较。</p>
+<p>有些问题会继续存在。各专家仍然有自己的提示词、上下文、负责团队和评估。每次交回来的摘要仍可能丢信息，每次调用内部仍然跑着另一个模型循环，增加等待时间。</p>
+<h3 id="agent_3">一次只替换一个子 Agent</h3>
+<p>把一个专家的提示词整理成技能，把它调用的 API 做成 MCP 工具。保留专家跑一轮，换成技能和工具再跑一轮，对比之后再决定留下哪一种。</p>
+<p><strong>除了看最后的分数，还要逐题看，哪些任务原来能做对，现在做错了，哪些恰好相反。</strong></p>
+<p>我们拿一个示例客服 Agent 做过测试。把其中一个子 Agent 合进另一个之后，延迟下降了，可原本能顺利完成的一段流程出了问题。主 Agent 手头有订单查询工具，查完订单就自己回答了，没再向配送专家询问送达日期。</p>
+<p>这个错误在两次运行中只出现了一次。每次改动前，都要让评估覆盖生产中实际连用的每一组 Agent，以及每一条绝不能违反的规则。每道题还要多跑几次。</p>
+<h2 id="agent_4">多个团队怎样一起维护同一个 Agent</h2>
+<p>原来由领域专家 Agent 携带的知识，可以分别放进 MCP 工具、技能和知识库。业务团队继续维护自己负责的技能和工具。小型中央团队管理公共指令和端到端质量，发布前审核新增技能、工具和评估。</p>
+<h3 id="s-7c5d7232b7f3ba70">需要采取行动、读取实时数据或返回固定格式时，用工具</h3>
+<p>迁移期间，工具也可以继续调用子 Agent。我们倾向于根据用户想完成的事组织工具。每个 API 都做一个工具，数量很快就会增加。按我们的观察，系统提示词里的工具定义超过大约 30 到 50 个，模型选择工具的表现往往就会下降。</p>
+<p>可以用<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">工具搜索</a>推迟加载完整定义。尽量减少硬性的前置条件，确实需要的交给工具自己检查。比如工具 Y 依赖工具 X 的输出，Y 可以先检查那份输出在不在，缺了就明确告诉模型下一步该怎么办。</p>
+<p>每个用户的权限也一样。工具检查当前用户可以看什么、做什么。无权访问，就返回模型能理解的拒绝理由。同一个主循环由此可以服务权限不同的用户，无须每种权限单独做一个 Agent。</p>
+<h3 id="s-6f0b03b27f05135d">需要知道一个团队怎样做事时，用技能</h3>
+<p>原来写在专家提示词里的步骤、规则、判断办法，都适合整理成技能。</p>
+<p>我们把维护责任交回编写技能的团队。每个团队指定负责人，保证各项技能写得清楚、职责有区别，并随附相应评估。Claude 也能帮忙编写、测试和精简其他技能。</p>
+<ul>
+<li><code>/skill-creator</code> 可以帮助写好新技能，也能审查旧技能，精简、去重和重组内容。</li>
+<li><code>/skill-doctor</code> 可以查看每项技能的使用成本和实际调用频率，找出可以移除的多余内容。</li>
+</ul>
+<h3 id="s-9023e8cd02689971">只在偶尔需要查阅时，用知识库</h3>
+<p>政策、指标定义、产品规格这类事实资料可以通过搜索或查询工具取得，也可以作为技能的参考文件保存。我们会让模型按需去取，<a href="https://claude.com/resources/articles/seeing-like-an-agent">避免由程序预先检索一批内容、直接塞进提示词</a>。</p>
+<h2 id="s-5f850b1d9668ece3">帮助团队做迁移的工具</h2>
+<p>我们发布了一组 <a href="https://code.claude.com/docs/en/commands">Claude API 技能</a>，并在<a href="https://github.com/anthropics/single-agent-loop-kit">迁移套件</a>里把它们串成一套带引导的流程。</p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>我们用它来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/claude-api build-eval</code></td>
+<td>给中央团队建立第一套端到端评估，或给业务团队的技能配上专项评估。</td>
+</tr>
+<tr>
+<td><code>/claude-api prompt-audit</code></td>
+<td>在提示词、技能和工具描述中找出为旧模型写下、如今可能让系统变慢或变僵硬的要求，列出建议改动前后的差异。业务负责人也可以单独审查自己维护的部分。</td>
+</tr>
+<tr>
+<td><code>/claude-api hillclimb</code></td>
+<td>围绕现有评估反复改进应用。合并一个子 Agent 后，可以继续调整技能和工具描述，看能否赶上或超过保留专家的版本，也可以改进系统提示词。</td>
+</tr>
+<tr>
+<td><code>/claude-api cost-optimize</code></td>
+<td>分析调用成本花在哪里，逐项尝试提示缓存、精简输入输出、调整推理投入或选择模型，比较成本和延迟。</td>
+</tr>
+</tbody>
+</table>
+<p>模型能力在变，我们对合适架构的判断也会跟着变。先用一小套端到端评估测出当前表现，一次只改一处。选一个子 Agent，试着把它改成技能和工具。合回主循环之后成绩反而下降，就保留这个子 Agent，再去看下一个。</p></article>
+      <nav class="page-nav" aria-label="章节翻页"><a rel="prev" href="03.html"><small>← 上一篇</small>怎样让 Agent 持续运行</a><a rel="next" href="05.html"><small>下一篇 →</small>用 AI 改造旧系统，动手前要准备什么</a></nav>
+    </main>
+  </div>
+  <div class="mobile-dock" data-enhance hidden>
+    <button type="button" data-nav="outline"><svg aria-hidden="true"><use href="#list"/></svg>目录</button>
+    <button type="button" data-nav="search"><svg aria-hidden="true"><use href="#magnifier"/></svg>搜索</button>
+    <button type="button" data-bookmark aria-pressed="false"><svg aria-hidden="true"><use href="#saved"/></svg>书签</button>
+    <button type="button" data-open="notebook"><svg aria-hidden="true"><use href="#notepad"/></svg>笔记</button>
+    <button type="button" data-open="font-menu"><span aria-hidden="true">Aa</span>设置</button>
+  </div>
+  <div class="quick-actions" data-enhance hidden>
+    <button type="button" id="back-to-reading" hidden>← 回到刚才</button>
+    <button type="button" data-nav="outline" class="focus-control" aria-label="目录"><svg aria-hidden="true"><use href="#list"/></svg></button>
+    <button type="button" data-open="font-menu" class="focus-control" aria-label="阅读设置">Aa</button>
+    <button type="button" id="exit-focus" hidden>退出专注</button>
+  </div>
+  <div id="excerpt-tools" role="group" aria-label="摘录操作" hidden>
+    <button type="button" id="highlight-text">划线</button>
+    <button type="button" id="annotate-text">写笔记</button>
+  </div>
+  <dialog id="nav-panel" class="panel" aria-labelledby="drawer-title" closedby="any">
+    <div class="panel-head"><h1 id="drawer-title">目录</h1><button type="button" data-close aria-label="关闭目录" autofocus>×</button></div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图" closedby="any">
+    <div class="viewer-controls">
+      <button type="button" data-zoom="-1" aria-label="缩小图片">−</button>
+      <button type="button" data-zoom="reset">适应屏幕</button>
+      <button type="button" data-zoom="1" aria-label="放大图片">＋</button>
+      <a id="image-video" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a id="image-source" target="_blank" rel="noopener">原图</a>
+      <button type="button" data-close aria-label="关闭大图" autofocus>×</button>
+    </div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="图片滚动区"><img alt=""></div>
+    <p class="viewer-caption"></p>
+  </dialog>
+  <script id="page-data" type="application/json">{"id":"anthropic-fde-notes","book":"Anthropic FDE 一线笔记","page":"04","title":"什么时候该把子 Agent 合回主循环","route":"pages/04.html","version":"5aefc03a252f3446","single":false,"outlineVersion":"072e4a577279cec2","kind":"文章"}</script>
+  <script class="section-copy-data" type="application/json">{"chunks":[{"id":"s-106f5def086f9372","level":2,"text":"## 大型组织做统一入口，容易遇到哪些问题\n\n企业常常想把好几种产品和服务放进同一个客户入口。各项能力分属不同团队，最容易开始的办法，就是让每个团队先做自己的 Agent，最后由平台团队加一个总协调器。也有团队让主 Agent 把其他 Agent 当作 MCP 工具来调用。\n\n起初，分工看起来很清楚。真正把这些部分连起来，麻烦就出现了。\n\n**每次转交，都得决定把哪些信息带过去。** 不同 Agent 来回传递上下文，细节很容易丢失。\n\n**子 Agent 很快越积越多。** 每个团队都能交付自己的版本，最后可能有几百个职责重叠的 Agent，缺少统一标准，也说不清谁对整体负责。\n\n**公共提示词越来越难维护。** 每个团队都往里面加一句，最后规则互相打架，面对用户说话的口吻也不一致。\n\n**各团队的评估都很局部。** 每个人围绕自己的子任务出题，却没人审核和维护整套评估。管理层看到的分数很难反映整个任务完成得怎么样。\n\n**用户得等更久。** 有位客户把自己的多 Agent 执行框架和单 Agent 循环放在一起测，后者的运行速度大约是前者的两倍。"},{"id":"s-d4d950d4216efc85","level":2,"text":"## 把上下文留在一起，需要什么再加载什么\n\n不同团队各自维护专家能力，用协调器调度子 Agent 是合理的选择。还有一种经常更有效的办法。业务知识通过技能按需加载，工具则用到时再搜索、加载。Agent 起初只看见简短说明，等需要用到某一项，才读入完整内容。这种做法叫渐进式披露。\n\n为什么值得试？我们主要看到了三个变化。\n\n首先，长时间运行的 Agent 经常要把前后几项工作中发现的事实联系起来。让它看到之前每一步的结果，它能利用的信息就比几份子 Agent 的摘要丰富。[上下文窗口少了，转交时丢掉的细节也少了。](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them)\n\n其次，能完成很多种工作，并不意味着一开始就得加载全部规程。技能和工具可以按需提供，原先迫使我们拆分子 Agent 的上下文压力也就小了。我们曾针对能力更强的模型，把 [Claude Code 的系统提示词缩短了 80% 以上](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)。其中一部分精简就来自按需加载技能和工具。\n\n最后，模型自己能承担的工作多了。从 Opus 4.5 开始，模型在同一个循环中能处理的事情已经超过许多团队的预期。到了 Opus 5.5 和 Fable 5.1，思考功能无法关闭。较新的模型越来越会在工作过程中说明进展、检查结果，执行框架里一些原来专门负责这些事情的环节也就显得多余了。\n\n模型每进步一次，我们都有机会把更多决定交还给它。简单的主循环也更容易换用下一代模型。在我们帮客户做过的迁移中，限制新模型发挥的往往正是原来那套固定的多 Agent 结构。\n\n这对设计也有要求。系统提示词得有人认真维护，技能和工具的描述要让模型在恰当的时机选中它们，上下文窗口、记忆和笔记各自怎么用，也得安排好。我们建议由一个规模较小的中央团队负责系统提示词和端到端质量，新工具和评估上线前都由他们审核。团队小一些，迭代和协调起来都更快。"},{"id":"s-915d44e05fd2c0b7","level":3,"text":"### 需要分工时，按上下文划分\n\n如果决定保留多个 Agent，我们会从能满足要求的最简单组合开始，比如一个负责生成、一个负责验证，或由一个协调者调用几个子 Agent。\n\n划分时，我们最关心的是每份工作需要从其他地方知道多少，做完之后能不能只交回一份简洁的结果。几条可以独立推进的研究路径、接口清楚的不同组件、只根据输入输出做验证的任务，都比较适合拆开。\n\n单纯按问题类型拆分，子 Agent 可能得一遍遍把信息传给对方。每转述一次，细节就少一点。\n\n![图 2　按问题类型拆分时，信息怎样在多个子 Agent 之间来回传递](https://yus3nable.github.io/read/anthropic-fde-notes/assets/04-02.png)\n\n图 2　按问题类型拆分时，信息怎样在多个子 Agent 之间来回传递"},{"id":"agent_1","level":2,"text":"## 怎样逐步把子 Agent 合回去\n\n不少团队已经在生产环境里运行一套协调器和多个专家 Agent。我们先说清楚希望逐步试到什么样的设计。\n\n一个模型使用一个上下文窗口，按需要反复调用工具。执行框架保留[轮数和费用上限](https://platform.claude.com/docs/en/build-with-claude/task-budgets)，控制哪些写操作必须先通过审批。\n\n第一轮，模型在当前上下文里写下计划。每一轮，它可以提出一批工具调用，执行框架并行处理，再把原始结果交还给同一个模型。模型根据结果决定继续查、向用户提问，还是直接作答。它既制订计划，也亲自执行，工作中途得到新信息就能改计划。\n\n模型作答，或者达到预算上限，这一轮循环就结束了。有需要时，还可以在回答后检查任务目标是否达成，或再做一次独立验证。\n\n原来分散在各处的职责，可以重新安排。\n\n- 每一步由模型根据已有结果决定，不必再写一段程序，逐条查规则来改写计划。\n- 先做什么、后做什么，特定业务通常怎么办，放进技能。\n- 校验、审批这些硬性限制由工具执行。对话中途临时需要的能力，例如查记忆，也做成工具。\n- 获取成本很低、几乎每次都需要的资料，可以继续由程序预先加载，比如确认几处提到的对象是否是同一个。组装请求、解析流式返回、在用户澄清后恢复执行等机械工作，也可以留在工具内部。\n\n许多团队希望 Agent 最终能理解用户比较高层的目标，代替用户完成工作。让它把前面了解到的情况都保留在同一个上下文里，对这件事很有帮助。"},{"id":"s-4a2d78192b1274f2","level":3,"text":"### 合并之前，先测用户的任务能不能完成\n\n我们建议由中央团队维护一套共同的端到端评估，各业务团队在交付技能时再附上一套规模较小的专项评估。一开始，哪怕只有十个质量可靠的案例，也能着手比较。\n\n先按评分细则评价最后的回复，是个不错的起点。还保留协调器时，顺便检查它有没有选对专家。合并之后，换成检查 Agent 有没有加载正确的技能、调用合适的工具。随着评估完善，要逐渐把重点放在用户交代的任务最后到底完成了没有。比较不同架构时，这个结果最有分量。\n\n有些企业系统很难重放当时的操作，用户会怎么回应也不容易模拟。我们内部有一种做法，是给重要事件记下时间戳，以后就能按当时的顺序重放，专门测试某一段行为。"},{"id":"s-0b353d6c4f94d718","level":3,"text":"### 先找出共用大量信息的专家\n\n不用一次就改完。可以先合并几个领域相近的 Agent，也可以把仍需独立工作的 Agent 包装成工具，或者把一整个子 Agent 的工作拆进技能和工具里。\n\n![图 3　逐步减少子 Agent 的三种做法](https://yus3nable.github.io/read/anthropic-fde-notes/assets/04-03.gif)\n\n图 3　逐步减少子 Agent 的三种做法\n\n第一次合并前，先有一小套端到端评估。接着从使用频率高的子 Agent 看起，找出哪些最需要共用上下文。\n\n如果两位专家总是接着对方的结果往下做，经常读同一批资料，或者经常一起被调用，就值得[试着合并](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them)。比如，生产流量里有相当一部分都是先找第一位专家、紧接着找第二位，这两者之间的依赖已经很紧，可以先试着合成一个领域 Agent。"},{"id":"agent_2","level":3,"text":"### 仍然需要独立运行的，让主 Agent 把它当作工具调用\n\n如果前面提到的几种情况确实存在，要保留子 Agent，可以由主 Agent 继续和用户交谈，需要时再调用专家。只有专家必须亲自和用户沟通，我们才建议把整段对话交过去。其余情形都可以继续尝试用主循环里的技能和工具完成。\n\n这个过渡办法不需要重写现有专家。可以给它们约好[统一的返回格式](https://claude.com/resources/articles/structured-outputs-on-the-claude-developer-platform)，让主 Agent 根据实际数据复核结论，也减少最后综合答案时要读的内容。在进一步合并之前，还能先测出当前方案完成任务的水平，留作比较。\n\n有些问题会继续存在。各专家仍然有自己的提示词、上下文、负责团队和评估。每次交回来的摘要仍可能丢信息，每次调用内部仍然跑着另一个模型循环，增加等待时间。"},{"id":"agent_3","level":3,"text":"### 一次只替换一个子 Agent\n\n把一个专家的提示词整理成技能，把它调用的 API 做成 MCP 工具。保留专家跑一轮，换成技能和工具再跑一轮，对比之后再决定留下哪一种。\n\n**除了看最后的分数，还要逐题看，哪些任务原来能做对，现在做错了，哪些恰好相反。**\n\n我们拿一个示例客服 Agent 做过测试。把其中一个子 Agent 合进另一个之后，延迟下降了，可原本能顺利完成的一段流程出了问题。主 Agent 手头有订单查询工具，查完订单就自己回答了，没再向配送专家询问送达日期。\n\n这个错误在两次运行中只出现了一次。每次改动前，都要让评估覆盖生产中实际连用的每一组 Agent，以及每一条绝不能违反的规则。每道题还要多跑几次。"},{"id":"agent_4","level":2,"text":"## 多个团队怎样一起维护同一个 Agent\n\n原来由领域专家 Agent 携带的知识，可以分别放进 MCP 工具、技能和知识库。业务团队继续维护自己负责的技能和工具。小型中央团队管理公共指令和端到端质量，发布前审核新增技能、工具和评估。"},{"id":"s-7c5d7232b7f3ba70","level":3,"text":"### 需要采取行动、读取实时数据或返回固定格式时，用工具\n\n迁移期间，工具也可以继续调用子 Agent。我们倾向于根据用户想完成的事组织工具。每个 API 都做一个工具，数量很快就会增加。按我们的观察，系统提示词里的工具定义超过大约 30 到 50 个，模型选择工具的表现往往就会下降。\n\n可以用[工具搜索](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)推迟加载完整定义。尽量减少硬性的前置条件，确实需要的交给工具自己检查。比如工具 Y 依赖工具 X 的输出，Y 可以先检查那份输出在不在，缺了就明确告诉模型下一步该怎么办。\n\n每个用户的权限也一样。工具检查当前用户可以看什么、做什么。无权访问，就返回模型能理解的拒绝理由。同一个主循环由此可以服务权限不同的用户，无须每种权限单独做一个 Agent。"},{"id":"s-6f0b03b27f05135d","level":3,"text":"### 需要知道一个团队怎样做事时，用技能\n\n原来写在专家提示词里的步骤、规则、判断办法，都适合整理成技能。\n\n我们把维护责任交回编写技能的团队。每个团队指定负责人，保证各项技能写得清楚、职责有区别，并随附相应评估。Claude 也能帮忙编写、测试和精简其他技能。\n\n- `/skill-creator` 可以帮助写好新技能，也能审查旧技能，精简、去重和重组内容。\n- `/skill-doctor` 可以查看每项技能的使用成本和实际调用频率，找出可以移除的多余内容。"},{"id":"s-9023e8cd02689971","level":3,"text":"### 只在偶尔需要查阅时，用知识库\n\n政策、指标定义、产品规格这类事实资料可以通过搜索或查询工具取得，也可以作为技能的参考文件保存。我们会让模型按需去取，[避免由程序预先检索一批内容、直接塞进提示词](https://claude.com/resources/articles/seeing-like-an-agent)。"},{"id":"s-5f850b1d9668ece3","level":2,"text":"## 帮助团队做迁移的工具\n\n我们发布了一组 [Claude API 技能](https://code.claude.com/docs/en/commands)，并在[迁移套件](https://github.com/anthropics/single-agent-loop-kit)里把它们串成一套带引导的流程。\n\n| 技能 | 我们用它来做什么 |\n| --- | --- |\n| `/claude-api build-eval` | 给中央团队建立第一套端到端评估，或给业务团队的技能配上专项评估。 |\n| `/claude-api prompt-audit` | 在提示词、技能和工具描述中找出为旧模型写下、如今可能让系统变慢或变僵硬的要求，列出建议改动前后的差异。业务负责人也可以单独审查自己维护的部分。 |\n| `/claude-api hillclimb` | 围绕现有评估反复改进应用。合并一个子 Agent 后，可以继续调整技能和工具描述，看能否赶上或超过保留专家的版本，也可以改进系统提示词。 |\n| `/claude-api cost-optimize` | 分析调用成本花在哪里，逐项尝试提示缓存、精简输入输出、调整推理投入或选择模型，比较成本和延迟。 |\n\n模型能力在变，我们对合适架构的判断也会跟着变。先用一小套端到端评估测出当前表现，一次只改一处。选一个子 Agent，试着把它改成技能和工具。合回主循环之后成绩反而下降，就保留这个子 Agent，再去看下一个。"}],"notes":{}}</script>
+  <dialog id="font-menu" class="panel settings" aria-labelledby="settings-title" closedby="any">
+  <div class="panel-head"><h1 id="settings-title">阅读设置</h1><button type="button" data-close aria-label="关闭阅读设置" autofocus>×</button></div>
+  <div class="setting-row"><span>字号</span><div class="segments">
+    <button id="font-down" data-font="-1" type="button">缩小</button>
+    <button id="font-reset" data-font="reset" type="button">默认</button>
+    <button id="font-up" data-font="1" type="button">放大</button>
+  </div></div>
+  <label class="setting-row">主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+  <label class="setting-row">正文字体<select data-pref="face"><option value="sans">系统黑体</option><option value="serif">宋体</option><option value="kai">楷体</option></select></label>
+  <label class="setting-row">行距<select data-pref="leading"><option value="tight">紧凑</option><option value="normal">标准</option><option value="loose">宽松</option></select></label>
+  <label class="setting-row">正文宽度<select data-pref="measure"><option value="narrow">较窄</option><option value="normal">标准</option><option value="wide">较宽</option></select></label>
+  <label class="setting-row">代码自动换行<input type="checkbox" data-pref="wrap"></label>
+  <label class="setting-row">复制小节时带上出处<input type="checkbox" data-pref="cite"></label>
+  <label class="setting-row reader-only">专注阅读<input type="checkbox" data-pref="immersive"></label>
+  <p class="storage-warning" hidden>浏览器无法保存偏好，本页仍可使用。</p>
+</dialog>
+
+<dialog id="notebook" class="panel notebook" aria-labelledby="notebook-title" closedby="any">
+  <div class="panel-head"><h1 id="notebook-title">书签和笔记</h1><button type="button" data-close aria-label="关闭笔记" autofocus>×</button></div>
+  <div class="notebook-controls">
+    <select id="note-book" aria-label="筛选资料"><option value="">全部资料</option></select>
+    <select id="note-kind" aria-label="筛选笔记类型">
+      <option value="">全部类型</option><option value="bookmark">书签</option><option value="highlight">划线</option><option value="note">笔记</option>
+      <option>没懂</option><option>值得复习</option><option>可以实践</option>
+    </select>
+    <input type="search" id="note-search" placeholder="查找摘录和笔记" aria-label="查找摘录和笔记">
+  </div>
+  <div class="note-list"></div>
+  <div class="panel-foot">
+    <button class="reader-only action" id="write-note" type="button">写笔记</button>
+    <button type="button" id="export-md">导出 Markdown</button>
+    <button type="button" id="export-json">备份全部</button>
+    <button type="button" id="import-json">导入备份</button>
+    <input type="file" id="note-file" accept=".json,application/json" hidden>
+  </div>
+  <p class="storage-hint">笔记和进度仅保存在此浏览器。可用 JSON 备份在其他设备恢复。</p>
+  <p id="note-status" role="status"></p>
+</dialog>
+
+<dialog id="note-edit" class="panel" aria-labelledby="edit-title" closedby="closerequest">
+  <form id="edit-form">
+    <div class="panel-head"><h1 id="edit-title">写笔记</h1><button type="button" data-close aria-label="关闭编辑">×</button></div>
+    <p class="note-origin"></p>
+    <blockquote class="note-quote" hidden></blockquote>
+    <textarea id="note-text" maxlength="12000" aria-label="笔记内容" placeholder="记录此刻的想法…" rows="5" autofocus></textarea>
+    <div class="panel-foot">
+      <select id="note-label" aria-label="笔记标签"><option value="">不加标签</option><option>没懂</option><option>值得复习</option><option>可以实践</option></select>
+      <button type="button" data-close>取消</button>
+      <button type="submit" class="action">保存</button>
+    </div>
+    <p role="status" class="edit-status"></p>
+  </form>
+</dialog>
+
+<p id="notice" class="toast" role="status" aria-live="polite"></p>
+
+</body>
+</html>

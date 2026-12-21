@@ -1,4 +1,4 @@
-import { local } from "./storage.js?v=64f78769065f93a1";
+import { local } from "./storage.js?v=ade99d7ea2cb4d28";
 
 export const siteRoot = new URL("../", import.meta.url);
 export function element(tag, text, className) {

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>怎样让 Agent 持续运行 · 阅读室</title>
+  <link rel="canonical" href="https://yus3nable.github.io/read/anthropic-fde-notes/pages/03.html">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#faf9f5">
+  <script src="../../../assets/theme.js?v=ade99d7ea2cb4d28"></script>
+  <link rel="stylesheet" href="../../../assets/theme.css?v=ade99d7ea2cb4d28">
+  <link rel="stylesheet" href="../../../assets/reader.css?v=ade99d7ea2cb4d28">
+  <link rel="stylesheet" href="../../../assets/section-copy.css?v=ade99d7ea2cb4d28">
+  <link rel="modulepreload" href="../../../assets/search.js?v=ade99d7ea2cb4d28">
+  <script type="module" src="../../../assets/reader.js?v=ade99d7ea2cb4d28"></script>
+</head>
+<body class="reader">
+  <a class="skip-link" tabindex="0" href="#main">跳到正文</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+  <symbol id="notepad" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-2v18m3-13h5m-5 4h4"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="compact" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></symbol>
+  <symbol id="expanded" viewBox="0 0 24 24"><path d="M3 4h5v6H3zM3 14h5v6H3zM12 5h9m-9 4h6m-6 6h9m-9 4h6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="../../../" aria-label="返回阅读室"><svg aria-hidden="true"><use href="#book"/></svg><span>阅读室</span></a>
+      <span class="book-name">Anthropic FDE 一线笔记</span>
+      <div class="find-bar" role="group" aria-label="页内查找" hidden>
+        <span class="find-count" role="status"></span>
+        <button type="button" data-find="-1" aria-label="上一个匹配"><svg aria-hidden="true"><use href="#up"/></svg></button>
+        <button type="button" data-find="1" aria-label="下一个匹配"><svg aria-hidden="true"><use href="#down"/></svg></button>
+        <button type="button" data-find="close" aria-label="结束查找">×</button>
+      </div>
+      <div class="reading-controls">
+        <button class="icon-btn desktop-bookmark" type="button" data-bookmark data-enhance aria-label="添加书签" aria-pressed="false" title="添加书签" hidden>
+          <svg aria-hidden="true"><use href="#saved"/></svg>
+        </button>
+        <div class="tools" data-enhance hidden>
+  <button class="icon-btn notes-toggle" type="button" aria-label="书签和笔记" title="书签和笔记" data-open="notebook">
+    <svg aria-hidden="true"><use href="#notepad"/></svg>
+  </button>
+  <button class="font-toggle" type="button" aria-haspopup="dialog" aria-controls="font-menu" aria-label="阅读设置" title="阅读设置" data-open="font-menu">Aa</button>
+  <button class="icon-btn theme-toggle" type="button" aria-label="切换到夜间模式" title="切换到夜间模式" aria-pressed="false">
+    <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+    <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+  </button>
+</div>
+
+      </div>
+    </div>
+  </header>
+  <div class="read-progress" aria-hidden="true"><div></div></div>
+  <div class="layout">
+    <aside>
+      <nav id="reader-nav" aria-label="阅读目录" tabindex="-1">
+        <div class="search-box" data-enhance hidden>
+          <div class="search-input">
+            <svg aria-hidden="true"><use href="#magnifier"/></svg>
+            <input type="search" maxlength="512" class="search" aria-label="搜索正文" placeholder="搜索正文" autocomplete="off" data-index="../search.json?v=d461cb2eb275113d" data-prefix="../">
+          </div>
+          <div class="search-content" hidden>
+            <div class="segments scope-switch" role="group" aria-label="阅读搜索范围">
+              <button type="button" data-scope="book" aria-pressed="true">全部文章</button>
+              <button type="button" data-scope="chapter" aria-pressed="false">本篇</button>
+            </div>
+            <p role="status" class="search-status"></p>
+            <div class="search-results"></div>
+            <button class="more show-more" type="button" hidden>查看更多结果</button>
+            <button class="more retry" type="button" hidden>重试</button>
+          </div>
+        </div>
+        <details class="course-outline"><summary>全部文章</summary><ol><li><div class="chapter-row" data-page="01"><a href="../index.html">我们怎样把一个想法做成真正上线的 AI Agent</a><button hidden type="button" class="chapter-toggle" data-chapter="01" aria-label="我们怎样把一个想法做成真正上线的 AI Agent的小节" aria-controls="rr-sections-0" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-0" hidden></div></li><li><div class="chapter-row" data-page="02"><a href="02.html">别让基础设施拖慢 Agent 开发</a><button hidden type="button" class="chapter-toggle" data-chapter="02" aria-label="别让基础设施拖慢 Agent 开发的小节" aria-controls="rr-sections-1" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-1" hidden></div></li><li><div class="chapter-row" data-page="03"><a href="03.html" aria-current="page">怎样让 Agent 持续运行</a><button hidden type="button" class="chapter-toggle" data-chapter="03" aria-label="怎样让 Agent 持续运行的小节" aria-controls="rr-sections-2" aria-expanded="true"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-2"><ul class="chapter-sections"><li><a href="#agent_1" data-section-id="agent_1">我们说的 Agent 架构指什么</a></li><li><a href="#agent_2" data-section-id="agent_2">持续运行的 Agent，大部分时间都在休眠</a></li><li><a href="#s-62ac04c5cd87adae" data-section-id="s-62ac04c5cd87adae">围绕执行循环，我们需要五个部分</a><ul><li><a href="#s-bf866635a70d7399" data-section-id="s-bf866635a70d7399">事件收件箱</a></li><li><a href="#s-09bca865ece036da" data-section-id="s-09bca865ece036da">定时器</a></li><li><a href="#s-bc20aae67130571c" data-section-id="s-bc20aae67130571c">记忆</a></li><li><a href="#s-4582107a8ef2503e" data-section-id="s-4582107a8ef2503e">权限</a></li><li><a href="#s-90da7ae0954cbc17" data-section-id="s-90da7ae0954cbc17">发件箱</a></li></ul></li><li><a href="#s-fbaa66c289944ae1" data-section-id="s-fbaa66c289944ae1">五个部分怎样一起工作</a><ul><li><a href="#claude-managed-agents" data-section-id="claude-managed-agents">改用 Claude Managed Agents，哪些工作还要自己做</a></li><li><a href="#agent_3" data-section-id="agent_3">持续运行需要多个 Agent 吗</a></li></ul></li><li><a href="#s-0de1f1d064064773" data-section-id="s-0de1f1d064064773">致谢</a></li></ul></div></li><li><div class="chapter-row" data-page="04"><a href="04.html">什么时候该把子 Agent 合回主循环</a><button hidden type="button" class="chapter-toggle" data-chapter="04" aria-label="什么时候该把子 Agent 合回主循环的小节" aria-controls="rr-sections-3" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-3" hidden></div></li><li><div class="chapter-row" data-page="05"><a href="05.html">用 AI 改造旧系统，动手前要准备什么</a><button hidden type="button" class="chapter-toggle" data-chapter="05" aria-label="用 AI 改造旧系统，动手前要准备什么的小节" aria-controls="rr-sections-4" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-4" hidden></div></li></ol></details>
+      </nav>
+    </aside>
+    <main tabindex="-1" id="main">
+      <article class="prose" data-material-id="anthropic-fde-notes" data-page-id="03"><h1 id="agent">怎样让 Agent 持续运行</h1>
+<p><a href="https://claude.com/resources/articles/building-always-on-agents">英文原文 · Building always-on agents</a></p>
+<p>原作者 William Hu · 2026-11-13 · 第一人称中文重述</p>
+<p>过去几个月，我们看到越来越多人重新开始做持续运行的 Agent。它们能在不同会话间保留状态，也能主动采取行动，无须每一步都有人在旁边看着。</p>
+<h3 id="agent_1">我们说的 Agent 架构指什么</h3>
+<p>它们和其他 Agent 用的是<a href="https://www.anthropic.com/research/building-effective-agents">同一种执行循环</a>。差别在于围绕这套循环，我们怎样决定它什么时候醒来，能用什么、记住什么，有权做哪些事，以及怎样把工作结果交给用户。我们说的 Agent 架构，指的就是围绕模型的执行循环所做的这些系统设计。</p>
+<p>最近的模型进步让这种产品更容易做了。一方面，模型更能理解用户的意图，也更能判断什么时候该来问一声。另一方面，同样的工作花费更低，耗时长的任务尤其明显。拿<a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">一项长时间编程任务的基准测试</a>来说，按每解决一道题计算，Opus 5.5 比 Opus 5 的成本低了 78%，常规工作负载上的降幅则是 40%。</p>
+<p>客户开始问我们，怎样把这样的体验放进自己的产品。有些人希望已经在用的 Agent 能更主动一些，也有人准备<a href="https://claude.dev/blog/building-effective-agent-automations/">从头开始做</a>。</p>
+<h2 id="agent_2">持续运行的 Agent，大部分时间都在休眠</h2>
+<p>用户感觉它一直在工作。实际运行起来，往往是休眠很久，醒来工作一小段时间，再回去休眠。休眠期间不消耗模型的 token。</p>
+<p>我们把每一段实际执行叫作一次运行（run）。Agent 收到事件，完成任务，把发生了什么保存下来。每次运行都发生在一个会话（session）中。会话里记录了消息和工具调用，之后的运行可以沿用这段记录。</p>
+<p>一次运行结束，可以很久没有新任务。下一个事件到来，这个过程又开始了。只要这样的循环能一直继续，用户交代的事情就可以跨越许多次运行。</p>
+<p><a href="../assets/03-01.gif" class="image-link"><img alt="图 1　持续运行的时间线。事件到达，进入会话，执行任务，把需要留给下次的信息写回存储。" src="../assets/03-01.gif" width="1200" height="675" decoding="async"></a></p>
+<p class="illustration-caption">图 1　持续运行的时间线。事件到达，进入会话，执行任务，把需要留给下次的信息写回存储。</p>
+<h2 id="s-62ac04c5cd87adae">围绕执行循环，我们需要五个部分</h2>
+<p>事件收件箱和定时器决定什么时候开始工作，记忆让前后的工作接得上，权限决定每次能做什么，发件箱负责送出结果。</p>
+<p>可以用 Messages API 或 <a href="https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk">Agent SDK</a> 自己实现这些部分。这样选择最灵活，相应的<a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build">基础设施</a>也要自己负责。还可以用当时处于测试阶段的 Claude Managed Agents 来运行主循环，采用它提供的调度、记忆和权限管理能力，自己补齐其余部分。</p>
+<p>我们先看自己搭建时，每一部分怎么工作。</p>
+<h3 id="s-bf866635a70d7399">事件收件箱</h3>
+<p>一般的对话助手收到用户消息才启动。持续运行的 Agent 还会收到外部系统发来的通知（webhook）、定时任务和后台作业产生的事件。</p>
+<p>让每个来源直接启动 Agent 很方便，可两个事件同时到达，就可能启动两次互相争用的运行。程序中途崩溃，收到的事件也可能就此丢失。</p>
+<p>我们会让所有来源先把事件写到一个能持久保存的收件箱。最简单的做法只需要三个部分。</p>
+<ul>
+<li>一份能长期保存的事件列表，通常是一张数据库表。</li>
+<li>一个接收事件并写入列表的入口，通常是 HTTP 接口。</li>
+<li>一个从列表里领取任务的后台进程，也叫 worker。</li>
+</ul>
+<p>关系型数据库很适合这项工作。每个事件占一行，记录处理状态。来源系统如果提供了唯一编号，就可以据此识别重复投递。我们建议先给每个用户一个收件箱，需要更多并行处理能力时再细分。</p>
+<p><a href="../assets/03-02.png" class="image-link"><img alt="图 2　从事件写入收件箱，到后台进程启动运行、等待结束并标记完成" src="../previews/ef84a3af25f99a4d.webp" width="2040" height="1821" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 2　从事件写入收件箱，到后台进程启动运行、等待结束并标记完成</p>
+<p>新事件写入后，入口唤醒后台进程。进程从表里取回待办事件，判断该从哪里开始。用户回复了之前的问题，就恢复对应的会话。没有关联的工作则新开一个会话。随后，后台进程把事件交给 Agent 执行，等这次运行结束，再把相应事件标成已处理。</p>
+<p>实现时，有几个细节值得留意。</p>
+<p><strong>接收事件的入口要尽快回执。</strong> 有些 webhook 服务等得太久，会把这次投递判成失败。入口可以先做轻量检查，识别提示注入之类比较深入的工作，留到运行期间做。</p>
+<p><strong>后台进程每次醒来，都先从收件箱读取最新状态。</strong> 进程做到一半退出了，换一个进程还能找到那条事件并重试。</p>
+<p><strong>同一个收件箱，同一时刻只让一个后台进程处理。</strong> 这样可以避免重复工作或互相覆盖。运行中又收到新事件，可以留到下次，合进当前这次，也可以中断后重新开始。</p>
+<p><strong>把可以一起处理的事件交给同一次运行。</strong> 比如用户接连发来几条消息，合起来处理，Agent 就只需要回复一次。</p>
+<h3 id="s-09bca865ece036da">定时器</h3>
+<p>有了收件箱，再加上定时器，Agent 就能主动跟进。</p>
+<p>我们通常会遇到两种时间安排。一种是 Agent 给自己定下一个跟进时间，比如到时候看看有没有收到回复。另一种是按已知周期反复执行的日程，比如每天发一份简报。</p>
+<p>收件箱里只放已经可以处理的事件。还没到时候的安排保存在另一个能持久保存的地方，通常是另一张数据库表。一次性跟进和循环日程的数据结构可以很相似，循环日程还得记住重复规则。</p>
+<p><a href="../assets/03-03.png" class="image-link"><img alt="图 3　Agent 安排跟进时间，用户设置周期日程，调度程序把到期事项送进收件箱" src="../previews/1d448bd6ff2f1e99.webp" width="1400" height="732" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 3　Agent 安排跟进时间，用户设置周期日程，调度程序把到期事项送进收件箱</p>
+<p>定时器本身不直接启动 Agent。另有一个调度程序定期检查这些记录，每次做三件事。</p>
+<ol>
+<li>找到已经到期的安排。</li>
+<li>一次性跟进标为完成，循环日程则把到期时间推进到下一次。</li>
+<li>在收件箱写入事件，唤醒后台进程。</li>
+</ol>
+<p>调度程序可以自己写成后台服务，也可以交给能持久保存执行状态、在中断后恢复的执行引擎。</p>
+<h3 id="s-bc20aae67130571c">记忆</h3>
+<p>一次次运行彼此间隔很远，要让工作延续下去，我们得把记忆单独保存。</p>
+<p>在 Claude Code 的<a href="https://code.claude.com/docs/en/memory">自动记忆</a>和 Messages API 的<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">记忆工具</a>里，我们用一组目录和文件组织这些内容。持续运行的 Agent 可以把目录映射到数据库或对象存储。这样即使处理任务的进程已经退出，记忆还在。</p>
+<p>我们通常只把以后没法重新查到的内容放进记忆。已经保存在其他系统里的信息，比如问题跟踪系统中的一条记录，记下到哪里能找到它就够了。</p>
+<table>
+<thead>
+<tr>
+<th>要留下什么</th>
+<th>我们怎样保存和读取</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户明确交代的要求</td>
+<td>单独存放，每次运行一开始就读入。用户未必在旁边，无法随时提醒 Agent 应当怎样做。</td>
+</tr>
+<tr>
+<td>关于用户的笔记</td>
+<td>保存用户的角色、偏好和曾经作出的纠正。起初一个文件就够，内容多了再拆成小文件。启动时只读索引，需要时取详情。</td>
+</tr>
+<tr>
+<td>以前说过的话</td>
+<td>记住已经告诉用户什么，避免重复。可以每次加载一份单独的记录，也可以由后台进程取回最近几条往来消息。</td>
+</tr>
+<tr>
+<td>任务进度</td>
+<td>每项进行中的任务各留一份记录，写清已完成和待完成的部分。启动时先看索引，要接着做哪件事，再打开相应的进度文件。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../assets/03-04.png" class="image-link"><img alt="图 4　一种目录安排。每次先读 instructions.md、index.md 和 reported.md，需要时再打开 notes/ 和 progress/ 中的文件。" src="../previews/71f4fffdf16e740f.webp" width="1400" height="703" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 4　一种目录安排。每次先读 instructions.md、index.md 和 reported.md，需要时再打开 notes/ 和 progress/ 中的文件。</p>
+<p>这些记忆是在工作过程中写下来的。我们还可以让 Agent 事后回看过去的会话，替换过时的记录，找出得看过许多次运行才会发现的规律。我们把这种整理过程叫作 dreaming，在<a href="https://www.anthropic.com/research/components-of-agent-memory">关于 Agent 记忆的文章</a>里讲得更详细。</p>
+<h4 id="s-b76dd19388583d12">每次醒来，上下文窗口里已经有什么</h4>
+<p>开始处理事件前，系统提示词、工具定义和记忆文件就要占去一部分上下文。每次运行都要付这笔开销，所以我们会把启动时读入的内容尽量精简，并利用<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">提示缓存</a>降低费用。</p>
+<p>新会话带上这些内容和刚刚触发它的事件，就可以开始了。恢复旧会话还得带回之前运行中的消息和工具调用记录。</p>
+<p>会话太长，可以<a href="https://platform.claude.com/docs/en/build-with-claude/compaction">压缩较早的消息</a>，也可以另开一个会话。两种办法都会丢掉一些细节。需要长期保留的信息，最好在工作过程中就写入记忆。</p>
+<p><a href="../assets/03-05.gif" class="image-link"><img alt="图 5　上下文怎样随会话增长，以及压缩旧记录后还剩下什么" src="../assets/03-05.gif" width="1200" height="675" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 5　上下文怎样随会话增长，以及压缩旧记录后还剩下什么</p>
+<h3 id="s-4582107a8ef2503e">权限</h3>
+<p>持续运行的 Agent 最值得警惕的地方是权限。它<a href="https://claude.com/resources/articles/agent-identity-access-model">带着用户的访问权限</a>执行任务，工作时又经常无人在场。每次准备调用工具，都要决定是直接执行、拦下来，还是等人批准。</p>
+<p>这里用到的几种机制，其他 Agent 也能用。</p>
+<p><strong>凭据保管。</strong> Agent 可能需要用户的密码或访问令牌才能工作。我们<a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment#credential-management">建议把代理放在 Agent 运行环境之外</a>。Agent 发出的请求不带真实凭据，代理在转发前才加上它们。</p>
+<p><strong>自动模式。</strong> 如果每一步都得请用户确认，Agent 就<a href="https://claude.com/resources/articles/auto-mode-in-production">难以独立工作</a>。我们在 Claude Code 的<a href="https://www.anthropic.com/research/claude-code-auto-mode">自动模式</a>里处理过一部分这样的问题。分类器会<a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents#chapter-3">检查风险较高的动作</a>，拦下判断为危险的操作，让 Claude 另找更安全的做法。最重要的决定仍然需要人来审。</p>
+<p><strong>暂缓工具调用。</strong> 在 Claude Code 里，<a href="https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later">可以用 hook 暂缓一次工具调用</a>，等用户补充信息。持续运行的 Agent 碰到需要澄清或批准的事，也可以这样处理。</p>
+<p>具体做法是，在工具调用停下来的地方保存会话，结束这次运行。用户会看到请求，例如一张用 <a href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps</a> 做的交互卡片。用户的答复作为新事件回到收件箱，启动下一次运行，带着答案恢复原来的会话。</p>
+<p>等待期间，后台进程可以继续处理其他事件。一项工作需要人作决定，不会让其他工作也跟着等。</p>
+<h3 id="s-90da7ae0954cbc17">发件箱</h3>
+<p>和对话助手交谈时，用户常常一边等答案，一边看着 Claude 分析、调用工具、逐步写出回复。持续运行的 Agent 大部分工作在后台完成，用户通常只需要结果和少量必要细节。</p>
+<p>一次运行可以有三种结局。Agent 有话要告诉用户，把消息交出去。没有值得打扰用户的事，安静结束。需要权限或补充信息，就暂缓工具调用，向用户提出请求。</p>
+<p><a href="../assets/03-06.png" class="image-link"><img alt="图 6　三种结束方式和发件箱的投递过程" src="../previews/51dc155868c30af8.webp" width="1506" height="739" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 6　三种结束方式和发件箱的投递过程</p>
+<p>多数 Agent 有一个能直接发送消息的工具就够了。需要控制投递节奏，或者希望发送出错后能恢复，再单独设发件箱。</p>
+<p>它和事件收件箱很像。一张表保存待发消息，一个后台投递程序读取记录，决定哪些该发，再把消息交给用户。暂缓调用时产生的确认请求也可以走这条路，或直接显示在产品界面里。</p>
+<p>同样需要调整的还有发送频率。消息太多，用户觉得吵。发得太少，又可能错过必须知道的事。我们建议<a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">专门为此做评估</a>。实践中，我们宁愿让它刚开始少打扰一些，等它逐渐证明哪些消息有用，再多占用一点用户的注意力。</p>
+<h2 id="s-fbaa66c289944ae1">五个部分怎样一起工作</h2>
+<table>
+<thead>
+<tr>
+<th>组成部分</th>
+<th>保存或控制什么</th>
+<th>谁在什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事件收件箱</td>
+<td>已可处理的事件，通常保存在数据库表里</td>
+<td>后台进程领取事件并启动运行</td>
+</tr>
+<tr>
+<td>定时器</td>
+<td>单独保存将来的跟进和日程</td>
+<td>调度程序定期检查</td>
+</tr>
+<tr>
+<td>记忆</td>
+<td>保存在数据库或对象存储里的文件</td>
+<td>Agent 在运行中读写</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>凭据代理、自动检查和暂缓调用机制</td>
+<td>每次运行准备执行工具时</td>
+</tr>
+<tr>
+<td>发件箱</td>
+<td>待投递的消息，通常另存一张表</td>
+<td>投递程序决定何时发出</td>
+</tr>
+</tbody>
+</table>
+<p>在自己搭建的系统里，无论是用户消息、webhook 通知还是定时器到期，一次运行都从收件箱里的事件开始。后台进程取出事件，在新会话或已有会话里唤醒 Agent。它先读记忆，在权限允许的范围内做事，再把新了解到的内容写回去。有结果需要送达，就交给发件箱和投递程序。</p>
+<p>这Agent 可以在这次运行中安排好下次跟进的时间。用户回复一条消息，也能让新事件回到收件箱。每次工作都很短，这个过程却可以一直持续下去。</p>
+<p><a href="../assets/03-07.gif" class="image-link"><img alt="图 7　自建架构里，事件、运行、记忆、权限和投递怎样衔接" src="../assets/03-07.gif" width="1200" height="675" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 7　自建架构里，事件、运行、记忆、权限和投递怎样衔接</p>
+<h3 id="claude-managed-agents">改用 Claude Managed Agents，哪些工作还要自己做</h3>
+<p>托管方案能接过记忆、可靠性和安全方面相当一部分工作。</p>
+<p>记忆存储由 Anthropic 提供，自托管时则放在自己的环境里。我们创建存储，放入最初的指令文件，再把它附到会话上。服务能在不同运行之间同步记忆，给每次修改记录版本。Agent 要处理外部内容时，<a href="https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session">把某份存储设为只读</a>尤其有用。<a href="https://platform.claude.com/docs/en/managed-agents/dreams">Dreaming</a> 当时也已经开放研究预览。</p>
+<p>在运行方面，<a href="https://www.anthropic.com/research/managed-agents">执行框架、沙箱和会话日志彼此独立</a>。沙箱出了问题，执行框架可以再准备一个。执行框架本身中断，新的执行框架也能从日志里的最后一个事件继续。</p>
+<p>我们省下最多时间和复杂性的地方是权限和安全。<a href="https://platform.claude.com/docs/en/managed-agents/vaults">凭据库</a>负责保存凭据，<a href="https://platform.claude.com/docs/en/managed-agents/permission-policies">权限策略</a>可以检查危险操作，也能让工具调用停下来等人确认。</p>
+<p>固定日程可以用<a href="https://platform.claude.com/docs/en/managed-agents/scheduled-deployments">定时部署</a>，到点直接启动会话，跳过收件箱。临时跟进的定时器和事件收件箱仍由应用自己实现。需要发件箱的话，也要自己做。</p>
+<p><a href="../assets/03-08.gif" class="image-link"><img alt="图 8　托管架构中，平台提供哪些部分，应用还要负责哪些部分" src="../assets/03-08.gif" width="1177" height="720" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 8　托管架构中，平台提供哪些部分，应用还要负责哪些部分 · <a href="https://claude.dev/blog/building-effective-agent-automations/">怎样用 Claude Managed Agents 创建定时运行的 Agent</a></p>
+<h3 id="agent_3">持续运行需要多个 Agent 吗</h3>
+<p>大多数项目，我们建议先用一个 Agent。任务足够广，拆开带来的收益值得付出额外的 token 开销，再考虑分给多个 Agent。具体怎样判断，可以接着看<a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">什么时候该把子 Agent 合回主循环</a>。</p>
+<h2 id="s-0de1f1d064064773">致谢</h2>
+<p>特别感谢 Rodrigo Olivares 和 Michael Segner 的贡献。</p></article>
+      <nav class="page-nav" aria-label="章节翻页"><a rel="prev" href="02.html"><small>← 上一篇</small>别让基础设施拖慢 Agent 开发</a><a rel="next" href="04.html"><small>下一篇 →</small>什么时候该把子 Agent 合回主循环</a></nav>
+    </main>
+  </div>
+  <div class="mobile-dock" data-enhance hidden>
+    <button type="button" data-nav="outline"><svg aria-hidden="true"><use href="#list"/></svg>目录</button>
+    <button type="button" data-nav="search"><svg aria-hidden="true"><use href="#magnifier"/></svg>搜索</button>
+    <button type="button" data-bookmark aria-pressed="false"><svg aria-hidden="true"><use href="#saved"/></svg>书签</button>
+    <button type="button" data-open="notebook"><svg aria-hidden="true"><use href="#notepad"/></svg>笔记</button>
+    <button type="button" data-open="font-menu"><span aria-hidden="true">Aa</span>设置</button>
+  </div>
+  <div class="quick-actions" data-enhance hidden>
+    <button type="button" id="back-to-reading" hidden>← 回到刚才</button>
+    <button type="button" data-nav="outline" class="focus-control" aria-label="目录"><svg aria-hidden="true"><use href="#list"/></svg></button>
+    <button type="button" data-open="font-menu" class="focus-control" aria-label="阅读设置">Aa</button>
+    <button type="button" id="exit-focus" hidden>退出专注</button>
+  </div>
+  <div id="excerpt-tools" role="group" aria-label="摘录操作" hidden>
+    <button type="button" id="highlight-text">划线</button>
+    <button type="button" id="annotate-text">写笔记</button>
+  </div>
+  <dialog id="nav-panel" class="panel" aria-labelledby="drawer-title" closedby="any">
+    <div class="panel-head"><h1 id="drawer-title">目录</h1><button type="button" data-close aria-label="关闭目录" autofocus>×</button></div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图" closedby="any">
+    <div class="viewer-controls">
+      <button type="button" data-zoom="-1" aria-label="缩小图片">−</button>
+      <button type="button" data-zoom="reset">适应屏幕</button>
+      <button type="button" data-zoom="1" aria-label="放大图片">＋</button>
+      <a id="image-video" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a id="image-source" target="_blank" rel="noopener">原图</a>
+      <button type="button" data-close aria-label="关闭大图" autofocus>×</button>
+    </div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="图片滚动区"><img alt=""></div>
+    <p class="viewer-caption"></p>
+  </dialog>
+  <script id="page-data" type="application/json">{"id":"anthropic-fde-notes","book":"Anthropic FDE 一线笔记","page":"03","title":"怎样让 Agent 持续运行","route":"pages/03.html","version":"fc33a7afaa255d5c","single":false,"outlineVersion":"072e4a577279cec2","kind":"文章"}</script>
+  <script class="section-copy-data" type="application/json">{"chunks":[{"id":"agent_1","level":3,"text":"### 我们说的 Agent 架构指什么\n\n它们和其他 Agent 用的是[同一种执行循环](https://www.anthropic.com/research/building-effective-agents)。差别在于围绕这套循环，我们怎样决定它什么时候醒来，能用什么、记住什么，有权做哪些事，以及怎样把工作结果交给用户。我们说的 Agent 架构，指的就是围绕模型的执行循环所做的这些系统设计。\n\n最近的模型进步让这种产品更容易做了。一方面，模型更能理解用户的意图，也更能判断什么时候该来问一声。另一方面，同样的工作花费更低，耗时长的任务尤其明显。拿[一项长时间编程任务的基准测试](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)来说，按每解决一道题计算，Opus 5.5 比 Opus 5 的成本低了 78%，常规工作负载上的降幅则是 40%。\n\n客户开始问我们，怎样把这样的体验放进自己的产品。有些人希望已经在用的 Agent 能更主动一些，也有人准备[从头开始做](https://claude.dev/blog/building-effective-agent-automations/)。"},{"id":"agent_2","level":2,"text":"## 持续运行的 Agent，大部分时间都在休眠\n\n用户感觉它一直在工作。实际运行起来，往往是休眠很久，醒来工作一小段时间，再回去休眠。休眠期间不消耗模型的 token。\n\n我们把每一段实际执行叫作一次运行（run）。Agent 收到事件，完成任务，把发生了什么保存下来。每次运行都发生在一个会话（session）中。会话里记录了消息和工具调用，之后的运行可以沿用这段记录。\n\n一次运行结束，可以很久没有新任务。下一个事件到来，这个过程又开始了。只要这样的循环能一直继续，用户交代的事情就可以跨越许多次运行。\n\n![图 1　持续运行的时间线。事件到达，进入会话，执行任务，把需要留给下次的信息写回存储。](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-01.gif)\n\n图 1　持续运行的时间线。事件到达，进入会话，执行任务，把需要留给下次的信息写回存储。"},{"id":"s-62ac04c5cd87adae","level":2,"text":"## 围绕执行循环，我们需要五个部分\n\n事件收件箱和定时器决定什么时候开始工作，记忆让前后的工作接得上，权限决定每次能做什么，发件箱负责送出结果。\n\n可以用 Messages API 或 [Agent SDK](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk) 自己实现这些部分。这样选择最灵活，相应的[基础设施](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)也要自己负责。还可以用当时处于测试阶段的 Claude Managed Agents 来运行主循环，采用它提供的调度、记忆和权限管理能力，自己补齐其余部分。\n\n我们先看自己搭建时，每一部分怎么工作。"},{"id":"s-bf866635a70d7399","level":3,"text":"### 事件收件箱\n\n一般的对话助手收到用户消息才启动。持续运行的 Agent 还会收到外部系统发来的通知（webhook）、定时任务和后台作业产生的事件。\n\n让每个来源直接启动 Agent 很方便，可两个事件同时到达，就可能启动两次互相争用的运行。程序中途崩溃，收到的事件也可能就此丢失。\n\n我们会让所有来源先把事件写到一个能持久保存的收件箱。最简单的做法只需要三个部分。\n\n- 一份能长期保存的事件列表，通常是一张数据库表。\n- 一个接收事件并写入列表的入口，通常是 HTTP 接口。\n- 一个从列表里领取任务的后台进程，也叫 worker。\n\n关系型数据库很适合这项工作。每个事件占一行，记录处理状态。来源系统如果提供了唯一编号，就可以据此识别重复投递。我们建议先给每个用户一个收件箱，需要更多并行处理能力时再细分。\n\n![图 2　从事件写入收件箱，到后台进程启动运行、等待结束并标记完成](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-02.png)\n\n图 2　从事件写入收件箱，到后台进程启动运行、等待结束并标记完成\n\n新事件写入后，入口唤醒后台进程。进程从表里取回待办事件，判断该从哪里开始。用户回复了之前的问题，就恢复对应的会话。没有关联的工作则新开一个会话。随后，后台进程把事件交给 Agent 执行，等这次运行结束，再把相应事件标成已处理。\n\n实现时，有几个细节值得留意。\n\n**接收事件的入口要尽快回执。** 有些 webhook 服务等得太久，会把这次投递判成失败。入口可以先做轻量检查，识别提示注入之类比较深入的工作，留到运行期间做。\n\n**后台进程每次醒来，都先从收件箱读取最新状态。** 进程做到一半退出了，换一个进程还能找到那条事件并重试。\n\n**同一个收件箱，同一时刻只让一个后台进程处理。** 这样可以避免重复工作或互相覆盖。运行中又收到新事件，可以留到下次，合进当前这次，也可以中断后重新开始。\n\n**把可以一起处理的事件交给同一次运行。** 比如用户接连发来几条消息，合起来处理，Agent 就只需要回复一次。"},{"id":"s-09bca865ece036da","level":3,"text":"### 定时器\n\n有了收件箱，再加上定时器，Agent 就能主动跟进。\n\n我们通常会遇到两种时间安排。一种是 Agent 给自己定下一个跟进时间，比如到时候看看有没有收到回复。另一种是按已知周期反复执行的日程，比如每天发一份简报。\n\n收件箱里只放已经可以处理的事件。还没到时候的安排保存在另一个能持久保存的地方，通常是另一张数据库表。一次性跟进和循环日程的数据结构可以很相似，循环日程还得记住重复规则。\n\n![图 3　Agent 安排跟进时间，用户设置周期日程，调度程序把到期事项送进收件箱](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-03.png)\n\n图 3　Agent 安排跟进时间，用户设置周期日程，调度程序把到期事项送进收件箱\n\n定时器本身不直接启动 Agent。另有一个调度程序定期检查这些记录，每次做三件事。\n\n1. 找到已经到期的安排。\n2. 一次性跟进标为完成，循环日程则把到期时间推进到下一次。\n3. 在收件箱写入事件，唤醒后台进程。\n\n调度程序可以自己写成后台服务，也可以交给能持久保存执行状态、在中断后恢复的执行引擎。"},{"id":"s-bc20aae67130571c","level":3,"text":"### 记忆\n\n一次次运行彼此间隔很远，要让工作延续下去，我们得把记忆单独保存。\n\n在 Claude Code 的[自动记忆](https://code.claude.com/docs/en/memory)和 Messages API 的[记忆工具](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)里，我们用一组目录和文件组织这些内容。持续运行的 Agent 可以把目录映射到数据库或对象存储。这样即使处理任务的进程已经退出，记忆还在。\n\n我们通常只把以后没法重新查到的内容放进记忆。已经保存在其他系统里的信息，比如问题跟踪系统中的一条记录，记下到哪里能找到它就够了。\n\n| 要留下什么 | 我们怎样保存和读取 |\n| --- | --- |\n| 用户明确交代的要求 | 单独存放，每次运行一开始就读入。用户未必在旁边，无法随时提醒 Agent 应当怎样做。 |\n| 关于用户的笔记 | 保存用户的角色、偏好和曾经作出的纠正。起初一个文件就够，内容多了再拆成小文件。启动时只读索引，需要时取详情。 |\n| 以前说过的话 | 记住已经告诉用户什么，避免重复。可以每次加载一份单独的记录，也可以由后台进程取回最近几条往来消息。 |\n| 任务进度 | 每项进行中的任务各留一份记录，写清已完成和待完成的部分。启动时先看索引，要接着做哪件事，再打开相应的进度文件。 |\n\n![图 4　一种目录安排。每次先读 instructions.md、index.md 和 reported.md，需要时再打开 notes/ 和 progress/ 中的文件。](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-04.png)\n\n图 4　一种目录安排。每次先读 instructions.md、index.md 和 reported.md，需要时再打开 notes/ 和 progress/ 中的文件。\n\n这些记忆是在工作过程中写下来的。我们还可以让 Agent 事后回看过去的会话，替换过时的记录，找出得看过许多次运行才会发现的规律。我们把这种整理过程叫作 dreaming，在[关于 Agent 记忆的文章](https://www.anthropic.com/research/components-of-agent-memory)里讲得更详细。"},{"id":"s-b76dd19388583d12","level":4,"text":"#### 每次醒来，上下文窗口里已经有什么\n\n开始处理事件前，系统提示词、工具定义和记忆文件就要占去一部分上下文。每次运行都要付这笔开销，所以我们会把启动时读入的内容尽量精简，并利用[提示缓存](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)降低费用。\n\n新会话带上这些内容和刚刚触发它的事件，就可以开始了。恢复旧会话还得带回之前运行中的消息和工具调用记录。\n\n会话太长，可以[压缩较早的消息](https://platform.claude.com/docs/en/build-with-claude/compaction)，也可以另开一个会话。两种办法都会丢掉一些细节。需要长期保留的信息，最好在工作过程中就写入记忆。\n\n![图 5　上下文怎样随会话增长，以及压缩旧记录后还剩下什么](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-05.gif)\n\n图 5　上下文怎样随会话增长，以及压缩旧记录后还剩下什么"},{"id":"s-4582107a8ef2503e","level":3,"text":"### 权限\n\n持续运行的 Agent 最值得警惕的地方是权限。它[带着用户的访问权限](https://claude.com/resources/articles/agent-identity-access-model)执行任务，工作时又经常无人在场。每次准备调用工具，都要决定是直接执行、拦下来，还是等人批准。\n\n这里用到的几种机制，其他 Agent 也能用。\n\n**凭据保管。** Agent 可能需要用户的密码或访问令牌才能工作。我们[建议把代理放在 Agent 运行环境之外](https://code.claude.com/docs/en/agent-sdk/secure-deployment#credential-management)。Agent 发出的请求不带真实凭据，代理在转发前才加上它们。\n\n**自动模式。** 如果每一步都得请用户确认，Agent 就[难以独立工作](https://claude.com/resources/articles/auto-mode-in-production)。我们在 Claude Code 的[自动模式](https://www.anthropic.com/research/claude-code-auto-mode)里处理过一部分这样的问题。分类器会[检查风险较高的动作](https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents#chapter-3)，拦下判断为危险的操作，让 Claude 另找更安全的做法。最重要的决定仍然需要人来审。\n\n**暂缓工具调用。** 在 Claude Code 里，[可以用 hook 暂缓一次工具调用](https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later)，等用户补充信息。持续运行的 Agent 碰到需要澄清或批准的事，也可以这样处理。\n\n具体做法是，在工具调用停下来的地方保存会话，结束这次运行。用户会看到请求，例如一张用 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) 做的交互卡片。用户的答复作为新事件回到收件箱，启动下一次运行，带着答案恢复原来的会话。\n\n等待期间，后台进程可以继续处理其他事件。一项工作需要人作决定，不会让其他工作也跟着等。"},{"id":"s-90da7ae0954cbc17","level":3,"text":"### 发件箱\n\n和对话助手交谈时，用户常常一边等答案，一边看着 Claude 分析、调用工具、逐步写出回复。持续运行的 Agent 大部分工作在后台完成，用户通常只需要结果和少量必要细节。\n\n一次运行可以有三种结局。Agent 有话要告诉用户，把消息交出去。没有值得打扰用户的事，安静结束。需要权限或补充信息，就暂缓工具调用，向用户提出请求。\n\n![图 6　三种结束方式和发件箱的投递过程](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-06.png)\n\n图 6　三种结束方式和发件箱的投递过程\n\n多数 Agent 有一个能直接发送消息的工具就够了。需要控制投递节奏，或者希望发送出错后能恢复，再单独设发件箱。\n\n它和事件收件箱很像。一张表保存待发消息，一个后台投递程序读取记录，决定哪些该发，再把消息交给用户。暂缓调用时产生的确认请求也可以走这条路，或直接显示在产品界面里。\n\n同样需要调整的还有发送频率。消息太多，用户觉得吵。发得太少，又可能错过必须知道的事。我们建议[专门为此做评估](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)。实践中，我们宁愿让它刚开始少打扰一些，等它逐渐证明哪些消息有用，再多占用一点用户的注意力。"},{"id":"s-fbaa66c289944ae1","level":2,"text":"## 五个部分怎样一起工作\n\n| 组成部分 | 保存或控制什么 | 谁在什么时候用 |\n| --- | --- | --- |\n| 事件收件箱 | 已可处理的事件，通常保存在数据库表里 | 后台进程领取事件并启动运行 |\n| 定时器 | 单独保存将来的跟进和日程 | 调度程序定期检查 |\n| 记忆 | 保存在数据库或对象存储里的文件 | Agent 在运行中读写 |\n| 权限 | 凭据代理、自动检查和暂缓调用机制 | 每次运行准备执行工具时 |\n| 发件箱 | 待投递的消息，通常另存一张表 | 投递程序决定何时发出 |\n\n在自己搭建的系统里，无论是用户消息、webhook 通知还是定时器到期，一次运行都从收件箱里的事件开始。后台进程取出事件，在新会话或已有会话里唤醒 Agent。它先读记忆，在权限允许的范围内做事，再把新了解到的内容写回去。有结果需要送达，就交给发件箱和投递程序。\n\n这Agent 可以在这次运行中安排好下次跟进的时间。用户回复一条消息，也能让新事件回到收件箱。每次工作都很短，这个过程却可以一直持续下去。\n\n![图 7　自建架构里，事件、运行、记忆、权限和投递怎样衔接](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-07.gif)\n\n图 7　自建架构里，事件、运行、记忆、权限和投递怎样衔接"},{"id":"claude-managed-agents","level":3,"text":"### 改用 Claude Managed Agents，哪些工作还要自己做\n\n托管方案能接过记忆、可靠性和安全方面相当一部分工作。\n\n记忆存储由 Anthropic 提供，自托管时则放在自己的环境里。我们创建存储，放入最初的指令文件，再把它附到会话上。服务能在不同运行之间同步记忆，给每次修改记录版本。Agent 要处理外部内容时，[把某份存储设为只读](https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session)尤其有用。[Dreaming](https://platform.claude.com/docs/en/managed-agents/dreams) 当时也已经开放研究预览。\n\n在运行方面，[执行框架、沙箱和会话日志彼此独立](https://www.anthropic.com/research/managed-agents)。沙箱出了问题，执行框架可以再准备一个。执行框架本身中断，新的执行框架也能从日志里的最后一个事件继续。\n\n我们省下最多时间和复杂性的地方是权限和安全。[凭据库](https://platform.claude.com/docs/en/managed-agents/vaults)负责保存凭据，[权限策略](https://platform.claude.com/docs/en/managed-agents/permission-policies)可以检查危险操作，也能让工具调用停下来等人确认。\n\n固定日程可以用[定时部署](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments)，到点直接启动会话，跳过收件箱。临时跟进的定时器和事件收件箱仍由应用自己实现。需要发件箱的话，也要自己做。\n\n![图 8　托管架构中，平台提供哪些部分，应用还要负责哪些部分](https://yus3nable.github.io/read/anthropic-fde-notes/assets/03-08.gif)\n\n图 8　托管架构中，平台提供哪些部分，应用还要负责哪些部分 · [怎样用 Claude Managed Agents 创建定时运行的 Agent](https://claude.dev/blog/building-effective-agent-automations/)"},{"id":"agent_3","level":3,"text":"### 持续运行需要多个 Agent 吗\n\n大多数项目，我们建议先用一个 Agent。任务足够广，拆开带来的收益值得付出额外的 token 开销，再考虑分给多个 Agent。具体怎样判断，可以接着看[什么时候该把子 Agent 合回主循环](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)。"},{"id":"s-0de1f1d064064773","level":2,"text":"## 致谢\n\n特别感谢 Rodrigo Olivares 和 Michael Segner 的贡献。"}],"notes":{}}</script>
+  <dialog id="font-menu" class="panel settings" aria-labelledby="settings-title" closedby="any">
+  <div class="panel-head"><h1 id="settings-title">阅读设置</h1><button type="button" data-close aria-label="关闭阅读设置" autofocus>×</button></div>
+  <div class="setting-row"><span>字号</span><div class="segments">
+    <button id="font-down" data-font="-1" type="button">缩小</button>
+    <button id="font-reset" data-font="reset" type="button">默认</button>
+    <button id="font-up" data-font="1" type="button">放大</button>
+  </div></div>
+  <label class="setting-row">主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+  <label class="setting-row">正文字体<select data-pref="face"><option value="sans">系统黑体</option><option value="serif">宋体</option><option value="kai">楷体</option></select></label>
+  <label class="setting-row">行距<select data-pref="leading"><option value="tight">紧凑</option><option value="normal">标准</option><option value="loose">宽松</option></select></label>
+  <label class="setting-row">正文宽度<select data-pref="measure"><option value="narrow">较窄</option><option value="normal">标准</option><option value="wide">较宽</option></select></label>
+  <label class="setting-row">代码自动换行<input type="checkbox" data-pref="wrap"></label>
+  <label class="setting-row">复制小节时带上出处<input type="checkbox" data-pref="cite"></label>
+  <label class="setting-row reader-only">专注阅读<input type="checkbox" data-pref="immersive"></label>
+  <p class="storage-warning" hidden>浏览器无法保存偏好，本页仍可使用。</p>
+</dialog>
+
+<dialog id="notebook" class="panel notebook" aria-labelledby="notebook-title" closedby="any">
+  <div class="panel-head"><h1 id="notebook-title">书签和笔记</h1><button type="button" data-close aria-label="关闭笔记" autofocus>×</button></div>
+  <div class="notebook-controls">
+    <select id="note-book" aria-label="筛选资料"><option value="">全部资料</option></select>
+    <select id="note-kind" aria-label="筛选笔记类型">
+      <option value="">全部类型</option><option value="bookmark">书签</option><option value="highlight">划线</option><option value="note">笔记</option>
+      <option>没懂</option><option>值得复习</option><option>可以实践</option>
+    </select>
+    <input type="search" id="note-search" placeholder="查找摘录和笔记" aria-label="查找摘录和笔记">
+  </div>
+  <div class="note-list"></div>
+  <div class="panel-foot">
+    <button class="reader-only action" id="write-note" type="button">写笔记</button>
+    <button type="button" id="export-md">导出 Markdown</button>
+    <button type="button" id="export-json">备份全部</button>
+    <button type="button" id="import-json">导入备份</button>
+    <input type="file" id="note-file" accept=".json,application/json" hidden>
+  </div>
+  <p class="storage-hint">笔记和进度仅保存在此浏览器。可用 JSON 备份在其他设备恢复。</p>
+  <p id="note-status" role="status"></p>
+</dialog>
+
+<dialog id="note-edit" class="panel" aria-labelledby="edit-title" closedby="closerequest">
+  <form id="edit-form">
+    <div class="panel-head"><h1 id="edit-title">写笔记</h1><button type="button" data-close aria-label="关闭编辑">×</button></div>
+    <p class="note-origin"></p>
+    <blockquote class="note-quote" hidden></blockquote>
+    <textarea id="note-text" maxlength="12000" aria-label="笔记内容" placeholder="记录此刻的想法…" rows="5" autofocus></textarea>
+    <div class="panel-foot">
+      <select id="note-label" aria-label="笔记标签"><option value="">不加标签</option><option>没懂</option><option>值得复习</option><option>可以实践</option></select>
+      <button type="button" data-close>取消</button>
+      <button type="submit" class="action">保存</button>
+    </div>
+    <p role="status" class="edit-status"></p>
+  </form>
+</dialog>
+
+<p id="notice" class="toast" role="status" aria-live="polite"></p>
+
+</body>
+</html>

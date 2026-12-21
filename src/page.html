@@ -39,11 +39,12 @@
         </div>
         <div class="library-heading">
           <h2 id="library-title">资料库 <span id="collection-total">{{TOTAL}}</span></h2>
-          <div class="filters" role="group" aria-label="内容类型" data-enhance hidden>
+          <div class="filters" role="group" aria-label="内容分类" data-enhance hidden>
             <button type="button" data-filter="全部" aria-pressed="true">全部</button>
             <button type="button" data-filter="课程" aria-pressed="false">课程</button>
             <button type="button" data-filter="书籍" aria-pressed="false">书籍</button>
             <button type="button" data-filter="文章" aria-pressed="false">文章</button>
+            {{CATEGORIES}}
           </div>
           <button class="icon-btn" type="button" id="view-mode" aria-label="紧凑书架" title="紧凑书架" aria-pressed="false" data-enhance hidden>
             <svg aria-hidden="true"><use href="#compact"/></svg>

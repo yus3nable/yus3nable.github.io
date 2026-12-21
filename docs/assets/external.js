@@ -1,8 +1,8 @@
 /* Keep existing external URLs usable. The full reader has its own styles and never changes the host theme. */
-import { catalog, element, loadJSON, siteRoot } from "./shared.js?v=64f78769065f93a1";
-import { initCopy } from "./copy.js?v=64f78769065f93a1";
-import { createPosition } from "./position.js?v=64f78769065f93a1";
-import { readerURL, validRoute } from "./storage.js?v=64f78769065f93a1";
+import { catalog, element, loadJSON, siteRoot } from "./shared.js?v=ade99d7ea2cb4d28";
+import { initCopy } from "./copy.js?v=ade99d7ea2cb4d28";
+import { createPosition } from "./position.js?v=ade99d7ea2cb4d28";
+import { readerURL, validRoute } from "./storage.js?v=ade99d7ea2cb4d28";
 
 export async function attachReader() {
   const article = document.querySelector(".md-content__inner, .prose");

@@ -144,7 +144,24 @@ def cover_svg(item):
 <text x="26" y="226" font-size="8" letter-spacing=".65">{escape(style.get('footer', ''))}</text></g></svg>'''
 
 
-def card(item, position):
+def series_contents(item, rows):
+    if not item.get('subcategory'):
+        return ''
+    if not item.get('category') or not item['local']:
+        raise ValueError(f'子分类需要上级分类和本站目录：{item["id"]}')
+    pages = [row for row in rows if '#' not in row['route']]
+    links = ''.join(
+        f'<li><a href="{escape(urljoin(item["base"], page["route"]))}">{escape(page["title"])}</a></li>'
+        for page in pages
+    )
+    return (
+        f'<details class="series" data-category="{escape(item["category"])}">'
+        f'<summary>{escape(item["subcategory"])} · {len(pages)} 篇</summary>'
+        f'<ol>{links}</ol></details>'
+    )
+
+
+def card(item, position, rows):
     loading = ' loading="lazy"' if position >= 3 else ''
     home = escape(item['base'])
     title = escape(item['title'])
@@ -159,6 +176,7 @@ def card(item, position):
     </div>
     <span class="read-link">开始阅读<svg aria-hidden="true"><use href="#go"/></svg></span>
   </a>
+{series_contents(item, rows)}
 </article>'''
 
 
@@ -242,6 +260,8 @@ def collect_indexes(root, output, catalog, sync, pending):
                 'id',
                 'title',
                 'kind',
+                'category',
+                'subcategory',
                 'subtitle',
                 'aliases',
                 'topics',
@@ -278,6 +298,7 @@ def generate(root, output, sync, pending):
     for item in catalog:
         (output / 'assets' / item['cover']).write_text(cover_svg(item), encoding='utf-8')
     options = ''.join(f'<option value="{item["id"]}">{escape(item["title"])}</option>' for item in catalog)
+    categories = dict.fromkeys(item['category'] for item in catalog if item.get('category'))
     home = render(
         (src / 'page.html').read_text(encoding='utf-8'),
         **templates(root),
@@ -286,7 +307,13 @@ def generate(root, output, sync, pending):
         DATA=script_data(public),
         TOTAL=len(catalog),
         OPTIONS=options,
-        COLLECTIONS='\n'.join(card(item, index) for index, item in enumerate(catalog)),
+        CATEGORIES=''.join(
+            f'<button type="button" data-filter="{escape(name)}" aria-pressed="false">{escape(name)}</button>'
+            for name in categories
+        ),
+        COLLECTIONS='\n'.join(
+            card(item, index, indexes[item['id']]) for index, item in enumerate(catalog)
+        ),
     )
     (output / 'index.html').write_text(home, encoding='utf-8')
     external_count = sum(

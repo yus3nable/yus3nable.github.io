@@ -1,7 +1,7 @@
-import { enhance, element, initShared, isTyping, siteRoot } from "./shared.js?v=64f78769065f93a1";
-import { entryURL, local, migrateHistory, progress, readerURL } from "./storage.js?v=64f78769065f93a1";
-import { bindQuery, resultLink, resultList, searchLibrary, selectSources } from "./search.js?v=64f78769065f93a1";
-import { initNotebook } from "./notes.js?v=64f78769065f93a1";
+import { enhance, element, initShared, isTyping, siteRoot } from "./shared.js?v=ade99d7ea2cb4d28";
+import { entryURL, local, migrateHistory, progress, readerURL } from "./storage.js?v=ade99d7ea2cb4d28";
+import { bindQuery, resultLink, resultList, searchLibrary, selectSources } from "./search.js?v=ade99d7ea2cb4d28";
+import { initNotebook } from "./notes.js?v=ade99d7ea2cb4d28";
 
 const byId = (id) => document.getElementById(id);
 const libraryData = byId("library-data");
@@ -84,7 +84,9 @@ const list = resultList(byId("results-list"), byId("more-results"), (match) =>
 
 function applyQuery(tokens, current) {
   const items = library.filter(
-    (item) => (filter === "全部" || filter === item.kind) && (!scope.value || scope.value === item.id),
+    (item) =>
+      (filter === "全部" || filter === item.kind || filter === item.category) &&
+      (!scope.value || scope.value === item.id),
   );
   const { candidates, words } = selectSources(items, tokens);
   list.clear();
@@ -98,6 +100,8 @@ function applyQuery(tokens, current) {
       [
         item.title,
         item.subtitle,
+        item.category,
+        item.subcategory,
         ...item.topics,
         ...(item.aliases || []),
         card.querySelector(".collection-description").textContent,
@@ -162,6 +166,19 @@ function setFilter(value) {
   filters.forEach((control) =>
     control.setAttribute("aria-pressed", String(control.dataset.filter === filter)),
   );
+  for (const series of document.querySelectorAll(".series")) {
+    series.open = series.dataset.category === filter;
+  }
+  const url = new URL(location.href);
+  if (filter === "全部") url.searchParams.delete("category");
+  else url.searchParams.set("category", filter);
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+}
+const category = new URL(location.href).searchParams.get("category");
+if (filters.some((control) => control.dataset.filter === category)) {
+  setFilter(category);
+  scope.value = "";
+  update();
 }
 scope.addEventListener("change", () => {
   setFilter("全部");

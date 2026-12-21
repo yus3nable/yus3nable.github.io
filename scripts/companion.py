@@ -85,6 +85,7 @@ def build_companion(root, output, item, rows, version):
         ROOT_PREFIX='',
         BOOK_TITLE=title,
         SCOPE='整门课' if item['kind'] == '课程' else '全书',
+        PAGE_SCOPE='本章',
         NAVIGATION='<details class="course-outline"><summary>全部章节</summary><ol></ol></details>',
         MATERIAL_ID=key,
         PAGE_ID='',

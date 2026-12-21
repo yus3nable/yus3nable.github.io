@@ -64,7 +64,7 @@ def page_manifest(material, item):
     return data, pages
 
 
-def navigation(pages, current, outline, sections):
+def navigation(pages, current, outline, sections, label='全部章节'):
     if len(pages) == 1:
         if not sections:
             return ''
@@ -96,7 +96,7 @@ def navigation(pages, current, outline, sections):
             f'<li><div class="chapter-row" data-page="{page.id}">{link}{button}</div>{sublist}</li>'
         )
     return (
-        '<details class="course-outline"><summary>全部章节</summary><ol>'
+        f'<details class="course-outline"><summary>{label}</summary><ol>'
         + ''.join(rows)
         + '</ol></details>'
     )
@@ -226,6 +226,7 @@ def build_material(root, output, item, template, common, version, aliases):
 
     content_version = write_json(destination / 'search.json', documents)
     outline_version = write_json(destination / 'outline.json', outline) if len(order) > 1 else None
+    series = data['kind'] == '文章' and len(order) > 1
     for page in order:
         body, sections, copy = prepared[page.id]
         location = Path('read') / key / page.route
@@ -253,8 +254,9 @@ def build_material(root, output, item, template, common, version, aliases):
             CONTENT_VERSION=content_version,
             ROOT_PREFIX=prefix,
             SEARCH_FILE=prefix + 'search.json',
-            SCOPE='整门课' if data['kind'] == '课程' else '全书',
-            NAVIGATION=navigation(order, page, outline, sections),
+            SCOPE='全部文章' if series else ('整门课' if data['kind'] == '课程' else '全书'),
+            PAGE_SCOPE='本篇' if series else '本章',
+            NAVIGATION=navigation(order, page, outline, sections, '全部文章' if series else '全部章节'),
             BODY=body,
             PREV=prev,
             NEXT=nxt,

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>我们怎样把一个想法做成真正上线的 AI Agent · 阅读室</title>
+  <link rel="canonical" href="https://yus3nable.github.io/read/anthropic-fde-notes/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#faf9f5">
+  <script src="../../assets/theme.js?v=ade99d7ea2cb4d28"></script>
+  <link rel="stylesheet" href="../../assets/theme.css?v=ade99d7ea2cb4d28">
+  <link rel="stylesheet" href="../../assets/reader.css?v=ade99d7ea2cb4d28">
+  <link rel="stylesheet" href="../../assets/section-copy.css?v=ade99d7ea2cb4d28">
+  <link rel="modulepreload" href="../../assets/search.js?v=ade99d7ea2cb4d28">
+  <script type="module" src="../../assets/reader.js?v=ade99d7ea2cb4d28"></script>
+</head>
+<body class="reader">
+  <a class="skip-link" tabindex="0" href="#main">跳到正文</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 2v15"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.7 8.7 0 0 1 10.6 3.5a8.8 8.8 0 1 0 9.9 9.9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+  <symbol id="notepad" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-2v18m3-13h5m-5 4h4"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="compact" viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></symbol>
+  <symbol id="expanded" viewBox="0 0 24 24"><path d="M3 4h5v6H3zM3 14h5v6H3zM12 5h9m-9 4h6m-6 6h9m-9 4h6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="../../" aria-label="返回阅读室"><svg aria-hidden="true"><use href="#book"/></svg><span>阅读室</span></a>
+      <span class="book-name">Anthropic FDE 一线笔记</span>
+      <div class="find-bar" role="group" aria-label="页内查找" hidden>
+        <span class="find-count" role="status"></span>
+        <button type="button" data-find="-1" aria-label="上一个匹配"><svg aria-hidden="true"><use href="#up"/></svg></button>
+        <button type="button" data-find="1" aria-label="下一个匹配"><svg aria-hidden="true"><use href="#down"/></svg></button>
+        <button type="button" data-find="close" aria-label="结束查找">×</button>
+      </div>
+      <div class="reading-controls">
+        <button class="icon-btn desktop-bookmark" type="button" data-bookmark data-enhance aria-label="添加书签" aria-pressed="false" title="添加书签" hidden>
+          <svg aria-hidden="true"><use href="#saved"/></svg>
+        </button>
+        <div class="tools" data-enhance hidden>
+  <button class="icon-btn notes-toggle" type="button" aria-label="书签和笔记" title="书签和笔记" data-open="notebook">
+    <svg aria-hidden="true"><use href="#notepad"/></svg>
+  </button>
+  <button class="font-toggle" type="button" aria-haspopup="dialog" aria-controls="font-menu" aria-label="阅读设置" title="阅读设置" data-open="font-menu">Aa</button>
+  <button class="icon-btn theme-toggle" type="button" aria-label="切换到夜间模式" title="切换到夜间模式" aria-pressed="false">
+    <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+    <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+  </button>
+</div>
+
+      </div>
+    </div>
+  </header>
+  <div class="read-progress" aria-hidden="true"><div></div></div>
+  <div class="layout">
+    <aside>
+      <nav id="reader-nav" aria-label="阅读目录" tabindex="-1">
+        <div class="search-box" data-enhance hidden>
+          <div class="search-input">
+            <svg aria-hidden="true"><use href="#magnifier"/></svg>
+            <input type="search" maxlength="512" class="search" aria-label="搜索正文" placeholder="搜索正文" autocomplete="off" data-index="search.json?v=d461cb2eb275113d" data-prefix="">
+          </div>
+          <div class="search-content" hidden>
+            <div class="segments scope-switch" role="group" aria-label="阅读搜索范围">
+              <button type="button" data-scope="book" aria-pressed="true">全部文章</button>
+              <button type="button" data-scope="chapter" aria-pressed="false">本篇</button>
+            </div>
+            <p role="status" class="search-status"></p>
+            <div class="search-results"></div>
+            <button class="more show-more" type="button" hidden>查看更多结果</button>
+            <button class="more retry" type="button" hidden>重试</button>
+          </div>
+        </div>
+        <details class="course-outline"><summary>全部文章</summary><ol><li><div class="chapter-row" data-page="01"><a href="index.html" aria-current="page">我们怎样把一个想法做成真正上线的 AI Agent</a><button hidden type="button" class="chapter-toggle" data-chapter="01" aria-label="我们怎样把一个想法做成真正上线的 AI Agent的小节" aria-controls="rr-sections-0" aria-expanded="true"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-0"><ul class="chapter-sections"><li><a href="#s-cfe512f8681c2ec9" data-section-id="s-cfe512f8681c2ec9">确定优先级</a><ul><li><a href="#s-51b261d4c68b8945" data-section-id="s-51b261d4c68b8945">从候选场景里挑出值得投入的项目</a></li></ul></li><li><a href="#s-16d777fa7c491f81" data-section-id="s-16d777fa7c491f81">调研和设计一起做</a><ul><li><a href="#s-c30a812493119dd3" data-section-id="s-c30a812493119dd3">弄清楚今天这项工作怎么做</a></li><li><a href="#agent_1" data-section-id="agent_1">先设计有了 Agent 之后的流程</a></li><li><a href="#s-74a13941ea97c4c7" data-section-id="s-74a13941ea97c4c7">设计能供下一个项目复用的平台</a></li><li><a href="#s-61595edda14b0e20" data-section-id="s-61595edda14b0e20">跟最后要签字的人约好验收标准</a></li></ul></li><li><a href="#s-ada1402dec91941b" data-section-id="s-ada1402dec91941b">开发、评估，在生产环境里验证</a><ul><li><a href="#s-7c5d554feb8ef42c" data-section-id="s-7c5d554feb8ef42c">先做一个能让业务专家试看的原型</a></li><li><a href="#s-3723e112ca8c6ea7" data-section-id="s-3723e112ca8c6ea7">把验收要求变成能反复运行的评估</a></li><li><a href="#agent_2" data-section-id="agent_2">根据一轮轮评估改进 Agent</a></li><li><a href="#s-d8236e4290515ff1" data-section-id="s-d8236e4290515ff1">准备生产环境</a></li><li><a href="#s-d457d262daf1e263" data-section-id="s-d457d262daf1e263">和现有流程并行处理真实业务</a></li></ul></li><li><a href="#s-3178c4090206f930" data-section-id="s-3178c4090206f930">决定是否上线</a><ul><li><a href="#s-8f5af88342d77db9" data-section-id="s-8f5af88342d77db9">核对证据，完成最终审批</a></li></ul></li><li><a href="#s-ad0e022403d95aca" data-section-id="s-ad0e022403d95aca">推广和长期维护</a><ul><li><a href="#s-61b9718782ec8d37" data-section-id="s-61b9718782ec8d37">安排切换和推广</a></li><li><a href="#s-498d20b470de3bfb" data-section-id="s-498d20b470de3bfb">让接手的人能继续运行和改进它</a></li></ul></li><li><a href="#s-77eeea282dcc4e87" data-section-id="s-77eeea282dcc4e87">下一次做项目，哪些东西可以沿用</a></li><li><a href="#s-743a19f0bd9af572" data-section-id="s-743a19f0bd9af572">延伸阅读</a></li><li><a href="#s-0de1f1d064064773" data-section-id="s-0de1f1d064064773">致谢</a></li></ul></div></li><li><div class="chapter-row" data-page="02"><a href="pages/02.html">别让基础设施拖慢 Agent 开发</a><button hidden type="button" class="chapter-toggle" data-chapter="02" aria-label="别让基础设施拖慢 Agent 开发的小节" aria-controls="rr-sections-1" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-1" hidden></div></li><li><div class="chapter-row" data-page="03"><a href="pages/03.html">怎样让 Agent 持续运行</a><button hidden type="button" class="chapter-toggle" data-chapter="03" aria-label="怎样让 Agent 持续运行的小节" aria-controls="rr-sections-2" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-2" hidden></div></li><li><div class="chapter-row" data-page="04"><a href="pages/04.html">什么时候该把子 Agent 合回主循环</a><button hidden type="button" class="chapter-toggle" data-chapter="04" aria-label="什么时候该把子 Agent 合回主循环的小节" aria-controls="rr-sections-3" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-3" hidden></div></li><li><div class="chapter-row" data-page="05"><a href="pages/05.html">用 AI 改造旧系统，动手前要准备什么</a><button hidden type="button" class="chapter-toggle" data-chapter="05" aria-label="用 AI 改造旧系统，动手前要准备什么的小节" aria-controls="rr-sections-4" aria-expanded="false"><svg aria-hidden="true"><use href="#down"/></svg></button></div><div id="rr-sections-4" hidden></div></li></ol></details>
+      </nav>
+    </aside>
+    <main tabindex="-1" id="main">
+      <article class="prose" data-material-id="anthropic-fde-notes" data-page-id="01"><h1 id="ai-agent">我们怎样把一个想法做成真正上线的 AI Agent</h1>
+<p><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">英文原文 · How Anthropic's engineers turn ideas into AI agents</a></p>
+<p>原作者 Abby Sticha · 2026-12-07 · 第一人称中文重述</p>
+<p>在 Anthropic，我们的前线部署工程师（Forward Deployed Engineers，简称 FDE）和技术交付负责人会深入客户团队，和他们一起把 Agent 用到实际业务中。我们在<a href="https://claude.com/resources/collections/notes-from-the-field">一线笔记</a>里分享的经验，就来自这些项目。</p>
+<p>今天，一家企业可能只花几天就能做出一个能用的 Agent 原型。接下来，要让它进入生产环境，通常得花更长时间。监管要求严格的行业尤其如此。</p>
+<p>我们的大部分时间花在了 Agent 周围的事情上。它要从公司系统读取资料，或者把结果写回去，我们得先拿到相应权限。它做得对不对，需要熟悉这门业务的人抽时间看。万一出了问题，要承担责任的风险与合规部门也得同意上线。</p>
+<p>即使大家都想把项目做成，对 Agent 要做到什么程度、看到哪些证据才肯签字，意见也可能相差很远。于是，项目做了一半才发现有些数据拿不到，快达到验收要求了，标准又变了，直到上线前一周才第一次接受安全审查。</p>
+<p>我们逐渐把和客户一起做项目的经验整理成了五个阶段、十三个步骤。我们希望企业自己的技术和业务团队也能用这套做法，独立把下一个想法做成能上线的 Agent。</p>
+<p><a href="assets/01-01.gif" class="image-link"><img alt="图 1　从筛选项目到持续维护的十三个步骤。下一个项目可以沿用同一套平台，从第一步重新开始。" src="assets/01-01.gif" width="1360" height="1024" decoding="async"></a></p>
+<p class="illustration-caption">图 1　从筛选项目到持续维护的十三个步骤。下一个项目可以沿用同一套平台，从第一步重新开始。</p>
+<h2 id="s-cfe512f8681c2ec9">确定优先级</h2>
+<p>在挑具体项目之前，公司领导层和负责推动转型的团队得先想清楚，企业希望在 AI 生态中扮演什么角色，准备走多远、走多快，又要为此做哪些准备。</p>
+<p>目标决定了我们优先选哪些场景，愿意尝试多前沿的能力。节奏则关系到组织方式。可以逐个部门推进，可以几条业务线同时开始，甚至可以在原有组织之外，按从一开始就使用 AI 的方式另建一套对应的组织。</p>
+<p>接下来，我们把注意力放在战略已经明确之后的工作上。</p>
+<h3 id="s-51b261d4c68b8945">从候选场景里挑出值得投入的项目</h3>
+<p>和我们合作的企业，手头往往有几十个甚至上百个想用 Agent 解决的问题。我们先后做两次判断。第一，技术上适不适合，商业上值不值得。第二，眼下有没有条件动手。</p>
+<p>根据答案，有的项目进入设计，有的暂缓，有的改用别的方案，还有的留在候选清单里。</p>
+<p><a href="assets/01-02.png" class="image-link"><img alt="图 2　两次判断和四种去向" src="previews/7fc89120a24da128.webp" width="2040" height="1476" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 2　两次判断和四种去向</p>
+<h4 id="agent">这项工作适合交给 Agent 吗</h4>
+<p>我们希望选出来的场景既能用上模型的推理能力，也能给业务带来实实在在的改变。为此，我们会先看有没有更简单的办法。</p>
+<p>现有的 Claude 产品已经能做，就先从那里开始。预测问题往往更适合机器学习模型，优化问题可以交给运筹学求解器，规则完全确定的工作写成普通程序就好。一次分类或摘要，调用一次 API 可能就够了。</p>
+<p>一项实际业务往往混合了好几种工作。拿理赔审核来说，有些步骤按固定规则执行，有几处需要判断，中间还有大量查资料、整理格式的工作。所以我们会拆开来逐步看。我们见过的一类失误是，等有人把规则完整写下来，才发现整件事都可以按确定的步骤执行，团队却已经为它做了一个 Agent。</p>
+<p><a href="assets/01-03.png" class="image-link"><img alt="图 3　固定流程与需要大量判断的任务" src="previews/ed48995d5ef2a6ff.webp" width="2040" height="1326" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 3　固定流程与需要大量判断的任务</p>
+<h4 id="s-0586be8dc22c5ddf">从技术和业务两方面问十个问题</h4>
+<p>排除更简单的办法之后，我们先看 Agent 能不能把这项工作做好。</p>
+<table>
+<thead>
+<tr>
+<th>我们要判断的事</th>
+<th>具体要问的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>步骤之间的关系</td>
+<td>是否要跨几个系统、走好几个步骤，并且得根据前面的结果判断下一步怎么做？</td>
+</tr>
+<tr>
+<td>判断</td>
+<td>每个案例都得结合上下文解释政策、处理模糊之处吗？还是照固定规则就能完成？</td>
+</tr>
+<tr>
+<td>指引</td>
+<td>有没有现成的标准操作规程（SOP）、政策或模板？如果没有，能否在几天内写出来？</td>
+</tr>
+<tr>
+<td>核查</td>
+<td>结果有没有明确的结构，能否检查？例如报告、申报材料、提取出的信息或决策备忘录。</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>什么触发任务、输入有哪些、怎样算完成，这三件事能否各用一句话说清？</td>
+</tr>
+</tbody>
+</table>
+<p>接下来再看，这项工作值得我们投入多少。</p>
+<table>
+<thead>
+<tr>
+<th>我们要判断的事</th>
+<th>具体要问的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务价值</td>
+<td>能否衡量业务部门关心的变化，例如成本、处理周期、处理能力、收入或风险？</td>
+</tr>
+<tr>
+<td>业务量和频率</td>
+<td>把每次处理的成本算进去，业务量和发生频率足以带来预期回报吗？</td>
+</tr>
+<tr>
+<td>出错的后果</td>
+<td>流程能承受 Agent 可能犯的错误及其风险吗？承受不了的话，需要哪些人工复核和控制？</td>
+</tr>
+<tr>
+<td>补救措施</td>
+<td>有没有经办与复核分离、对账、签字确认等多道检查，避免一处漏检就让错误进入最终结果？</td>
+</tr>
+<tr>
+<td>价值能维持多久</td>
+<td>一年后还值得保留吗？模型近期的新能力会不会让这项开发失去必要性？</td>
+</tr>
+</tbody>
+</table>
+<p>两方面合起来看，如果全部或大多数问题的答案都支持采用 Agent，我们才会建议做。</p>
+<p><a href="assets/01-04.png" class="image-link"><img alt="图 4　把技术适用性和商业价值放在一起看" src="previews/cc829f25669e2fa6.webp" width="2040" height="1500" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 4　把技术适用性和商业价值放在一起看</p>
+<h4 id="s-26eb628032685261">现在具备开工条件吗</h4>
+<p>即使项目值得做，我们也会等下面几方面的条件已经落实，或至少有了明确日期，再为它安排专门团队。</p>
+<ul>
+<li><strong>系统和环境。</strong> 列出源系统和 API，确认账号凭据和网络路径可用，准备好与生产环境相近的测试环境，避免后来部署 MCP 服务或准备生产环境时才遇到障碍。</li>
+<li><strong>业务知识。</strong> 找到现行操作规程和已经写下来的决策逻辑，尤其要问清熟手平时凭经验就能处理的例外。</li>
+<li><strong>数据。</strong> 争取对生产数据的只读权限，最好还能按时间留存快照。这样就能从实际系统构造评估案例，少依赖人工挑选的旧案例，也能更早进入影子运行。</li>
+<li><strong>人员。</strong> 业务上有一个能裁决争议的直接负责人，有每周能留出固定时间复核的专家，有能开发、部署连接服务的工程师，有能协调解决障碍的高层支持者。一线团队也得愿意改变工作方式，否则 Agent 做得再好，带来的变化也有限。</li>
+<li><strong>安全与合规。</strong> 弄清楚要走哪些审查，尽早启动，让审查和开发同时往前走。</li>
+</ul>
+<p>按我们的经验，工期的大部分风险都藏在这里。系统权限、环境开通、安全与架构审查往往得等其他团队，有时比开发本身还久。我们建议第一天就申请。条件还不够的项目先暂缓，写清需要补齐什么。两次判断都通过，才进入下一阶段。</p>
+<h2 id="s-16d777fa7c491f81">调研和设计一起做</h2>
+<p>越了解业务，我们越清楚该怎样设计。设计得越具体，又越容易看出哪些业务细节还没弄明白。</p>
+<h3 id="s-c30a812493119dd3">弄清楚今天这项工作怎么做</h3>
+<p>在许多企业，工作究竟怎么做，往往没写下来。即便有文档，也可能已经过时。最了解情况的人恰好也是时间最紧的人。</p>
+<p>我们会安排几轮深入调研，让工程师和业务专家一起，从头到尾看一遍实际流程，记下每一步用到的系统和工具。规程清楚、例外明确、有专人解决说法不一致的地方，调研就会快很多。我们也建议为专家留出专门时间，把调研过程录下来供 Claude 分析。</p>
+<p>同时记下现在的业务量、处理周期、错误率，以及团队平时用来衡量质量的指标。以后评估项目带来的价值，就有了可以比较的起点。</p>
+<p>调研会形成一份类似产品需求文档的 Agent 需求文档（ARD）。它要写清业务问题及影响、现有流程、拟交给 Agent 的范围、限制措施和人工复核、评估办法与成功标准、安全和治理要求，以及分工、风险和时间安排。每一部分发现的风险和依赖，都要有人负责，争取在开发期间解决。</p>
+<p><strong>我们建议调研第一天就开始写 ARD，哪怕大部分地方还空着。</strong> 空白处恰好告诉我们，下一次见到专家，这一小时最值得花在哪些问题上。草稿还能让我们及早看出，范围是否小到很难推广，或大到技术上难以实现。调研结束时，设计就从这份文档开始。</p>
+<h3 id="agent_1">先设计有了 Agent 之后的流程</h3>
+<p>我们会重新过一遍整项工作。有的步骤可以省掉，有的需要新增，先后顺序也可能改变。还得看看，依赖这项工作的其他流程今后怎么衔接。</p>
+<p>哪些事交给 Agent，哪些留给人？人原来的工作会怎样改变，在哪一步复核？Agent 处理不了的案例，谁来接手？</p>
+<p>我们会把新旧流程写到同样细，请业务专家并排核对，看有没有遗漏他们今天实际在做的事。然后再决定由什么触发 Agent、给它哪些工具、在哪些地方作判断、何时转交给人，以及工作如何分给子 Agent 和工具。我们常用的几种组合方式，可以在<a href="https://www.anthropic.com/engineering/building-effective-agents">构建有效的 Agent</a>里找到。</p>
+<h3 id="s-74a13941ea97c4c7">设计能供下一个项目复用的平台</h3>
+<p>第一个项目里，我们通常一边做具体业务，一边设计平台。离开实际工作，很难判断平台该提供什么。有了第一次经验，同一业务部门后面的项目就应当能沿用它。按我们的经验，一家企业或一个业务部门共用一套<a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build">运行环境和 MCP 网关</a>很合适。</p>
+<p>连接公司系统时，我们会列出每一步需要的读写操作，通常按源系统分组，<a href="https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp">设计相应的 MCP 服务</a>。源系统有多少个 API，未必就要给 Agent 多少个工具。<a href="https://www.anthropic.com/engineering/writing-tools-for-agents">工具怎么划分</a>，取决于 Agent 要完成什么任务。</p>
+<p>Agent 和工具在隔离的运行环境里执行。我们得安排好<a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment">沙箱隔离、凭据管理和网络访问</a>。此外，平台还要管理容器从启动到回收的过程，存储会话状态，留下足以追查运行情况的记录。这部分越早准备好，部署到生产环境时要补的工作就越少。</p>
+<p>可以由 Anthropic 托管，例如当时处于公开测试阶段的 <a href="https://www.anthropic.com/engineering/managed-agents">Claude Managed Agents</a>，也可以交给第三方，或在企业自己的基础设施上运行。<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管方案</a>还允许企业保留托管的执行框架，让 Agent 在本地运行。选择时，我们通常先看数据允许去哪里、平台团队已经在维护什么、交接后谁来负责，以及企业有能力也愿意自己承担多少运维工作。</p>
+<h3 id="s-61595edda14b0e20">跟最后要签字的人约好验收标准</h3>
+<p>我们会请审批团队在开发前就把下面几项写下来。</p>
+<ul>
+<li>准确率怎么计算，样本覆盖到哪里，怎样做回归测试。</li>
+<li>哪些错误绝不能发生，哪些即使发生也必须被发现。和风险、合规团队一起列出这份短清单，再按风险等级分别定目标。</li>
+<li>哪些高风险或不可逆的动作需要人介入。</li>
+<li>Agent 能读哪些系统和数据，能往哪里写，哪些操作只能由人完成。</li>
+<li>用户怎样启动任务，在哪里看结果，怎样上报问题或推翻 Agent 的决定。</li>
+<li>哪些业务指标能及早反映变化，哪些要等一段时间才看得出来，各自以什么作为比较基准。</li>
+</ul>
+<p>第一次定下的质量目标可以先作为起点。没拿真实数据做过实验，往往很难知道能做到什么程度。实验后可以调整，<strong>正式进入生产测试前就要把目标定下来</strong>。标准一直在变，是上线日期一拖再拖的常见原因。通过这次验收之后，团队当然还可以继续改进。</p>
+<p><a href="assets/01-05.gif" class="image-link"><img alt="图 5　看完结果才定标准，与设计时先约好标准的区别" src="assets/01-05.gif" width="1360" height="892" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 5　看完结果才定标准，与设计时先约好标准的区别</p>
+<h2 id="s-ada1402dec91941b">开发、评估，在生产环境里验证</h2>
+<p>这一阶段我们通常按下面的顺序开始五项工作。实际做起来，它们会有重叠。直到影子运行期间，我们还会继续增加评估案例，反复调整 Agent。</p>
+<h3 id="s-7c5d554feb8ef42c">先做一个能让业务专家试看的原型</h3>
+<p>我们用操作规程和 ARD 写出第一版 Agent 说明。原型里已经有系统提示词、<a href="https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work">记录工作方法的技能</a>、连接企业系统的工具，以及完成工作要用的知识。后面反复改的也是这些部分。</p>
+<p>拿一个原型给业务专家看，通常比让他们读一份书面规格更快得到反馈，支持项目的负责人也能早点看到进展。听完专家对演示的意见，我们再到选定的运行环境里做出第一个能实际工作的版本。</p>
+<h3 id="s-3723e112ca8c6ea7">把验收要求变成能反复运行的评估</h3>
+<p>要衡量 Agent 做得怎么样，我们需要一批真实案例。每个案例都包含它能看到的输入，以及这项工作本应产生的结果。我们把这样一批案例叫作黄金数据集。</p>
+<p>我们最希望拿到的是一段时间内所有案例涉及的系统快照。Agent 会读哪些生产系统，就给哪些系统留快照。再通过与正式 MCP 服务行为相仿的模拟服务，把这些数据提供给它。</p>
+<p>这样做有两个好处。我们可以直接围绕将来要处理的数据改进 Agent，省去先用一套离线资料调好、接触线上数据后又得重做的过程。准备生产环境的工作也就提前开始了。</p>
+<p>业务专家的时间可以留给更擅长的事。我们通常建议做一个简单的复核页面，让他们不用碰代码就能看到结果，指出哪里错了，用自己的话写下应当怎么做。背后的评估框架能一次跑完所有案例，打分并报告结果，让这一轮和上一轮可以比较。还可以让另一个 Agent 根据反馈拟出提示词或技能的修改建议，交给工程师审查。专家每纠正一个问题，我们就多一个评估案例。</p>
+<p>如果一开始拿不到生产数据的读取权限，可以先用历史案例，请专家补上当时作出决定的理由。这样能先开工，但历史记录往往偏向常见情形，很少留下理由，到了影子运行时通常要多花些力气。合成数据适合最早的原型，往后很难只靠它做好评估。我们更愿意用经过脱敏、仍保留原来结构和各种不规整之处的历史资料。</p>
+<p>无论案例从哪里来，我们都遵循六个约定。</p>
+<ol>
+<li><strong>固定 Agent 当时看到的输入。</strong> 不预先清洗，也不挑好看的案例。线上资料有多乱，测试时就让它看到多乱。</li>
+<li><strong>保留实际比例。</strong> 常见情况、边界情况和公认难处理的变体，大致按业务中出现的比例分布。</li>
+<li><strong>留下理由。</strong> 只写通过或失败，我们知道错了，却很难知道该从哪里改。</li>
+<li><strong>固定版本。</strong> 一轮改进用同一版案例，新案例放到下一版。有时参考答案本身需要修正，甚至要移除某个案例。尤其是数据集很小时，比较两次成绩前得先排除这类变化的影响。</li>
+<li><strong>单独留一批不用来调试的案例。</strong> 反复改提示词和技能，也会让 Agent 只擅长手里这批题。每次发布前，用留出的那批再检查一次。</li>
+<li><strong>提前约定敏感数据怎么处理。</strong> 在移动任何数据之前就把这件事定下来。</li>
+</ol>
+<p>接下来，把验收标准写成评分规则。有明确答案的部分交给程序比对。需要判断的部分，请业务专家拟好评分细则，由模型评分，再请专家抽查。我们通常按出错的代价分配权重。在许多受监管的流程里，漏掉一次错误的后果远比一次误报严重。我们采用的评估方法见<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">怎样评估 AI Agent</a>。</p>
+<h3 id="agent_2">根据一轮轮评估改进 Agent</h3>
+<p>我们把围绕一套基准反复改进 Agent、直到达到验收标准的过程称为 <a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">hillclimbing</a>。我们经常用 Claude Code 帮忙读运行记录、归纳失败原因、提出改法。一轮通常这样做。</p>
+<ol>
+<li>跑完整套案例。条件允许时，每个案例重复几次。</li>
+<li>和业务专家一起看最终结果和完整执行记录。检查调用了什么工具、判断依据和中间结果是什么，找出做对和做错的步骤。</li>
+<li>把大量执行记录和专家反馈放在一起，按原因归类。比如，有些任务没核实结果就结束，有些选错了工具。我们通常先解决反复出现最多的问题，避免围着最近那一个案例打补丁。</li>
+<li>针对这类问题修改系统提示词、工具或技能，再跑一遍全量案例。既要看到这一类有改善，也要确认原先能做对的事没受影响。</li>
+</ol>
+<p>有时参考答案也得改。比如，理赔审核员给某个案例标了“批准”，而政策上季度已经更新，Agent 依据新政策作出的拒绝决定反倒是对的。</p>
+<p>每次发布都要有版本，事后才能查出哪一版得到了什么结果。我们会持续改进，直到在黄金数据集上达到验收要求。长任务加上评分，每一轮全量运行都可能很贵。团队可以事先约定预算和停止条件。日常快速检查挑一小部分案例就够了，值得确认的改动再跑全量。</p>
+<p><a href="assets/01-06.gif" class="image-link"><img alt="图 6　一轮改进的四个步骤和各版本逐步接近验收目标的示意" src="assets/01-06.gif" width="1360" height="660" loading="lazy" decoding="async"></a></p>
+<p class="illustration-caption">图 6　一轮改进的四个步骤和各版本逐步接近验收目标的示意</p>
+<h3 id="s-d8236e4290515ff1">准备生产环境</h3>
+<p>离线评估达标后，企业内部的开发团队会把测试过的 MCP 服务、容器和 Agent 运行环境部署到生产环境。各个工具换用正式凭据，连到对应的权威数据源，接好案件管理、工单、文档存储等周边系统的读取和回写流程。</p>
+<p>接着要把真正启动任务的方式接进来，可能是定时安排、上游事件，也可能是用户请求。用户和复核人员得有地方查看、处理结果。验收时约好的 Agent 身份、访问控制和具体权限，也都要落实。</p>
+<p>环境就绪后，我们建议先做一次小范围的冒烟测试，确认每个工具都能访问，Agent 也确实能从头到尾完成一个案例。</p>
+<h3 id="s-d457d262daf1e263">和现有流程并行处理真实业务</h3>
+<p>影子运行期间，Agent 和原来的团队各自处理同一批线上案例。业务仍按原流程执行，暂时不采纳 Agent 的结果。专家用同一套标准给两边评分。</p>
+<p>这时发现的错误会补进黄金数据集，供后续改进。我们也能量出每次运行的实际成本和延迟，看见测试环境里从未暴露的系统衔接问题，让使用它的人在上线前就了解它究竟做得怎样。</p>
+<p>我们建议尽早开始影子运行。改进工作可以在这段时间继续，因而能减少、甚至省去单独围绕快照反复调整的过程。同时，线上案例仍然可以持续留成快照，补充到固定的评估集里。</p>
+<h2 id="s-3178c4090206f930">决定是否上线</h2>
+<h3 id="s-8f5af88342d77db9">核对证据，完成最终审批</h3>
+<p>如果设计阶段就约好了验收标准，开发和验证期间又收齐了相应证据，到这里，是否上线应该已经不难判断。我们把决定和证据一起记录下来，请业务发起人和必须参与的治理部门完成审批。</p>
+<p>即使到了这里，仍有两件事常常让项目停下来。一件是好几个人各管一部分，却没有一个人能作最终决定。另一件是运营准备还没完成。可能没人接手，没说清什么时候退回旧流程，或者团队还没受过培训。受监管的业务还可能需要更新治理文件，让它们和新流程一致。</p>
+<p>提前请合适的人参与制定标准，到了这里就能看出好处。他们拿自己要求的证据，核对自己参与制定的条件。</p>
+<h2 id="s-ad0e022403d95aca">推广和长期维护</h2>
+<p>Agent 获准上线，接下来就是把它推开，并让它持续正常工作。前四个阶段都有结束的时候，这个阶段一直持续到 Agent 退役。</p>
+<h3 id="s-61b9718782ec8d37">安排切换和推广</h3>
+<p>可以一次全面启用，先开放某些类型的案例，或做一次有期限的试点。如果分批推进，我们通常先选影子运行表现最好的类型，再扩大范围。</p>
+<p>受监管业务中的 Agent 刚上线时，常常要由人检查部分甚至全部输出。何时可以缩小抽查比例，也要提前跟业务和风险团队约好，需要拿出哪些证据。</p>
+<p>正式上线前就要安排切换，包括手头还没办完的案例。回退条件要写得足够具体，让值班人员遇到情况就能照着做，无须临时开会决定。</p>
+<p>一线同事需要知道 Agent 能做什么、不能做什么，怎样上报和改判。人工推翻它的决定本来就是流程允许并预期会发生的事。培训之外，我们还得分别向各类用户说明，为什么值得换做法，日常哪些事会变轻松，哪些安排会变，哪些责任仍然留在自己手里。</p>
+<h3 id="s-498d20b470de3bfb">让接手的人能继续运行和改进它</h3>
+<p>上线前就应确定负责人，通常由项目技术负责人和业务专家负责人共同承担。他们要持续更新操作手册、评估集、提示词和回退办法，让最初参与开发的人离开后，其他人仍能运行和修改这个 Agent。</p>
+<p>我们也会帮他们把 Agent 纳入企业已有的发布流程。提示词、工具和模型的变化都要经过审查、回归评估和分批发布。有些项目里，我们在开发前就会先看现有发布和治理制度，找出需要调整的地方。</p>
+<p>上线后，负责人要一直做好两件事。</p>
+<p>一是持续衡量表现。对真实结果抽样检查，<a href="https://claude.com/resources/articles/how-teams-evaluate-new-models">每次变更，包括升级模型，都要做回归评估</a>。监测质量偏移和单次处理成本，设置告警。复核发现的错例加入评估集，下一次修改就能测到。有了这套做法，升级模型也可以像日常发布一样处理。</p>
+<p>二是让 Agent 和操作规程同步。规程发生变化，就同时改指令，避免新旧做法并存。反过来，开发中业务专家作出的每个决定，也要补回操作规程。这样，人和 Agent 都能得到更清楚的指引。</p>
+<h2 id="s-77eeea282dcc4e87">下一次做项目，哪些东西可以沿用</h2>
+<p>交付第一个 Agent 时，企业还得到了一套筛选项目的办法、能复用的 MCP 服务和运行环境、评估集、验收标准的制定方法、操作手册，以及一支已经亲手做过一遍的团队。</p>
+<p>常有人问我们，这样走一遍要多久。按我们的经验，决定工期的往往是准备环境、开通权限、约到业务专家、划清范围和完成审批。要缩短工期，最有用的几件事都可以提前做。开工前核实技术准备情况，确定由哪些专家参与，给他们留出切实可用的时间，尽早和审批人约好验收标准。</p>
+<h2 id="s-743a19f0bd9af572">延伸阅读</h2>
+<ul>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">怎样构建有效的 Agent</a>，讨论工作流、Agent 和两者之间的常见模式。</li>
+<li><a href="https://www.anthropic.com/engineering/managed-agents">扩展托管 Agent 的运行规模</a></li>
+<li><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">在自己的基础设施上运行 Claude Managed Agents</a></li>
+<li><a href="https://docs.claude.com/en/docs/agent-sdk/overview">Claude Agent SDK 概览</a></li>
+<li><a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment">安全部署 AI Agent</a>，包括沙箱、凭据和网络访问。</li>
+<li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">怎样为 Agent 设计好用的工具</a></li>
+<li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/define-success">定义成功标准并建立评估</a></li>
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">怎样评估 AI Agent</a></li>
+</ul>
+<h2 id="s-0de1f1d064064773">致谢</h2>
+<p>感谢 Giorgio Demarchi、Alex Paris、Garvan Doyle、Joe Sweeny、Alena Fedorenko 和 Anthropic FDE 团队其他同事的贡献。</p></article>
+      <nav class="page-nav" aria-label="章节翻页"><span></span><a rel="next" href="pages/02.html"><small>下一篇 →</small>别让基础设施拖慢 Agent 开发</a></nav>
+    </main>
+  </div>
+  <div class="mobile-dock" data-enhance hidden>
+    <button type="button" data-nav="outline"><svg aria-hidden="true"><use href="#list"/></svg>目录</button>
+    <button type="button" data-nav="search"><svg aria-hidden="true"><use href="#magnifier"/></svg>搜索</button>
+    <button type="button" data-bookmark aria-pressed="false"><svg aria-hidden="true"><use href="#saved"/></svg>书签</button>
+    <button type="button" data-open="notebook"><svg aria-hidden="true"><use href="#notepad"/></svg>笔记</button>
+    <button type="button" data-open="font-menu"><span aria-hidden="true">Aa</span>设置</button>
+  </div>
+  <div class="quick-actions" data-enhance hidden>
+    <button type="button" id="back-to-reading" hidden>← 回到刚才</button>
+    <button type="button" data-nav="outline" class="focus-control" aria-label="目录"><svg aria-hidden="true"><use href="#list"/></svg></button>
+    <button type="button" data-open="font-menu" class="focus-control" aria-label="阅读设置">Aa</button>
+    <button type="button" id="exit-focus" hidden>退出专注</button>
+  </div>
+  <div id="excerpt-tools" role="group" aria-label="摘录操作" hidden>
+    <button type="button" id="highlight-text">划线</button>
+    <button type="button" id="annotate-text">写笔记</button>
+  </div>
+  <dialog id="nav-panel" class="panel" aria-labelledby="drawer-title" closedby="any">
+    <div class="panel-head"><h1 id="drawer-title">目录</h1><button type="button" data-close aria-label="关闭目录" autofocus>×</button></div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图" closedby="any">
+    <div class="viewer-controls">
+      <button type="button" data-zoom="-1" aria-label="缩小图片">−</button>
+      <button type="button" data-zoom="reset">适应屏幕</button>
+      <button type="button" data-zoom="1" aria-label="放大图片">＋</button>
+      <a id="image-video" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a id="image-source" target="_blank" rel="noopener">原图</a>
+      <button type="button" data-close aria-label="关闭大图" autofocus>×</button>
+    </div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="图片滚动区"><img alt=""></div>
+    <p class="viewer-caption"></p>
+  </dialog>
+  <script id="page-data" type="application/json">{"id":"anthropic-fde-notes","book":"Anthropic FDE 一线笔记","page":"01","title":"我们怎样把一个想法做成真正上线的 AI Agent","route":"./","version":"2246b03f64d8cfdf","single":false,"outlineVersion":"072e4a577279cec2","kind":"文章"}</script>
+  <script class="section-copy-data" type="application/json">{"chunks":[{"id":"s-cfe512f8681c2ec9","level":2,"text":"## 确定优先级\n\n在挑具体项目之前，公司领导层和负责推动转型的团队得先想清楚，企业希望在 AI 生态中扮演什么角色，准备走多远、走多快，又要为此做哪些准备。\n\n目标决定了我们优先选哪些场景，愿意尝试多前沿的能力。节奏则关系到组织方式。可以逐个部门推进，可以几条业务线同时开始，甚至可以在原有组织之外，按从一开始就使用 AI 的方式另建一套对应的组织。\n\n接下来，我们把注意力放在战略已经明确之后的工作上。"},{"id":"s-51b261d4c68b8945","level":3,"text":"### 从候选场景里挑出值得投入的项目\n\n和我们合作的企业，手头往往有几十个甚至上百个想用 Agent 解决的问题。我们先后做两次判断。第一，技术上适不适合，商业上值不值得。第二，眼下有没有条件动手。\n\n根据答案，有的项目进入设计，有的暂缓，有的改用别的方案，还有的留在候选清单里。\n\n![图 2　两次判断和四种去向](https://yus3nable.github.io/read/anthropic-fde-notes/assets/01-02.png)\n\n图 2　两次判断和四种去向"},{"id":"agent","level":4,"text":"#### 这项工作适合交给 Agent 吗\n\n我们希望选出来的场景既能用上模型的推理能力，也能给业务带来实实在在的改变。为此，我们会先看有没有更简单的办法。\n\n现有的 Claude 产品已经能做，就先从那里开始。预测问题往往更适合机器学习模型，优化问题可以交给运筹学求解器，规则完全确定的工作写成普通程序就好。一次分类或摘要，调用一次 API 可能就够了。\n\n一项实际业务往往混合了好几种工作。拿理赔审核来说，有些步骤按固定规则执行，有几处需要判断，中间还有大量查资料、整理格式的工作。所以我们会拆开来逐步看。我们见过的一类失误是，等有人把规则完整写下来，才发现整件事都可以按确定的步骤执行，团队却已经为它做了一个 Agent。\n\n![图 3　固定流程与需要大量判断的任务](https://yus3nable.github.io/read/anthropic-fde-notes/assets/01-03.png)\n\n图 3　固定流程与需要大量判断的任务"},{"id":"s-0586be8dc22c5ddf","level":4,"text":"#### 从技术和业务两方面问十个问题\n\n排除更简单的办法之后，我们先看 Agent 能不能把这项工作做好。\n\n| 我们要判断的事 | 具体要问的问题 |\n| --- | --- |\n| 步骤之间的关系 | 是否要跨几个系统、走好几个步骤，并且得根据前面的结果判断下一步怎么做？ |\n| 判断 | 每个案例都得结合上下文解释政策、处理模糊之处吗？还是照固定规则就能完成？ |\n| 指引 | 有没有现成的标准操作规程（SOP）、政策或模板？如果没有，能否在几天内写出来？ |\n| 核查 | 结果有没有明确的结构，能否检查？例如报告、申报材料、提取出的信息或决策备忘录。 |\n| 范围 | 什么触发任务、输入有哪些、怎样算完成，这三件事能否各用一句话说清？ |\n\n接下来再看，这项工作值得我们投入多少。\n\n| 我们要判断的事 | 具体要问的问题 |\n| --- | --- |\n| 业务价值 | 能否衡量业务部门关心的变化，例如成本、处理周期、处理能力、收入或风险？ |\n| 业务量和频率 | 把每次处理的成本算进去，业务量和发生频率足以带来预期回报吗？ |\n| 出错的后果 | 流程能承受 Agent 可能犯的错误及其风险吗？承受不了的话，需要哪些人工复核和控制？ |\n| 补救措施 | 有没有经办与复核分离、对账、签字确认等多道检查，避免一处漏检就让错误进入最终结果？ |\n| 价值能维持多久 | 一年后还值得保留吗？模型近期的新能力会不会让这项开发失去必要性？ |\n\n两方面合起来看，如果全部或大多数问题的答案都支持采用 Agent，我们才会建议做。\n\n![图 4　把技术适用性和商业价值放在一起看](https://yus3nable.github.io/read/anthropic-fde-notes/assets/01-04.png)\n\n图 4　把技术适用性和商业价值放在一起看"},{"id":"s-26eb628032685261","level":4,"text":"#### 现在具备开工条件吗\n\n即使项目值得做，我们也会等下面几方面的条件已经落实，或至少有了明确日期，再为它安排专门团队。\n\n- **系统和环境。** 列出源系统和 API，确认账号凭据和网络路径可用，准备好与生产环境相近的测试环境，避免后来部署 MCP 服务或准备生产环境时才遇到障碍。\n- **业务知识。** 找到现行操作规程和已经写下来的决策逻辑，尤其要问清熟手平时凭经验就能处理的例外。\n- **数据。** 争取对生产数据的只读权限，最好还能按时间留存快照。这样就能从实际系统构造评估案例，少依赖人工挑选的旧案例，也能更早进入影子运行。\n- **人员。** 业务上有一个能裁决争议的直接负责人，有每周能留出固定时间复核的专家，有能开发、部署连接服务的工程师，有能协调解决障碍的高层支持者。一线团队也得愿意改变工作方式，否则 Agent 做得再好，带来的变化也有限。\n- **安全与合规。** 弄清楚要走哪些审查，尽早启动，让审查和开发同时往前走。\n\n按我们的经验，工期的大部分风险都藏在这里。系统权限、环境开通、安全与架构审查往往得等其他团队，有时比开发本身还久。我们建议第一天就申请。条件还不够的项目先暂缓，写清需要补齐什么。两次判断都通过，才进入下一阶段。"},{"id":"s-16d777fa7c491f81","level":2,"text":"## 调研和设计一起做\n\n越了解业务，我们越清楚该怎样设计。设计得越具体，又越容易看出哪些业务细节还没弄明白。"},{"id":"s-c30a812493119dd3","level":3,"text":"### 弄清楚今天这项工作怎么做\n\n在许多企业，工作究竟怎么做，往往没写下来。即便有文档，也可能已经过时。最了解情况的人恰好也是时间最紧的人。\n\n我们会安排几轮深入调研，让工程师和业务专家一起，从头到尾看一遍实际流程，记下每一步用到的系统和工具。规程清楚、例外明确、有专人解决说法不一致的地方，调研就会快很多。我们也建议为专家留出专门时间，把调研过程录下来供 Claude 分析。\n\n同时记下现在的业务量、处理周期、错误率，以及团队平时用来衡量质量的指标。以后评估项目带来的价值，就有了可以比较的起点。\n\n调研会形成一份类似产品需求文档的 Agent 需求文档（ARD）。它要写清业务问题及影响、现有流程、拟交给 Agent 的范围、限制措施和人工复核、评估办法与成功标准、安全和治理要求，以及分工、风险和时间安排。每一部分发现的风险和依赖，都要有人负责，争取在开发期间解决。\n\n**我们建议调研第一天就开始写 ARD，哪怕大部分地方还空着。** 空白处恰好告诉我们，下一次见到专家，这一小时最值得花在哪些问题上。草稿还能让我们及早看出，范围是否小到很难推广，或大到技术上难以实现。调研结束时，设计就从这份文档开始。"},{"id":"agent_1","level":3,"text":"### 先设计有了 Agent 之后的流程\n\n我们会重新过一遍整项工作。有的步骤可以省掉，有的需要新增，先后顺序也可能改变。还得看看，依赖这项工作的其他流程今后怎么衔接。\n\n哪些事交给 Agent，哪些留给人？人原来的工作会怎样改变，在哪一步复核？Agent 处理不了的案例，谁来接手？\n\n我们会把新旧流程写到同样细，请业务专家并排核对，看有没有遗漏他们今天实际在做的事。然后再决定由什么触发 Agent、给它哪些工具、在哪些地方作判断、何时转交给人，以及工作如何分给子 Agent 和工具。我们常用的几种组合方式，可以在[构建有效的 Agent](https://www.anthropic.com/engineering/building-effective-agents)里找到。"},{"id":"s-74a13941ea97c4c7","level":3,"text":"### 设计能供下一个项目复用的平台\n\n第一个项目里，我们通常一边做具体业务，一边设计平台。离开实际工作，很难判断平台该提供什么。有了第一次经验，同一业务部门后面的项目就应当能沿用它。按我们的经验，一家企业或一个业务部门共用一套[运行环境和 MCP 网关](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)很合适。\n\n连接公司系统时，我们会列出每一步需要的读写操作，通常按源系统分组，[设计相应的 MCP 服务](https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp)。源系统有多少个 API，未必就要给 Agent 多少个工具。[工具怎么划分](https://www.anthropic.com/engineering/writing-tools-for-agents)，取决于 Agent 要完成什么任务。\n\nAgent 和工具在隔离的运行环境里执行。我们得安排好[沙箱隔离、凭据管理和网络访问](https://code.claude.com/docs/en/agent-sdk/secure-deployment)。此外，平台还要管理容器从启动到回收的过程，存储会话状态，留下足以追查运行情况的记录。这部分越早准备好，部署到生产环境时要补的工作就越少。\n\n可以由 Anthropic 托管，例如当时处于公开测试阶段的 [Claude Managed Agents](https://www.anthropic.com/engineering/managed-agents)，也可以交给第三方，或在企业自己的基础设施上运行。[自托管方案](https://platform.claude.com/docs/en/managed-agents/self-hosted)还允许企业保留托管的执行框架，让 Agent 在本地运行。选择时，我们通常先看数据允许去哪里、平台团队已经在维护什么、交接后谁来负责，以及企业有能力也愿意自己承担多少运维工作。"},{"id":"s-61595edda14b0e20","level":3,"text":"### 跟最后要签字的人约好验收标准\n\n我们会请审批团队在开发前就把下面几项写下来。\n\n- 准确率怎么计算，样本覆盖到哪里，怎样做回归测试。\n- 哪些错误绝不能发生，哪些即使发生也必须被发现。和风险、合规团队一起列出这份短清单，再按风险等级分别定目标。\n- 哪些高风险或不可逆的动作需要人介入。\n- Agent 能读哪些系统和数据，能往哪里写，哪些操作只能由人完成。\n- 用户怎样启动任务，在哪里看结果，怎样上报问题或推翻 Agent 的决定。\n- 哪些业务指标能及早反映变化，哪些要等一段时间才看得出来，各自以什么作为比较基准。\n\n第一次定下的质量目标可以先作为起点。没拿真实数据做过实验，往往很难知道能做到什么程度。实验后可以调整，**正式进入生产测试前就要把目标定下来**。标准一直在变，是上线日期一拖再拖的常见原因。通过这次验收之后，团队当然还可以继续改进。\n\n![图 5　看完结果才定标准，与设计时先约好标准的区别](https://yus3nable.github.io/read/anthropic-fde-notes/assets/01-05.gif)\n\n图 5　看完结果才定标准，与设计时先约好标准的区别"},{"id":"s-ada1402dec91941b","level":2,"text":"## 开发、评估，在生产环境里验证\n\n这一阶段我们通常按下面的顺序开始五项工作。实际做起来，它们会有重叠。直到影子运行期间，我们还会继续增加评估案例，反复调整 Agent。"},{"id":"s-7c5d554feb8ef42c","level":3,"text":"### 先做一个能让业务专家试看的原型\n\n我们用操作规程和 ARD 写出第一版 Agent 说明。原型里已经有系统提示词、[记录工作方法的技能](https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work)、连接企业系统的工具，以及完成工作要用的知识。后面反复改的也是这些部分。\n\n拿一个原型给业务专家看，通常比让他们读一份书面规格更快得到反馈，支持项目的负责人也能早点看到进展。听完专家对演示的意见，我们再到选定的运行环境里做出第一个能实际工作的版本。"},{"id":"s-3723e112ca8c6ea7","level":3,"text":"### 把验收要求变成能反复运行的评估\n\n要衡量 Agent 做得怎么样，我们需要一批真实案例。每个案例都包含它能看到的输入，以及这项工作本应产生的结果。我们把这样一批案例叫作黄金数据集。\n\n我们最希望拿到的是一段时间内所有案例涉及的系统快照。Agent 会读哪些生产系统，就给哪些系统留快照。再通过与正式 MCP 服务行为相仿的模拟服务，把这些数据提供给它。\n\n这样做有两个好处。我们可以直接围绕将来要处理的数据改进 Agent，省去先用一套离线资料调好、接触线上数据后又得重做的过程。准备生产环境的工作也就提前开始了。\n\n业务专家的时间可以留给更擅长的事。我们通常建议做一个简单的复核页面，让他们不用碰代码就能看到结果，指出哪里错了，用自己的话写下应当怎么做。背后的评估框架能一次跑完所有案例，打分并报告结果，让这一轮和上一轮可以比较。还可以让另一个 Agent 根据反馈拟出提示词或技能的修改建议，交给工程师审查。专家每纠正一个问题，我们就多一个评估案例。\n\n如果一开始拿不到生产数据的读取权限，可以先用历史案例，请专家补上当时作出决定的理由。这样能先开工，但历史记录往往偏向常见情形，很少留下理由，到了影子运行时通常要多花些力气。合成数据适合最早的原型，往后很难只靠它做好评估。我们更愿意用经过脱敏、仍保留原来结构和各种不规整之处的历史资料。\n\n无论案例从哪里来，我们都遵循六个约定。\n\n1. **固定 Agent 当时看到的输入。** 不预先清洗，也不挑好看的案例。线上资料有多乱，测试时就让它看到多乱。\n2. **保留实际比例。** 常见情况、边界情况和公认难处理的变体，大致按业务中出现的比例分布。\n3. **留下理由。** 只写通过或失败，我们知道错了，却很难知道该从哪里改。\n4. **固定版本。** 一轮改进用同一版案例，新案例放到下一版。有时参考答案本身需要修正，甚至要移除某个案例。尤其是数据集很小时，比较两次成绩前得先排除这类变化的影响。\n5. **单独留一批不用来调试的案例。** 反复改提示词和技能，也会让 Agent 只擅长手里这批题。每次发布前，用留出的那批再检查一次。\n6. **提前约定敏感数据怎么处理。** 在移动任何数据之前就把这件事定下来。\n\n接下来，把验收标准写成评分规则。有明确答案的部分交给程序比对。需要判断的部分，请业务专家拟好评分细则，由模型评分，再请专家抽查。我们通常按出错的代价分配权重。在许多受监管的流程里，漏掉一次错误的后果远比一次误报严重。我们采用的评估方法见[怎样评估 AI Agent](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)。"},{"id":"agent_2","level":3,"text":"### 根据一轮轮评估改进 Agent\n\n我们把围绕一套基准反复改进 Agent、直到达到验收标准的过程称为 [hillclimbing](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)。我们经常用 Claude Code 帮忙读运行记录、归纳失败原因、提出改法。一轮通常这样做。\n\n1. 跑完整套案例。条件允许时，每个案例重复几次。\n2. 和业务专家一起看最终结果和完整执行记录。检查调用了什么工具、判断依据和中间结果是什么，找出做对和做错的步骤。\n3. 把大量执行记录和专家反馈放在一起，按原因归类。比如，有些任务没核实结果就结束，有些选错了工具。我们通常先解决反复出现最多的问题，避免围着最近那一个案例打补丁。\n4. 针对这类问题修改系统提示词、工具或技能，再跑一遍全量案例。既要看到这一类有改善，也要确认原先能做对的事没受影响。\n\n有时参考答案也得改。比如，理赔审核员给某个案例标了“批准”，而政策上季度已经更新，Agent 依据新政策作出的拒绝决定反倒是对的。\n\n每次发布都要有版本，事后才能查出哪一版得到了什么结果。我们会持续改进，直到在黄金数据集上达到验收要求。长任务加上评分，每一轮全量运行都可能很贵。团队可以事先约定预算和停止条件。日常快速检查挑一小部分案例就够了，值得确认的改动再跑全量。\n\n![图 6　一轮改进的四个步骤和各版本逐步接近验收目标的示意](https://yus3nable.github.io/read/anthropic-fde-notes/assets/01-06.gif)\n\n图 6　一轮改进的四个步骤和各版本逐步接近验收目标的示意"},{"id":"s-d8236e4290515ff1","level":3,"text":"### 准备生产环境\n\n离线评估达标后，企业内部的开发团队会把测试过的 MCP 服务、容器和 Agent 运行环境部署到生产环境。各个工具换用正式凭据，连到对应的权威数据源，接好案件管理、工单、文档存储等周边系统的读取和回写流程。\n\n接着要把真正启动任务的方式接进来，可能是定时安排、上游事件，也可能是用户请求。用户和复核人员得有地方查看、处理结果。验收时约好的 Agent 身份、访问控制和具体权限，也都要落实。\n\n环境就绪后，我们建议先做一次小范围的冒烟测试，确认每个工具都能访问，Agent 也确实能从头到尾完成一个案例。"},{"id":"s-d457d262daf1e263","level":3,"text":"### 和现有流程并行处理真实业务\n\n影子运行期间，Agent 和原来的团队各自处理同一批线上案例。业务仍按原流程执行，暂时不采纳 Agent 的结果。专家用同一套标准给两边评分。\n\n这时发现的错误会补进黄金数据集，供后续改进。我们也能量出每次运行的实际成本和延迟，看见测试环境里从未暴露的系统衔接问题，让使用它的人在上线前就了解它究竟做得怎样。\n\n我们建议尽早开始影子运行。改进工作可以在这段时间继续，因而能减少、甚至省去单独围绕快照反复调整的过程。同时，线上案例仍然可以持续留成快照，补充到固定的评估集里。"},{"id":"s-3178c4090206f930","level":2,"text":"## 决定是否上线"},{"id":"s-8f5af88342d77db9","level":3,"text":"### 核对证据，完成最终审批\n\n如果设计阶段就约好了验收标准，开发和验证期间又收齐了相应证据，到这里，是否上线应该已经不难判断。我们把决定和证据一起记录下来，请业务发起人和必须参与的治理部门完成审批。\n\n即使到了这里，仍有两件事常常让项目停下来。一件是好几个人各管一部分，却没有一个人能作最终决定。另一件是运营准备还没完成。可能没人接手，没说清什么时候退回旧流程，或者团队还没受过培训。受监管的业务还可能需要更新治理文件，让它们和新流程一致。\n\n提前请合适的人参与制定标准，到了这里就能看出好处。他们拿自己要求的证据，核对自己参与制定的条件。"},{"id":"s-ad0e022403d95aca","level":2,"text":"## 推广和长期维护\n\nAgent 获准上线，接下来就是把它推开，并让它持续正常工作。前四个阶段都有结束的时候，这个阶段一直持续到 Agent 退役。"},{"id":"s-61b9718782ec8d37","level":3,"text":"### 安排切换和推广\n\n可以一次全面启用，先开放某些类型的案例，或做一次有期限的试点。如果分批推进，我们通常先选影子运行表现最好的类型，再扩大范围。\n\n受监管业务中的 Agent 刚上线时，常常要由人检查部分甚至全部输出。何时可以缩小抽查比例，也要提前跟业务和风险团队约好，需要拿出哪些证据。\n\n正式上线前就要安排切换，包括手头还没办完的案例。回退条件要写得足够具体，让值班人员遇到情况就能照着做，无须临时开会决定。\n\n一线同事需要知道 Agent 能做什么、不能做什么，怎样上报和改判。人工推翻它的决定本来就是流程允许并预期会发生的事。培训之外，我们还得分别向各类用户说明，为什么值得换做法，日常哪些事会变轻松，哪些安排会变，哪些责任仍然留在自己手里。"},{"id":"s-498d20b470de3bfb","level":3,"text":"### 让接手的人能继续运行和改进它\n\n上线前就应确定负责人，通常由项目技术负责人和业务专家负责人共同承担。他们要持续更新操作手册、评估集、提示词和回退办法，让最初参与开发的人离开后，其他人仍能运行和修改这个 Agent。\n\n我们也会帮他们把 Agent 纳入企业已有的发布流程。提示词、工具和模型的变化都要经过审查、回归评估和分批发布。有些项目里，我们在开发前就会先看现有发布和治理制度，找出需要调整的地方。\n\n上线后，负责人要一直做好两件事。\n\n一是持续衡量表现。对真实结果抽样检查，[每次变更，包括升级模型，都要做回归评估](https://claude.com/resources/articles/how-teams-evaluate-new-models)。监测质量偏移和单次处理成本，设置告警。复核发现的错例加入评估集，下一次修改就能测到。有了这套做法，升级模型也可以像日常发布一样处理。\n\n二是让 Agent 和操作规程同步。规程发生变化，就同时改指令，避免新旧做法并存。反过来，开发中业务专家作出的每个决定，也要补回操作规程。这样，人和 Agent 都能得到更清楚的指引。"},{"id":"s-77eeea282dcc4e87","level":2,"text":"## 下一次做项目，哪些东西可以沿用\n\n交付第一个 Agent 时，企业还得到了一套筛选项目的办法、能复用的 MCP 服务和运行环境、评估集、验收标准的制定方法、操作手册，以及一支已经亲手做过一遍的团队。\n\n常有人问我们，这样走一遍要多久。按我们的经验，决定工期的往往是准备环境、开通权限、约到业务专家、划清范围和完成审批。要缩短工期，最有用的几件事都可以提前做。开工前核实技术准备情况，确定由哪些专家参与，给他们留出切实可用的时间，尽早和审批人约好验收标准。"},{"id":"s-743a19f0bd9af572","level":2,"text":"## 延伸阅读\n\n- [怎样构建有效的 Agent](https://www.anthropic.com/research/building-effective-agents)，讨论工作流、Agent 和两者之间的常见模式。\n- [扩展托管 Agent 的运行规模](https://www.anthropic.com/engineering/managed-agents)\n- [在自己的基础设施上运行 Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted)\n- [Claude Agent SDK 概览](https://docs.claude.com/en/docs/agent-sdk/overview)\n- [安全部署 AI Agent](https://code.claude.com/docs/en/agent-sdk/secure-deployment)，包括沙箱、凭据和网络访问。\n- [怎样为 Agent 设计好用的工具](https://www.anthropic.com/engineering/writing-tools-for-agents)\n- [定义成功标准并建立评估](https://docs.anthropic.com/en/docs/test-and-evaluate/define-success)\n- [怎样评估 AI Agent](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)"},{"id":"s-0de1f1d064064773","level":2,"text":"## 致谢\n\n感谢 Giorgio Demarchi、Alex Paris、Garvan Doyle、Joe Sweeny、Alena Fedorenko 和 Anthropic FDE 团队其他同事的贡献。"}],"notes":{}}</script>
+  <dialog id="font-menu" class="panel settings" aria-labelledby="settings-title" closedby="any">
+  <div class="panel-head"><h1 id="settings-title">阅读设置</h1><button type="button" data-close aria-label="关闭阅读设置" autofocus>×</button></div>
+  <div class="setting-row"><span>字号</span><div class="segments">
+    <button id="font-down" data-font="-1" type="button">缩小</button>
+    <button id="font-reset" data-font="reset" type="button">默认</button>
+    <button id="font-up" data-font="1" type="button">放大</button>
+  </div></div>
+  <label class="setting-row">主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+  <label class="setting-row">正文字体<select data-pref="face"><option value="sans">系统黑体</option><option value="serif">宋体</option><option value="kai">楷体</option></select></label>
+  <label class="setting-row">行距<select data-pref="leading"><option value="tight">紧凑</option><option value="normal">标准</option><option value="loose">宽松</option></select></label>
+  <label class="setting-row">正文宽度<select data-pref="measure"><option value="narrow">较窄</option><option value="normal">标准</option><option value="wide">较宽</option></select></label>
+  <label class="setting-row">代码自动换行<input type="checkbox" data-pref="wrap"></label>
+  <label class="setting-row">复制小节时带上出处<input type="checkbox" data-pref="cite"></label>
+  <label class="setting-row reader-only">专注阅读<input type="checkbox" data-pref="immersive"></label>
+  <p class="storage-warning" hidden>浏览器无法保存偏好，本页仍可使用。</p>
+</dialog>
+
+<dialog id="notebook" class="panel notebook" aria-labelledby="notebook-title" closedby="any">
+  <div class="panel-head"><h1 id="notebook-title">书签和笔记</h1><button type="button" data-close aria-label="关闭笔记" autofocus>×</button></div>
+  <div class="notebook-controls">
+    <select id="note-book" aria-label="筛选资料"><option value="">全部资料</option></select>
+    <select id="note-kind" aria-label="筛选笔记类型">
+      <option value="">全部类型</option><option value="bookmark">书签</option><option value="highlight">划线</option><option value="note">笔记</option>
+      <option>没懂</option><option>值得复习</option><option>可以实践</option>
+    </select>
+    <input type="search" id="note-search" placeholder="查找摘录和笔记" aria-label="查找摘录和笔记">
+  </div>
+  <div class="note-list"></div>
+  <div class="panel-foot">
+    <button class="reader-only action" id="write-note" type="button">写笔记</button>
+    <button type="button" id="export-md">导出 Markdown</button>
+    <button type="button" id="export-json">备份全部</button>
+    <button type="button" id="import-json">导入备份</button>
+    <input type="file" id="note-file" accept=".json,application/json" hidden>
+  </div>
+  <p class="storage-hint">笔记和进度仅保存在此浏览器。可用 JSON 备份在其他设备恢复。</p>
+  <p id="note-status" role="status"></p>
+</dialog>
+
+<dialog id="note-edit" class="panel" aria-labelledby="edit-title" closedby="closerequest">
+  <form id="edit-form">
+    <div class="panel-head"><h1 id="edit-title">写笔记</h1><button type="button" data-close aria-label="关闭编辑">×</button></div>
+    <p class="note-origin"></p>
+    <blockquote class="note-quote" hidden></blockquote>
+    <textarea id="note-text" maxlength="12000" aria-label="笔记内容" placeholder="记录此刻的想法…" rows="5" autofocus></textarea>
+    <div class="panel-foot">
+      <select id="note-label" aria-label="笔记标签"><option value="">不加标签</option><option>没懂</option><option>值得复习</option><option>可以实践</option></select>
+      <button type="button" data-close>取消</button>
+      <button type="submit" class="action">保存</button>
+    </div>
+    <p role="status" class="edit-status"></p>
+  </form>
+</dialog>
+
+<p id="notice" class="toast" role="status" aria-live="polite"></p>
+
+</body>
+</html>

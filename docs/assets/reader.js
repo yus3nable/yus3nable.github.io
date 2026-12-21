@@ -1,17 +1,17 @@
-import { initShared, enhance } from "./shared.js?v=64f78769065f93a1";
-import { fragmentId, takeJump } from "./storage.js?v=64f78769065f93a1";
-import { createPosition } from "./position.js?v=64f78769065f93a1";
-import { textMap } from "./text.js?v=64f78769065f93a1";
-import { initNavigation } from "./navigation.js?v=64f78769065f93a1";
-import { initCopy } from "./copy.js?v=64f78769065f93a1";
-import { initViewer } from "./viewer.js?v=64f78769065f93a1";
-import { initNotebook } from "./notes.js?v=64f78769065f93a1";
-import { initExcerptTools } from "./excerpt.js?v=64f78769065f93a1";
+import { initShared, enhance } from "./shared.js?v=ade99d7ea2cb4d28";
+import { fragmentId, takeJump } from "./storage.js?v=ade99d7ea2cb4d28";
+import { createPosition } from "./position.js?v=ade99d7ea2cb4d28";
+import { textMap } from "./text.js?v=ade99d7ea2cb4d28";
+import { initNavigation } from "./navigation.js?v=ade99d7ea2cb4d28";
+import { initCopy } from "./copy.js?v=ade99d7ea2cb4d28";
+import { initViewer } from "./viewer.js?v=ade99d7ea2cb4d28";
+import { initNotebook } from "./notes.js?v=ade99d7ea2cb4d28";
+import { initExcerptTools } from "./excerpt.js?v=ade99d7ea2cb4d28";
 
 const article = document.querySelector(".prose");
 const info = JSON.parse(document.getElementById("page-data").textContent);
 if (info.external) {
-  const { loadCompanion } = await import("./companion.js?v=64f78769065f93a1");
+  const { loadCompanion } = await import("./companion.js?v=ade99d7ea2cb4d28");
   if (await loadCompanion(article, info)) initialize();
 } else initialize();
 

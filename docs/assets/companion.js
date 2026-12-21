@@ -1,6 +1,6 @@
-import { button, element, loadJSON, siteRoot } from "./shared.js?v=64f78769065f93a1";
-import { fragmentId, readerURL } from "./storage.js?v=64f78769065f93a1";
-import { sourceArticle } from "./source.js?v=64f78769065f93a1";
+import { button, element, loadJSON, siteRoot } from "./shared.js?v=ade99d7ea2cb4d28";
+import { fragmentId, readerURL } from "./storage.js?v=ade99d7ea2cb4d28";
+import { sourceArticle } from "./source.js?v=ade99d7ea2cb4d28";
 
 const toReader = (route) => readerURL("./", route, location.href);
 const linkFor = (route, title) => {

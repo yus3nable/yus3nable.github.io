@@ -2,7 +2,7 @@
 (() => {
   function run() {
     if (!document.querySelector(".md-content__inner, .prose")) return;
-    import("./external.js?v=64f78769065f93a1")
+    import("./external.js?v=ade99d7ea2cb4d28")
       .then((module) => module.attachReader())
       .catch((error) => {
         console.error("阅读工具加载失败", error);
